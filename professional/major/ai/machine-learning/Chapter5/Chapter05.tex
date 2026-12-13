@@ -1,0 +1,139 @@
+\chapter{Model Development}
+\label{Chapter4}
+
+Selecting an appropriate ML model and training it to solve the task at hand.
+
+\section{Model selection}
+
+Choosing the best ML algorithm and architecture for a predictive modeling problem.
+
+\subsection{Establish a simple baseline}
+
+\subsection{Experiment with simple models}
+
+After we have a baseline, a good practice is to explore ML algorithms that are quick to train.
+
+\subsection{Switch to more complex models}
+
+If simple models cannot deliver satisfactory results, we can then consider more complex models.
+
+\subsection{Use an ensemble of models if we want more accurate predictions}
+
+Using an ensemble of multiple models instead of only one may improve the quality of predictions. This can be accomplished in three ways: bagging, boosting, and stacking.
+
+Some typical options include:
+
+\begin{itemize}
+    \item Logistic regression
+    \item Linear regression
+    \item Decision trees
+    \item Gradient boosted decision trees and random forests
+    \item Support vector machines
+    \item Naive Bayes
+    \item Factorization Machines (FM)
+    \item Neural network
+\end{itemize}
+
+Consider different aspects of a model:
+
+\begin{itemize}
+    \item The amount of data the model needs to train on
+    \item Training speed
+    \item Hyperparameters to choose and hyperparameter tuning techniques
+    \item Possibility to continual learning
+    \item Computer requirements. A more complex model might deliver higher accuracy, but might require more computing power, such as a GPU instead of CPU.
+    \item Model's interpretability. A more complex model can give better performance, but its results may be less interpretable.
+\end{itemize}
+
+The interview wants to see if you have a good understanding of different ML algorithms, their pros and cons, and your ability to choose a model based on requirements and constraint.
+
+\section{Model training}
+
+Training the model after model selection is complete.
+
+\subsection{Constructing the dataset}
+
+Collect the raw data $\rightarrow$ Identify features and labels $\rightarrow$ Select a sampling strategy $\rightarrow$ Split the data $\rightarrow$ Address class imbalance (if any)
+
+\subsection{Collect the raw data}
+
+Data preparation step.
+
+\subsection{Identify features and labels (not a generic operations)}
+
+There are two common ways to get labels:
+
+\subsubsection{Hand labeling}
+
+Individual annotators label the data by the hand. Can leads to accurate labels since a human is involved in the process. The drawback is it expensive and slow, introduces bias, requires domain knowledge, and is a threat to data privacy.
+
+\subsubsection{Natural labeling}
+
+The ground truth labels are inferred automatically without human annotations. Clearly communicate how we obtain training labels and what the training data looks like.
+
+\subsection{Select a sampling strategy}
+
+Impractical to collect all the data. Common sampling strategics include convenience sampling, snowball sampling, stratified sampling, reservoir sampling and importance sampling.
+
+\subsection{Split the data}
+
+Dividing the dataset into training, evaluation (validation), and test dataset.
+
+\subsection{Address any class imbalances}
+
+A dataset with skewed class labels. The class that makes up a larger proportion of the dataset is called majority class. In contrast, that is called minority class.
+
+\subsubsection{Resampling training data}
+
+Adjusting the ratio between different classes, making the data more balanced.
+
+\subsubsection{Altering the loss function}
+
+Alters the loss function to make it more robust against class imbalance. The high-level idea is to give more weight to data points from the minority class. Two commonly used loss functions to mitigate class imbalance are class-balanced loss and focal loss.
+
+\subsection{Choosing the loss function}
+
+Once the dataset is constructed, we need to choose a proper loss function to train the model. It measurement of how accurate the model is at predicting an expected outcome, allows the optimization algorithm to update the model's parameters during the training process in order to minimize the loss.
+
+\subsection{Training from scratch vs. fine-tuning}
+
+Fine-tuning means continuing to train the model on the new data by making small changes to its learned parameters.
+
+\subsection{Distributed training}
+
+It commonly used to train the model, by dividing the work among multiple worker nodes. These worker nodes operate in parallel in order to speed up model training. Two main types of distributed training: data parallelism and model parallelism.
+
+\section{Talking point}
+
+\subsection{Model selection}
+
+\begin{itemize}
+    \item The time it takes to train.
+    \item The amount of training data the model expects.        \item The computing resources the model may need.
+    \item Latency of the model at inference time.
+    \item Can the model be deployed on a user's device?
+    \item Model interpretability. Making a model more complex may increase its performance, but the results might be harder to interpreter.
+    \item Can we leverage continual training, or should we train from scratch?
+    \item How many parameters does the model have? How much memory is needed?
+    \item For neural network, you might want to discuss typical architectures/blocks, such as ResNet or Transformer-based architectures. You can also discuss the choice of hyperparameters, such as the number of hidden layers, the number of neurons, activation function, etc.
+\end{itemize}
+
+\subsection{Dataset labels}
+
+How should we obtain the labels? Is the data annotated, and if so, how good are the annotations? If natural labels are available, how do we get them? How do we receive user feedback on the system? How long does it take to get natural labels?
+
+\subsection{Model training}
+\begin{itemize}
+    \item What loss function should we choose?
+    \item What regularization should we use?
+    \item What is backpropagation?
+    \item You may need to describe common optimization methods, such as SGD, ÀdaGrad, Momentum, and RMSProp
+    \item What activation functions do we want to use and why? (e.g., ELU, ReLU, Tanh, Sigmoid)
+    \item How to handle an imbalanced dataset?
+    \item What is the bias/variance trade-off?
+    \item What are the possible causes of overfitting and underfitting? How to address them?
+\end{itemize}
+
+\subsection{Continual learning}
+
+Do we want to train the model online with each new data point? Do we need to personalize the model to each user? How often do we retrain the model? Some models need to be retrained daily or weekly, and others monthly or yearly.

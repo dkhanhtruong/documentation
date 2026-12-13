@@ -1,0 +1,43 @@
+\chapter{Monitoring}
+\label{Chapter7}
+
+The task of tracking, measuring, and logging different metrics. Detect system failures when they occur, so they can be fixed as quickly as possible.
+
+\section{Why a system fails in production}
+
+One of the most common reasons is data distribution shift, that refers to the scenario in which the data a model encounters in production differs from that it encountered during training.
+
+Two common approaches for dealing with dealing with data distribution shifts are:
+
+\begin{itemize}
+    \item Train on large datasets. A big enough training dataset enables the model to learn a comprehensive distribution, so any data points encountered in production likely come from this learned distribution.
+
+    \item Regularly retrain the model using labeled data from the new distribution.
+\end{itemize}
+
+\section{What to monitor}
+
+Our goal is to detect failures and identify shifts in the ML system. Categorize monitoring techniques in ML systems into two buckets:
+
+\subsection{Operation-related metrics}
+
+Those metrics ensure the system is up and running. They include average serving times, throughput, the number of prediction requests, CPU/GPU utilization, etc.
+
+
+\subsection{ML-specific metrics}
+
+Monitoring inputs/outputs.
+
+Drifts. Inputs to the system and the model's outputs are monitored to detect changes in their underlying distribution.
+
+Model accuracy.
+
+Model versions.
+
+\section{Infrastructure}
+
+DevOps, MLOps.
+
+\section{Summary}
+
+No engineer can be an expert in every aspect of the ML lifecycle.

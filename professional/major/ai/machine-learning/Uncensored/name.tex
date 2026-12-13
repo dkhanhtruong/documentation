@@ -1,0 +1,508 @@
+
+CS180
+- Introduction to Machine Learning
+    - Introductions
+        - Course: CS 180 | EECS at UC Berkeley
+        - https://www2.eecs.berkeley.edu/Courses/CS288/
+        - CS 185/285
+        - https://www2.eecs.berkeley.edu/Courses/CSC281A/
+    - What is Machine Learning
+        - Sortware systems that improve (learn) through data
+        - Basic recipe for machine learning
+            - Use examples (data) to teach (fit) model
+            - Use the model to make decisions
+        - The primary technology behind modern AI is Machine Learning
+        - Artificial Intelligence is the GOAL, Machine Learning is the METHOD
+        - A entrepreneur’s note on AI marketing
+            - Deep learning (2012)
+            - With an entrepreneur’s note on AI marketing
+                - ML ~ DL (2015-2020)
+                - DL ~ AI (2020-2024)
+                - AI ~ Agent (2024-now)
+        - Kinds of Problems
+            - As learned function approximation
+            - Engineering problem: can be solved with a direct, specifiable algorithm or a set of hand-written rules
+            - Machine learning problem: for which it is easy to demonstrate
+            or evaluate the solution but difficult to directly implement
+            - A human problem:
+        - Learning paradigms
+            - Supervised
+                - {(X, Y)}
+                - Learn a relationship between X↔Y pairs, called observed {(X, Y)}
+                - Classification
+                - Regression
+            - Unsupervised
+                - {X}
+                - Model data in the absence of explicit labels
+                - Used for visualization in other ML tasks
+                - Clustering & Density Estimation
+                - Dimensionality Reduction
+            - Reinforcement
+                - X, reward(.)
+                - Learning from reward/feedback signals
+                - 
+            - Semi-supervised
+            - Deep
+            - Transfer
+            - Ensemble
+        - History
+            - 50-60s: self-learning checkers program (1959), perceptron (1957)
+            - 70-80s: desicion trees. RL basics, rediscover of NNs
+            - 90s: probabilistic models & statistical learning, focus on math foundations
+            - 2000s: datasets grew & computation became cheaper, rise of data mining & data science
+            - 10s: deep learning (2012)
+            - Present: generative models and LLM/LVM
+    - The Machine Learning Lifecycle
+    - Logistics
+- Machine Learning Mechanics
+    - Major concept
+        - High-level understanding not rigorous
+    - Scikit-Learn
+        - Data prep
+        - Feature engineering
+        - Classic models
+        - Evaluation
+    - Machine Learning Lifecycle
+        
+        
+        - Learning problem
+            - Target
+                - What do you want to **predict** or learning task?
+            - Objective
+                - How would I **evaluate success**?
+                - How **loss** shoud you use?
+            - Data
+                - Representation?
+                - Training/Test split
+            
+            - How to Look at/Understand the data?
+                - How much data do you have?
+                - Features: dimensional (D), distribution, numeric, missing values?
+                - Labels: discrete, distribution, missing labels or error?
+                
+                → Sample, read, plot?
+                
+            - Taxonomy machine learning
+                - Labeled data
+                    - Supervied leaning
+                        - Learing from demonstrations
+                        - Most commonly-used learning process
+                        - Fastest way - least data
+                        
+                        - Quantitative label
+                            - Regression
+                        - Categorical label
+                            - Classification
+                        
+                        - Classification problems
+                            - Labels are dicrete classes or categories
+                            - Encoded to a numbers, but should be treated as classes
+                            - 2 main types
+                                - Binary classification: 2 classes
+                                - Multi-class classification: >2 classes
+                        - Generalization
+                            - Ability of a model to **perform well on new**, **unseen data** sampled from the **same distribution as its training data**
+                        - Evaluating generalization using
+                            - Train-validation-test split
+                                - Standard techniques
+                                - Contains
+                                    - Shuffle the training data
+                                    - Split into two parts
+                                        - Larger training part (80%)
+                                        - Smaller testing part (20%): only use once after developing and training model
+                                - And you want to **peek** at the test data to **tune** for better generalization
+                                - Divide train dataset into
+                                    - Train dataset (develop)
+                                    - Validation dataset (evaluation generalization)
+                                - The analogy between them
+                                    - Train: learn, pratice question
+                                    - Valid: practice exam, test
+                                    - Test: mid-term, final-term
+                                - Demo
+                                    
+                                    ```python
+                                    # use scikitlearn to construct a train test split
+                                    from sklearn.model_selection import train_test_split
+                                    
+                                    # construct the train-test split
+                                    images_tr, images_te, labels_tr, labels_te = train_test_split(
+                                    	images, labels, test_size=0.2, random_state=42)
+                                    
+                                    # construct the train-validation split
+                                    images_tr, images_val, labels_tr, labels_val = train_test_split(
+                                    	images_tr, labels_tr, test_size=0.2, random_state=42)
+                                    
+                                    print("images_tr shape:", images_tr.shape)
+                                    print("images_val shape:", images_val.shape)
+                                    print("images_te shape:", images_te.shape)
+                                    ```
+                                    
+                - Unlabeled data
+                    - Unsupervied leaning
+                        - Dimensionality reduction
+                        - Clustering
+                - Reward
+                    - Reinforcement learning
+                        - Alpha go
+        - Model design
+            - Feature engineering
+                - **Selecting** and **encoding** **input features** from the raw features
+                
+                - Feature selection
+                    - **Adding new features** from other data sources
+                    - Many features can be **harmful**
+                    
+                    → Auto**matically select features**
+                    
+                - Features encoding & transformation
+                    - Some features need to transformed into the appropriate numeric representation
+                    - The core innovation in deep learning is **learning features encodings**
+                    
+                    - Numerical features
+                        - Numbers: keep raw
+                        - Heavily Skewed features
+                            - Click counts, user content, pricing, and other features can have extreme values…
+                            - Transformations
+                                - Log transformations
+                        - Different magnitudes and variability can complicate modelling and optimization
+                            - Scaling
+                                - Feature standardization
+                                    - z = (x - u) / o
+                    - Categorical features
+                        - ZIP code, a product SKU, sting,…
+                        - Encoding
+                            - One-hot-encoded
+                    - Image feature
+                        - Encoding
+                            - Flatten the image tensor
+                            - Transformation
+                            - Hand craft features
+                            - Deep learning representation
+                    - Text feature
+                        - Encoding
+                            - One-hot-encoding
+                            - Bag-of-words encoding
+                            - Learn vector embedding
+                    
+                    - Data Type
+                    │
+                    ├── Numerical (dữ liệu số)
+                    ├── Categorical (dữ liệu rời rạc)
+                    ├── Text (dữ liệu ngôn ngữ)
+                    ├── Image (dữ liệu hình ảnh)
+                    ├── Time Series (chuỗi thời gian)
+                    └── Mixed / Structured data
+                    - Transformation
+                    │
+                    ├── Encoding
+                    ├── Scaling
+                    ├── Distribution Transform
+                    ├── Structural Transform
+                    └── Representation Learning
+                - Tool
+                    - Scikit-Learn
+                        
+                        ```python
+                        from sklearn.preprocessing import OneHotEncoder
+                        
+                        # constructor
+                        ohe = OneHotEncoder() 
+                        
+                        # fit
+                        ohe.fit(df[["color"]])
+                        
+                        # transform
+                        ohe.transform(df[["color"]])
+                        ```
+                        
+            - Machine learning as Function Approximation with (Learned) Featured
+            - 
+            - Model family/Architecture *
+                
+                
+            - Hypothesis space
+            - Inductive biases/Asumptions
+        - Optimization
+        - Predict & evaluate
+- K-Means
+    
+    Unsupervised clustering learning
+    
+    Unlabeled data
+    
+    Unobserved (latent)
+    
+    - Lloyd’s Algorithm
+        
+        Stuart Lloyd proposed in 1957
+        
+        Gonzalez’s algorithm
+        
+        - Choose longest point
+        
+        K-Means++
+        
+        - Initialization
+        - Iterate
+            - Update Assignments
+                
+                Assign each point to be nearest cluster center.
+                
+                Basically, it’s compare all distance from each points to all cluster centers M. Use pythagorean theorem to result.
+                
+            - Update Centers
+                
+                Recompute centers by averaging assigned 
+                
+    - Scikit-Learn
+        
+        Implementation
+        
+        from sklearn.cluster import KMeans
+        
+        #Create a KMeans model with 4 clusters
+        
+        kmeans = KMeans(n_clusters=4, random_state=42)
+        
+        #Fit the model to the data
+        
+        kmeans.fit(bike[[’Speed’, ‘Lenght’]])
+        
+        #Predict the cluster assignments
+        
+        bikes[’c’] = kmeans.predict(bikes[[’Speed’, ‘Length’]])]]
+        
+    - Pixel K-Means
+    - 
+    - 
+    
+    Confusion matrix 
+    
+
+Tiền xử lý dữ liệu
+
+- Kiểm tra dữ liệu, xử lý missing, noise nếu chưa được làm sạch?
+- Chuẩn hóa đặc trưng (StandardScaler trong sklearn)
+
+Chia tập dữ liệu
+
+Huấn luyện mô hình
+
+- Logistic Regression
+- Random Forest
+
+Đánh giá
+
+- Metrics: Accuracy, Precision, F1-score, ROC-AUC
+- Vẽ biểu đồ ROC
+
+
+
+
+H.Jiang
+- Introduction
+    - What Is Machine Learning?
+    - Basic Concepts in Machine Learning
+    - Classification versus Regression
+    - Supervised versus Unsupervised Learning
+    - Simple versus Complex Models
+    - Parametric versus Nonparametric Models
+    - Overfitting versus Underfitting
+    - Bias–Variance Trade-Off
+    - General Principles in Machine Learning
+    - Occam’s Razor
+    - No-Free-Lunch Theorem
+    - Law of the Smooth World
+    - Curse of Dimensionality
+    - Advanced Topics in Machine Learning
+    - Reinforcement Learning
+    - Meta-Learning
+    - Causal Inference
+    - Other Advanced Topics
+    - Exercises
+- Mathematical Foundation
+    - Linear Algebra
+        - Vectors and Matrices
+        - Linear Transformation as Matrix Multiplication
+        - Basic Matrix Operations
+        - Eigenvalues and Eigenvectors
+        - Matrix Calculus
+    - Probability and Statistics
+        - Random Variables and Distributions
+        - Expectation: Mean, Variance, and Moments
+        - Joint, Marginal, and Conditional Distributions
+        - Common Probability Distributions
+        - Transformation of Random Variables
+    - Information Theory
+        - Information and Entropy
+        - Mutual Information
+        - KL Divergence
+    - Mathematical Optimization
+        - General Formulation
+        - Optimality Conditions
+        - Numerical Optimization Methods
+    - Exercises
+- Supervised Machine Learning (in a Nutshell)
+    - Overview
+    - Case Studies
+- Feature Extraction
+    - Feature Extraction: Concepts
+    - Feature Engineering
+    - Feature Selection
+    - Dimensionality Reduction
+    - Linear Dimension Reduction
+    - Principal Component Analysis
+    - Linear Discriminant Analysis
+    - Nonlinear Dimension Reduction (I): Manifold Learning
+    - Locally Linear Embedding
+    - Multidimensional Scaling
+    - Stochastic Neighborhood Embedding
+    - Nonlinear Dimension Reduction (II): Neural Networks
+    - Autoencoder
+    - Bottleneck Features
+    - Lab Project I
+    - Exercises
+- Statistical Learning Theory
+    - Formulation of Discriminative Models
+    - Learnability
+    - Generalization Bounds
+    - Finite Model Space: |H|
+    - Infinite Model Space: VC Dimension
+    - Exercises
+- Linear Models
+    - Perceptron
+    - Linear Regression
+    - Minimum Classification Error
+    - Logistic Regression
+    - Support Vector Machines
+    - Linear SVM
+    - Soft SVM
+    - Nonlinear SVM: The Kernel Trick
+    - Solving Quadratic Programming
+    - Multiclass SVM
+    - Lab Project II
+    - Exercises
+- Learning Discriminative Models in General
+    - A General Framework to Learn Discriminative Models
+    - Common Loss Functions in Machine Learning
+    - Regularization Based on Lp Norm
+    - Ridge Regression and LASSO
+    - Matrix Factorization
+    - Dictionary Learning
+    - Lab Project III
+    - Exercises
+- Neural Networks
+    - Artificial Neural Networks
+    - Basic Formulation of Artificial Neural Networks
+    - Mathematical Justification: Universal Approximator
+    - Neural Network Structures
+    - Basic Building Blocks to Connect Layers
+    - Case Study I: Fully Connected Deep Neural Networks
+    - Case Study II: Convolutional Neural Networks
+    - Case Study III: Recurrent Neural Networks (RNNs)
+    - Case Study IV: Transformer
+    - Learning Algorithms for Neural Networks
+    - Loss Function
+    - Automatic Differentiation
+    - Optimization Using Stochastic Gradient Descent
+    - Heuristics and Tricks for Optimization
+    - Other SGD Variant Optimization Methods: ADAM
+    - Regularization
+    - Fine-Tuning Tricks
+    - End-to-End Learning
+    - Sequence-to-Sequence Learning
+    - Lab Project IV
+    - Exercises
+- Ensemble Learning
+    - Formulation of Ensemble Learning
+    - Decision Trees
+    - Bagging
+    - Random Forests
+    - Boosting
+    - Gradient Boosting
+    - AdaBoost
+    - Gradient Tree Boosting
+    - Lab Project V
+    - Exercises
+- Overview of Generative Models
+    - Formulation of Generative Models
+    - Bayesian Decision Theory
+    - Generative Models for Classification
+    - Generative Models for Regression
+    - Statistical Data Modeling
+    - Plug-In MAP Decision Rule
+    - Density Estimation
+    - Maximum-Likelihood Estimation
+    - Maximum-Likelihood Classifier
+    - Generative Models (in a Nutshell)
+    - Generative versus Discriminative Models
+    - Exercises
+- Unimodal Models
+    - Gaussian Models
+    - Multinomial Models
+    - Markov Chain Models
+    - Generalized Linear Models
+    - Probit Regression
+    - Poisson Regression
+    - Log-Linear Models
+    - Exercises
+- Mixture Models
+    - Formulation of Mixture Models\
+    - Exponential Family (e-Family)
+    - Formal Definition of Mixture Models
+    - Expectation-Maximization Method
+    - Auxiliary Function: Eliminating Log-Sum
+    - Expectation-Maximization Algorithm
+    - Gaussian Mixture Models
+    - K-Means Clustering for Initialization
+    - Hidden Markov Models
+    - HMMs: Mixture Models for Sequences
+    - Evaluation Problem: Forward–Backward Algorithm
+    - Decoding Problem: Viterbi Algorithm
+    - Training Problem: Baum–Welch Algorithm
+    - Lab Project VI
+    - Exercises
+- Entangled Models
+    - Formulation of Entangled Models
+    - Framework of Entangled Models
+    - Learning of Entangled Models in General
+    - Linear Gaussian Models
+    - Probabilistic PCA
+    - Factor Analysis
+    - Non-Gaussian Models
+    - Independent Component Analysis (ICA)
+    - Independent Factor Analysis (IFA)
+    - Hybrid Orthogonal Projection and Estimation (HOPE)
+    - Deep Generative Models
+    - Variational Autoencoders (VAE)
+    - Generative Adversarial Nets (GAN)
+    - Exercises
+- Bayesian Learning
+    - Formulation of Bayesian Learning
+    - Bayesian Inference
+    - Maximum a Posterior Estimation
+    - Sequential Bayesian Learning
+    - Conjugate Priors
+    - Maximum-Marginal-Likelihood Estimation
+    - Approximate Inference
+    - Laplace’s Method
+    - Variational Bayesian (VB) Methods
+    - Gaussian Processes
+    - Gaussian Processes as Nonparametric Priors
+    - Gaussian Processes for Regression
+    - Gaussian Processes for Classification
+    - Exercises
+- Graphical Models
+    - Concepts of Graphical Models
+    - Bayesian Networks
+    - Conditional Independence
+    - Representing Generative Models as Bayesian Networks
+    - Learning Bayesian Networks
+    - Inference Algorithms
+    - Case Study I: Naive Bayes Classifier
+    - Case Study II: Latent Dirichlet Allocation
+    - Markov Random Fields
+    - Formulation: Potential and Partition Functions
+    - Case Study III: Conditional Random Fields
+    - Case Study IV: Restricted Boltzmann Machines
+    - Exercises

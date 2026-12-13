@@ -1,0 +1,210 @@
+\chapter{Data Preparation}
+\label{Chapter3}
+
+\begin{center}
+    Data sources $\rightarrow$ Data engineering $\rightarrow$ Feature engineering $\rightarrow$ Prepared features
+\end{center}
+
+\section{Data engineering}
+
+The practice of designing and building pipelines for collecting, storing, retrieving, processing data. To understand the core components we may need.
+
+\subsection{Data sources}
+
+Who collected it? How clean is the data? Can the data source be trusted? Is the data user generated or system generated?
+
+\subsubsection{Data storage}
+
+Database is a repository for persistently storing and managing collections of data.
+
+\paragraph{SQL} Relational (MySQL, PostgreSQL).
+
+\paragraph{NoSQL} Key/Value (Redis, DynamoDB), Column-based (Cassandra, HBase), Graph (Neo4J), and Document (MongoDB, CouchDB).
+
+\subsection{Extract, transform, and load (ETL)}
+
+\subsubsection{Extract}
+
+Data from the data sources.
+
+\subsubsection{Transform}
+
+Cleansed, mapped data into specific format to meet operational needs.
+
+\subsubsection{Load}
+
+The transformed data is loaded into the target destination (file, database, or data warehouse).
+
+\subsection{Data type}
+
+% \begin{center}
+%     \begin{forest}
+%         for tree={
+%         grow=south,
+%         draw,
+%         rounded corners,
+%         align=center,
+% }
+% [Data types in ML
+%     [Structured
+%         [Numerical
+%             [Discrete]
+%             [Continuous]
+%         ]
+%         [Categorical
+%             [Ordinal]
+%             [Nominal]
+%         ]
+%     ]
+%     [Unstructured
+%         [Audio]
+%         [Video]
+%         [Image]
+%         [Text]
+%     ]
+% ]
+% \end{forest}
+% \end{center}
+
+Structured data follows a predefined data schema, whereas unstructured data does not.
+
+\subsubsection{Deep learning}
+
+Structured data (Decision Trees, Linear Models, SVM, Naive Bayes, KNN) + Unstructured data.
+
+\subsubsection{Numerical data}
+
+Are any data points represented by numbers. Both continuous and discrete numerical data.
+
+\subsubsection{Categorical data}
+
+Data that can be stored and identified based on their assigned names or labels. Divided into 2 groups: ordinal and nominal.
+
+\section{Feature engineering}
+
+\begin{itemize}
+    \item Using domain knowledge to select and extract predictive features from raw data.
+    \item Transforming predictive features into a format usable by the model.
+\end{itemize}
+
+Choosing the appropriate features is the most important decisions when developing and training ML models.
+
+Choosing features that bring the most value.
+
+Transformed into suitable format using feature engineering operations.
+
+\section{Feature engineering operations}
+
+\subsection{Handling missing values}
+
+\subsubsection{Deletion}
+
+Removes any records with a missing value in any of the features. Divided into row deletion and column deletion. The drawback is it reduces the quantity of data the model can potentially use for training, this not ideal since ML models tend to work better when they are exposed to more data.
+
+\subsubsection{Imputation}
+
+\begin{itemize}
+    \item Filling in missing values with their defaults.
+    \item Filling in missing values with the mean, median, or mode (the most common value)
+\end{itemize}
+
+The drawback is it may introduce noise to the data. No technique is perfect for handling missing values, as each has its trade-offs.
+
+\subsection{Feature scaling}
+
+To have a standard range and distribution.
+
+\subsubsection{Normalization (min-max scaling)}
+
+Scaled so all values are within the range [0, 1] using the following formula:
+
+\begin{equation}
+\label{minmax_score}
+z = \frac{x-x_{min}}{x_{max}-x_{min}}.
+\end{equation}
+
+\subsubsection{Standardization (Z-score normalization)}
+
+Changing the distribution of a feature to have a 0 mean and a standard deviation of 1, using the following formula:
+
+\begin{equation}
+\label{z_score}
+z = \frac{x-\mu}{\sigma}.
+\end{equation}
+
+$\mu$ is the feature's mean and $\sigma$ is the standard deviation.
+
+\subsubsection{Log scaling}
+
+Mitigate the skewness of a feature, and enable the optimization algorithm to converge faster. Using the following formula:
+
+\begin{equation}
+\label{log_scale}
+z= \log(x).
+\end{equation}
+
+\subsection{Discretization (Bucketing)}
+
+Converting a continuous feature into a categorical feature. It can also be applied to discrete features.
+
+\subsection{Encoding categorical features}
+
+In most ML models, all inputs and outputs must be numerical, encode categorical features into numbers before sending it to the model is necessary.
+
+\subsubsection{Integer encoding}
+
+An integer value is assigned to each unique category value.
+
+\subsubsection{One-hot encoding}
+
+A new binary feature is created for unique value.
+
+\subsubsection{Embedding learning}
+
+Mapping of a categorical feature into a N-dimensional vector.
+
+\section{Talking points}
+
+\subsubsection{Data availability and data collection}
+
+What are the data sources?
+
+What data is available to us, and how do we collect it?
+
+How large is the data size?
+
+How often do new data come in?
+
+\subsection{Data storage}
+
+Where is the data currently stored?
+
+Is it on the cloud or on user devices?
+
+Which data format is appropriate for storing the data?
+
+How do we store multimodal data, e.g., a data point that might contain both images and texts?
+
+\subsection{Feature engineering}
+
+How do we process raw data into a form  that's useful for the models? 
+
+What should we do about missing data? Is feature engineering required for this task? 
+
+Which operations do we use to transform the raw data into a format usable by the ML model?
+
+Do we need to normalize the features?
+
+Which features should we construct from the raw data? How do we plan to combine data of different types, such as texts, numbers, and images?
+
+\subsection{Privacy}
+
+How sensitive are the available data? Are users concerned about the privacy of their data?
+
+Is anonymization of user data necessary?
+
+Is it possible to store user' data on our servers, or is it only possible to access their data on their devices?
+
+\subsection{Biases}
+
+Are there any biases in the data? If yes, what kinds of biases are present, and how do we correct them?

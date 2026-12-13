@@ -1,0 +1,103 @@
+\chapter{Development and Serving}
+\label{Chapter6}
+
+\section{Cloud vs. on-device deployment}
+
+\begin{table}[ht]
+    \caption{Trade-offs between cloud and on-device deployment
+    \label{cloud_device_tradeoffs}}
+    \centering
+    \begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|}
+    \hline
+
+    % 13.7
+
+     & \textbf {Cloud} & \textbf{On-device} \\ \hline
+    
+    Simplicity & \ding{51} Simple to deploy and manage using cloud-based services & \ding{55} Deploying models on a device is not straightforward  \\ \hline
+    
+    Cost & \ding{55} Cloud costs might be high & \ding{51} No cloud cost when computations are performed on-device \\ \hline
+    
+    Network latency & \ding{55} Network latency is present & \ding{51} No network latency \\ \hline
+    
+    Inference latency & \ding{51} Usually faster inference due to more powerful machines & \ding{55} ML models runs slower \\ \hline
+
+    Hardware constraints & \ding{51} Fewer constraints & \ding{55} More constraints, such as limited memory, battery consumption, etc. \\ \hline
+
+    Privacy & \ding{55} Less privacy as user data is transferred to the cloud & \ding{51} More privacy since data never leaves the device \\ \hline
+
+    Dependency on internet connection & \ding{55} Internet connection needed to send and receive data to the cloud & \ding{51} No internet connection needed \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Model compression}
+
+Making a model smaller. This is necessary  to reduce the inference latency and model size.
+
+\subsection{Knowledge distillation}
+
+Train a small model (student) to mimic a larger model (teacher).
+
+\subsection{Pruning}
+
+Finding the least useful parameters and setting them to zero. This leads to sparser models which can be stored more efficiently.
+
+\subsection{Quantization}
+
+Model parameters are often represented with 32-bit floating numbers.
+
+Quantization-aware training.
+
+Model compression survey.
+
+\section{Test in production}
+
+Test the model with real traffic.
+
+\subsection{Shadow deployment}
+
+Deploy the new model in parallel with the existing model. Each incoming request routed to both models, but the existing model's prediction is served to the user.
+
+\subsection{A/B testing}
+
+Deploy the new model in parallel with the existing model. A portion of the traffic is routed to the newly developed model (5\%), while the remaining requests are routed to the existing model (95\%).
+
+\subsection{Canary release}
+
+Does the model have the potential for bias across different attributes such as age, gender, race, etc.? How would you fix this? What happens if someone with malicious intent gets access to your system?
+
+\subsection{Interleaving experiment}
+
+\subsection{Bandits}
+
+\section{Prediction pipeline}
+
+Serve requests in production.
+
+\subsection{Batch prediction}
+
+Make predictions periodically. Two major drawbacks. First, the model becomes less responsive to changing preferences of users. Secondly, it is only possible if we know in advanced what needs to be pre-computed.
+
+\subsection{Online prediction}
+
+Predictions are generated and returned as soon as request arrives. The main problem is the model might take too long to generate predictions.
+
+User $\rightarrow$ Prediction pipeline $\rightarrow$ Personalized feed for the user
+
+Stream of the new data and interactions $\rightarrow$ Data preparation pipeline $\leftrightarrow$ Prediction pipeline
+
+\section{Talking points}
+
+Where should the computations take place during the inference: in the cloud or on-device?
+
+Is model compression needed? What are some commonly used compression techniques?
+
+Is online prediction or batch prediction more suitable? What are the trade-offs?
+
+Is real-time access to features possible? What are the challenges?
+
+How should we test the deployed model in production?
+
+An ML system consists of various components working together to serve requests. What are the responsibilities of each component in the proposed design?
+
+What technologies should we use to ensure that serving is fast and scalable?

@@ -1,0 +1,67 @@
+\chapter{Evaluation}
+\label{Chapter5}
+
+Using different metrics to understand an ML model's performance.
+
+\section{Offline evaluation}
+
+Evaluating the performance of ML models during the model development phase.
+
+First make predictions using the evaluation dataset. 
+
+Next, use various offline metrics to measure how close the predictions are to the ground truth values.
+
+\begin{table}[ht]
+    \caption{Popular metrics in offline evaluation
+    \label{metrics_offline}}
+    \centering
+    \begin{tabular}{|p{4cm}|p{10.63cm}|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Task} & \textbf{Offline metrics} \\ \hline
+    Classification & Precision, recall, F1 score, accuracy, ROC-AUC, PR-AUC, confusion matrix  \\ \hline
+    Regression & MSE, MAE, RMSE \\ \hline
+    Ranking & Precision@k, recall@k, MRR, mAP, nDCG \\ \hline
+    Image generation & FID, Inception score \\ \hline
+    Natural language processing & BLUE, METEOR, ROUGE, CIDEr, SPICE \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Online evaluation}
+
+Evaluating how the model performs in production after deployment.
+
+\begin{table}[ht]
+    \caption{Possible metrics in online evaluation
+    \label{metrics_online}}
+    \centering
+    \begin{tabular}{|p{4cm}|p{10.63cm}|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Problem} & \textbf{Online metrics} \\ \hline
+    Ad click prediction & Click-through rate, revenue lift, etc.  \\ \hline
+    Harmful content detection & Prevalence, valid appeals, etc. \\ \hline
+    Video recommendation & Click-through rate, total watch time, number of completed video, etc. \\ \hline
+    Friend recommendation & Number of requests sent per day, number of requests accepted per day, etc. \\ \hline
+    \end{tabular}
+\end{table}
+
+Gauges your business sense, your thought process and your reasons for choosing certain metrics.
+
+\section{Talking points}
+
+\subsection{Online metrics}
+
+Which metrics are important for measuring the effectiveness of the ML system online? How do these metrics relate to the business objective?
+
+\subsection{Offline metrics}
+
+Which offline metrics are good at evaluating the model's predictions during the development phase?
+
+\subsection{Fairness and bias}
+
+Does the model have the potential for bias across different attributes such as age, gender, race, etc.? How would you fix this? What happens if someone with malicious intent gets access to your system?
