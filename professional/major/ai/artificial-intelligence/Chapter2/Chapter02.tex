@@ -1,5 +1,7 @@
-\chapter{Search}
+\chapter{Uniformed Search}
 \label{Chapter2}
+
+Original slide: \footnote{\url{https://inst.eecs.berkeley.edu/~cs188/fa26/assets/lectures/cs188-fa26-lec02.pdf}}.
 
 \section{Why do we care about search?}
 
@@ -131,6 +133,32 @@ Uninformed search method is the tree search (general tree search) have a specifi
 
 \subsubsection{Depth-First Search}
 
+\paragraph{Strategy} Expand a deepest node first.
+
+\paragraph{Implementation} Fringe is a LIFO stack.
+
 \subsubsection{Breadth-First Search}
 
+\paragraph{Strategy} Expand a shallowest node first.
+
+\paragraph{Implementation} Fringe is a FIFO queue.
+
+When does DFS outperform BFS, and vice versa?
+
+Space complexity, leftmost path, rightmost path, based on counting the number of nodes in the fringe, etc.
+
+Iterative deepening search: Idea is to combine the benefits of DFS and BFS (Run a DFS with depth limit equal to 0, then 1, then 2, etc).
+
+Cost-sensitive search: BFS finds the shortest path in terms of number of actions.
+
 \subsubsection{Uniform-Cost Search}
+
+UCS finds the cheapest path in terms of total action cost.
+
+\paragraph{Strategy} Expand a cheapest node first.
+
+\paragraph{Implementation} Fringe is a priority queue (priority: cumulative cost).
+
+\subsection{The One Queue}
+
+All these search algorithms are the same except for fringe strategies.
