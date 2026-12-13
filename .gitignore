@@ -1,0 +1,47 @@
+# LaTeX build & auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nlo
+*.nls
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex.gz(busy)
+*.toc
+*.lof
+*.lot
+*.lol
+*.idx
+*.ind
+*.ilg
+*.ist
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.thm
+*.xwm
+*.dvi
+*.ps
+
+# Uncomment dòng dưới nếu bạn KHÔNG muốn đẩy file PDF xuất ra lên Git
+main.pdf
+*.pdf
+
+# OS & Editor temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
