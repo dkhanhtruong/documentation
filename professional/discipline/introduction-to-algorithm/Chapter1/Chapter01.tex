@@ -1,0 +1,160 @@
+\chapter{Foundations}
+\label{Chapter1}
+
+\section*{Introduction}
+
+\section{The Role of Algorithms in Computing}
+
+\subsection{Algorithms}
+An \textit{\textbf{algorithm}} is any well-defined computational procedure that takes some value, or set of values, as \textit{\textbf{input}} and produces some value, or set of values, as \textit{\textbf{output}} in a finite amount of time.
+
+Desired results of sorting problem called \textit{\textbf{instance}}/\textit{\textbf{problem}}.
+
+Many programs use it as an intermediate step, \textit{\textbf{sorting}} is a fundamental operation in computer science.
+
+The best algorithm depends on-among other factors-the number of items to be sorted, the extent to which the items are already somewhat sorted, possible restrictions on the item values, the architecture of the computer, and the kind of storage devices to be used: main memory, disks, or even—archaically—tapes.
+
+Three features of an algorithm is \textit{\textbf{correct}} if, for every problem instance provided as input, \textit{\textbf{halts}} finishes its computing in finite time-and outputs the correct solution to the problem instance, and \textit{\textbf{solves}} correctness the given computational problem.
+
+\subsubsection{What kinds of problems are solved by algorithms?}
+\begin{itemize}
+    \item The Human Genome Project, sophisticated algorithms.
+    \item The Internet.
+    \item Electronic commerce: public-key cryptography and digital signatures.
+    \item Linear programming.
+    \item Topological sorting.
+    \item N points in the plane, find convex hull. The convex hull is the smallest convex polygon containing the points.
+    \item In the general, 2 characteristics that are common to many interesting algorithmic problems:
+    \begin{itemize}
+        \item They have many candidate solutions, the overwhelming majority of which do not solve the problem at hand. Finding one that does, or one that is “best,” can present quite a challenge.
+        \item Fast Fourier Transform - FFT.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Data structure}
+Storage and organization data in order to facilitate access and modifications.
+
+Strengths and limitations of several of them.
+
+\subsubsection{Techniques}
+Teach techniques of algorithm design and analysis so that you can develop algorithms on your own.
+
+\subsubsection{Hard problems}
+Most of this book is about efficient algorithms.
+
+NP-complete.
+
+The set of NP-complete problems has the remarkable property that if an efficient algorithm exists for any one of them, then efficient algorithms exist for all of them.
+
+Efficient approximation algorithm.
+
+\subsubsection{Alternative computing models} \textit{\textbf{Online algorithms}}.
+
+\subsection{Algorithms as a technology}
+“Time is money”, time is even more valuable than money: you can get back money after you spend it, but once time is spent, you can never get it back.
+
+\subsubsection{Efficiency} Different algorithms devised to solve the same problem often differ dramatically in their efficiency. These differences can be much more significant than differences due to hardware and software.
+
+In general, as the problem size increases, so does the relative advantage of merge sort compare insertion sort.
+
+\subsubsection*{Algorithms and other technologies}
+\begin{itemize}
+    \item advanced computer architectures and fabrication technologies,
+    \item easy-to-use, intuitive, graphical user interfaces (GUIs),
+    \item object-oriented systems,
+    \item integrated web technologies,
+    \item fast networking, both wired and wireless,
+    \item machine learning (is itself a collection of algorithms),
+    \item mobile devices,
+    \item data science, is an interdisciplinary field with the goal of extracting knowledge and insights from structured and unstructured data (uses methods from statistics, computer science, and optimization) with design analysis and design of algorithms is fundamental to the field.
+\end{itemize}
+
+\subsection*{Problems}
+
+\subsection*{Chapter Notes }
+
+\section{Getting Started}
+
+\subsection{Insertion sort}
+\textbf{Input}: A sequence of \textit{n} numbers $\left \langle a_1,a_2,...,a_n \right \rangle$.
+
+\textbf{Output}: A permutation (reordering) $\left \langle a_1',a_2',...,a_n' \right \rangle$ of the input sequence
+such that $a_1' \le a_2' \le...\le a_n'$
+
+The numbers to be sorted are also known as the \textbf{\textit{}}keys.
+
+When we want to sort numbers, it’s often because they are the keys associated with other data, which we call \textbf{\textit{satellite data}}.
+
+Together, a key and satellite data form a \textbf{\textit{record}}.
+
+What separates \textbf{\textit{pseudocode}} from real code is that in pseudocode, we employ whatever expressive method is most clear and concise (ignores aspects of software engineering-such as data abstraction, modularity, and error handling-in order to convey the essence of the algorithm more concisely) to specify a given algorithm.
+
+\textbf{\textit{Insertion sort}} works as the way many people sort a hand of playing card.
+
+INSERTION-SORT($A,n$)
+    
+    for $i$ = 2 to $n$
+	
+    \quad key = $A[i]$
+    
+	\quad //Insert $A[j]$ into the sorted sequence $A[1..j - 1]$
+    
+	\quad  $j = i - 1$
+    
+	\quad  while $j > 0$ and $A[j] > key$
+    
+	\quad \quad $A[j + 1] = A[j]$
+    
+	\quad \quad $j = j - 1$
+    
+	\quad  $A[j + 1] = key$
+
+\subsubsection{Loop invariants and the correctness of insertion sort}
+
+\subsection{Analyzing algorithms}
+Analyzing an algorithm has come to mean predicting the resources that the algorithm requires as memory, communication bandwidth, or energy consumption. Most often, however, you’ll want to measure computational time.
+
+Before you can analyze an algorithm, you need a model of the technology that it runs on, including the resources of that technology and a way to express their costs.
+
+\subsubsection{Analysis of insertion sort}
+Running time: The most natural measure is the number of items in the input.
+
+Size of output: The number of primitive operations or “steps” executed.
+
+\subsubsection{Order of growth}
+
+\subsection{Designing algorithms}
+Incremental
+
+\subsubsection{The divide-and-conquer method}
+
+\subsubsection{Analyzing divide-and-conquer algorithms}
+\paragraph{Analysis of merge sort}
+
+\subsection*{Problems}
+
+\subsection*{Chapter notes}
+
+\section{Characterizing Running Times}
+f
+
+141
+\subsection{\texorpdfstring{$O$-notation, $\Omega$-notation, and $\Theta$-notation}{O-notation, Omega-notation, and Theta-notation}}
+\subsection{Asymptotic notation: formal definitions}
+\subsection{Standard notations and common functions}
+\section{Divide-and-Conquer}
+f
+\subsection{Multiplying square matrices}
+\subsection{Strassen’s algorithm for matrix multiplication}
+\subsection{The substitution method for solving recurrences}
+\subsection{The recursion-tree method for solving recurrences}
+f
+\subsection{The master method for solving recurrences}
+\subsection{Proof of the continuous master theorem}
+\subsection{Akra-Bazzi recurrences}
+\section{Probabilistic Analysis and Randomized Algorithms}
+f
+\subsection{The hiring problem}
+\subsection{Indicator random variables}
+\subsection{Randomized algorithms}
+\subsection{Probabilistic analysis and further uses of indicator random variables}
