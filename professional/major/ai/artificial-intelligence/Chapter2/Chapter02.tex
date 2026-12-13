@@ -1,0 +1,136 @@
+\chapter{Search}
+\label{Chapter2}
+
+\section{Why do we care about search?}
+
+A ubiquitous problem in everyday life?
+
+\begin{itemize}
+    \item How did you even get to this lecture hall at all? How will you get home?
+    \item Which classes should you take, in which order, to achieve your life goals?
+\end{itemize}
+
+Lost \& Found of Kathryn Schulz.
+
+Pathing / routing problems (both for people + robots).
+
+Chip design (routing wires).
+
+Resource planning problems.
+
+Robot motion planning.
+
+Protein design.
+
+Language analysis.
+
+Machine translation.
+
+Video games.
+
+Speech recognition.
+
+\section{Agents that Plan Ahead}
+
+That called the general-based function name on hypothesized, that contains  goal-based, utility-based, MDP, search problem, adversarial search...
+
+\subsection{Reflex Agents}
+
+Choose action based on current percept (and maybe memory).
+
+May have memory or a model of the world’s current state.
+
+Do not consider the future consequences of their actions.
+
+Consider how the world IS.
+
+\subsection{Planning Agents}
+
+Ask “what if”.
+
+Decisions based on (hypothesized) 
+consequences of actions.
+
+Must have a model of how the world evolves in response to actions.
+
+Must formulate a goal (test).
+
+Consider how the world WOULD BE.
+
+\subsection{Optimal vs. complete planning}
+
+\subsection{Planning vs. replanning}
+
+\section{Search Problems}
+
+Consists of:
+
+\begin{itemize}
+    \item A state space.
+    \item A successor function
+(with actions, costs).
+    \item A start state and a goal test.
+\end{itemize}
+
+A solution is a sequence of actions (a plan) which transforms the start state to a goal state.
+
+\subsection{Search Problems Are Models}
+
+\subsection{State Space}
+
+The world state includes every last detail of the environment
+
+A search state keeps only the details needed for planning (abstraction).
+
+Search state unnecessary is the world state.
+
+Eat all dots while keeping the ghosts perma-scared: Agent position, dot booleans, power pellet booleans, remaining scared time.
+
+\subsection{State Space Graphs and Search Trees}
+
+\subsubsection{State Space Graphs}
+
+State space graph: A mathematical 
+representation of a search problem
+
+\begin{itemize}
+    \item Nodes are (abstracted) world configurations.
+    \item Arcs represent successors (action results).
+    \item The goal test is a set of goal nodes (maybe only one)
+\end{itemize}
+
+In a state space graph, each state occurs only once!
+
+\subsubsection{Search Trees}
+
+A “what if” tree of plans and their outcomes.
+
+The start state is the root node.
+
+Children correspond to successors.
+
+Nodes show states, but correspond to PLANS that achieve those states.
+
+\textbf{For most problems, we can never actually build the whole tree} (On demand, optimize that programming).
+
+\subsection{General Tree Search}
+
+\lstinputlisting[language=Python]{SourceCode/general_tree_search.py}
+
+No check visited when it have cycle.
+
+Memory problem.
+
+Which fringe nodes to explore?
+
+Strategy is how define a specific search algorithm.
+
+\subsection{Uninformed Search Method}
+
+Uninformed search method is the tree search (general tree search) have a specific strategy provided only the \textbf{problem formulation} (search problem definition).
+
+\subsubsection{Depth-First Search}
+
+\subsubsection{Breadth-First Search}
+
+\subsubsection{Uniform-Cost Search}
