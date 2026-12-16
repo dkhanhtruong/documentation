@@ -54,6 +54,31 @@ Heurisrics are always tailored to the particular world in which they operate.
 
 \section{Greedy search}
 
+Expands the node that seems closest to the goal.
+
+\section{A* search}
+
+\subsection{Combining ucs and greedy search}
+
+Uniform cost search orders by path cost, or backward cost $g(n)$.
+
+Greedy orders by goal proximity, or forward cost $h(n)$
+
+A* search orders by the sum:
+
+\begin{equation}
+    \label{a*_search}
+    f(n) = g(n) + h(n)
+\end{equation}
+
+What went wrong?
+
+Actual bad goal cost less than estimated good goal cost.
+
+The problem is we need estimates to be less than actual costs.
+
+\subsubsection{Admissibility heuristic}
+
 
 
 
