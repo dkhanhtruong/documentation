@@ -1,3 +1,241 @@
 \chapter{Foundations}
 \label{Chapter1}
 
+Huỳnh Quyết Thắng, Nguyễn Hữu Đức
+
+\section{Tổng quan điện toán đám mây}
+\subsection{Lịch sử ra đời}
+Ra đời từ những năm 1950 khi \textbf{large-scale mainframe computers} được triển khai tại một số cơ sở giáo dục và tập đoàn lớn. Các tài nguyên tính toán được truy cập từ \textbf{thin clients, terminal}. Sự tương tác giữa nhiều người dùng sử dụng, chia sẻ tài nguyên tính toán sinh ra khái niệm \textbf{time-sharing}.
+
+1960 - 1990, \textbf{public utility} - cung cấp tài nguyên tính toán dưới dạng dịch vụ.
+
+1990s, \textbf{point-to point data circuits}, cung ứng các dịch vụ mạng riêng ảo với giá thấp. Tạo tiền đề mở rộng khái niệm điện toán đám mây không chỉ chia sẻ băng thông mạng mà còn cho phép chia sẻ cả tài nguyên máy chủ vật lý bằng việc cung cấp các máy chủ ảo.
+
+2006, Amazon cung cấp Amazon Web Services (AWS), thương mại hóa điện toán đám mây.
+
+2008, Eucalyptus, nền tảng điện toán đám mây mã nguồn mở đầu tiên. Google App Engine, Microsoft Azure, Nimbus,...
+\subsection{Khái niệm}
+Mô hình cung cấp tài nguyên và dịch vụ điện toán dưới dạng mạng Internet theo nhu cầu sử dụng của người sử dụng, tiết kiệm từ việc đầu tư nhân lực, công nghệ, hạ tầng để triển khai mà không cần phải trực tiếp sở hữu, vận hành.
+
+Salesforce.
+
+Theo định nghĩa của \href{https://csrc.nist.gov/projects/cloud-computing}{National Institute of Standards and Technology} về điện toán đám mây.
+\subsection{Các đặc tính}
+\paragraph{On-demand self-service} Tự yêu cầu và cấp phát sử dụng các tài nguyên tính toán (CPU, storage, VM,...) một cách tự động mà không cần tương tác trực tiếp với nhân viên nhà cung cấp.
+\paragraph{Broad network access} Các dịch vụ được phân phối qua mạng Internet, sử dụng các cơ chế tiêu chuẩn cho phép các loại thiết bị, nền tảng khác nhau sử dụng.
+\paragraph{Resource pooling} Nhà cung cấp gom tài nguyên tính toán để phục vụ nhiều khách hàng, được cấp phát động theo yêu cầu.
+\paragraph{Rapid elasticity} Các tài nguyên tính toán có thể mở rộng hoặc tiết giảm không giới hạn định theo nhu cầu tại bất kỳ thời điểm nào.
+\paragraph{Measured service} Đo lường và giám sát mức sử dụng tài nguyên cho từng cá nhân.
+\subsection{Sơ lược các công nghệ ứng dụng}
+\subsubsection*{Virtualization} 
+Công nghệ quan trọng nhất trong điện toán đám mây.
+
+Cho phép tạo ra các \textit{thực thể ảo} có tính năng tương đương \textit{thực thể vật lý} như storage device, microprocessor,...
+\paragraph{Hardware Virtualization} Tạo ra các Virtual/Guest Machine (điều hành bởi Guest OS) có cơ chế hoạt động giống khi cài đặt trên Host Machine.
+
+Chia nhỏ tài nguyên vật lý để tối ưu hóa hiệu năng sử dụng.
+
+Phần mềm tạo và quản lý các máy ảo gọi là \textbf{hypervisor}.
+
+Host/Guest \textbf{firmware} đều có nhiệm vụ khởi tạo phần cứng và bắt đầu quá trình boot OS.
+\subsubsection*{Automation, Dynamic Orchestration}
+Đảm bảo, cam kết chất lượng cho việc cung cấp dịch vụ điện toán.
+\subsubsection*{Distributed Computing}
+Sự kết hợp của hạ tầng mạng và nhiều máy chủ vật lý phân tán trên một hay nhiều data centers.
+\subsubsection*{Web Services}
+Cho phép người dùng với ứng dụng tương tác với cloud.
+\subsection{Ưu, nhược điểm}
+\subsubsection{Ưu điểm}
+\paragraph{Triển khai nhanh chóng} Loại bỏ một số công việc đòi hỏi thời gian lớn như chuẩn bị thiết bị, cài đặt và cấu hình phần mềm, đưa các ứng dụng vào đám mây,...
+\paragraph{Giảm chi phí} Được giảm đáng kể do chi phí vốn đầu tư được chuyển sang chi phí duy trì hoạt động.
+\paragraph{Đa phương tiện truy cập} Truy cập hệ thống, sử dụng tài nguyên mà không quan tâm đến vị trí hay thiết bị sử dụng của người dùng. Cơ sở hạ tầng off-site.
+\paragraph{Chia sẻ} Cho phép tập trung cơ sở hạ tầng để phục vụ các bài toán với chi phí thấp hơn khi đầu tư hệ thống máy chủ ngay từ đầu.
+\paragraph{Khả năng chịu tải nâng cao}  Về lý thuyết, tài nguyên tính toán trên đám mây là vô hạn...
+\paragraph{Độ tin cậy} Ổn định hơn trong việc sử dụng, bảo trì, khôi phục hệ thống.
+\paragraph{Tính co giãn linh động} Sự linh động, dễ dàng trong việc cung cấp tài nguyên theo nhu cầu thực tế của người sử dụng.
+\paragraph{Bảo mật} Nâng cao công nghệ, đặt ra rào cản, nhật ký truy cập. Cũng là nhược điểm.
+\subsubsection{Nhược điểm}
+\paragraph{Chi phí} Người sử dụng điện toán đám mây không có tài sản sau khấu hao chi phí đầu tư.
+\paragraph{Các công cụ giám sát và quản lý} BMC, CA, Novell, Amazon EC2.
+\paragraph{Chuẩn hóa đám mây} Chuẩn hóa giao tiếp và thiết kế, cung cấp giao diện quản lý và giao tiếp ứng dụng API.
+
+Distributed Management Task Force, Cloud Security Alliance, Open Cloud Consortium.
+\paragraph{Tính sẵn sàng} Sự sẵn sàng và liên tục của dịch vụ, thời gian gian sửa chữa và phục hồi dữ liệu.
+
+Chưa được đảm bảo, có thể xem là một trở ngại trong thực tế.
+\paragraph{Vấn đề tuân thủ hợp đồng cũng trở nên phức tạp} Giá điện, luật.
+\paragraph{Tính riêng tư} Vấn đề đáng quan tâm, hạ tầng an toàn thông tin cho đám mây vẫn đang là một chủ đề nghiên cứu khoa học.
+\paragraph{Cấp độ dịch vụ} Các gọi dịch vụ thường được định nghĩa trước và người sử dụng căn cứ vào nhu cầu và khả năng để chọn dịch vụ sẵn có.
+\paragraph{Khả năng tích hợp với hạ tầng thông tin sẵn có của tổ } Chưa có mô hình và cách thức thực hiện cụ thể?
+\subsection{Giới thiệu một số đám mây được sử dụng/Triển khai phổ biến hiện nay}
+\paragraph{Microsoft Azure} 2010, cung cấp các server ảo chạy trên Windows hoặc Unix, hỗ trợ đa ngôn ngữ lập trình. Phổ biến là các ứng dụng viết trên nền .NET của Microsoft.
+\paragraph{AWS} 2006, nền tảng đám mây thương mại đầu tiên và phổ biến nhất. NASA, Pinterest, Netflix.
+\paragraph{Nimbus} Đám mây mã nguồn mở hướng dịch vụ thông qua giao diện kết nối dựa trên chuẩn kết nối của AWS.
+\paragraph{GAE} Hỗ trợ cơ sở dữ liệu, thư viện lập trình, môi trường thực thi cho các ngôn ngữ lập trình phổ biến. Các ứng dụng sau khi triển khai trên GAE sẽ chạy trên các máy chủ ảo của Google.
+\subsection{Nội dung cơ bản của Giáo trình}
+\section{Nền tảng và Phân loại}
+\subsection{Data center}
+\subsubsection*{Khái niệm}
+Có nguồn gốc từ \textbf{main frames}, thời sơ khai của ngành công nghiệp máy tính 1990s.
+
+Sự ra đời của mô hình client-server, thúc đẩy phát triển các server thay thế dần các máy tính lớn tại các trường đại học và cơ sở nghiên cứu khoa học.
+
+Thuật ngữ \textbf{data center} chỉ các phòng máy tính được thiết kế riêng bên trong tổ chức, doanh nghiệp với những yêu cầu đặc biệt về nguồn điện, điều hòa không khí, cấu trúc liên kết thiết bị và mạng,...
+
+Là giải pháp hoàn chỉnh cho điều phối hoạt động, xử lý và lưu trữ dữ liệu,...
+
+Hệ thống phụ trợ như nguồn điện, hệ thống làm mát, báo cháy, an ninh bảo mật,...
+\subsubsection*{Các mô hình}
+\subsection{Virtualization}
+\subsubsection*{Khái niệm}
+Ảo hóa hệ thống là phân chia một máy chủ thành nhiều máy chủ ảo hoặc kết hợp nhiều máy chủ vật lý thành một máy chủ logic.
+\subsubsection*{Lợi ích}
+\begin{itemize}
+    \item Quản lý đơn giản
+    \item Triển khai nhanh
+    \item Phục hồi và lưu trữ hệ thống nhanh
+    \item Cân bằng tải và phân phối tài nguyên linh hoạt
+    \item Tiết kiệm chi phí
+    \item Tăng cường tính liên tục, hạn chế ngắt quãng
+\end{itemize}
+\subsubsection*{Kiến trúc}
+\paragraph{Hosted-based/Hosted Hypervisor} Sử dụng một lớp hypervisor chạy trên nền tảng OS, sử dụng các dịch vụ do OS cung cấp để phân chia tài nguyên tới các máy ảo.
+
+Mô hình chia làm bốn lớp hoạt động
+\subparagraph{Hardware}
+\subparagraph{Host OS}
+\subparagraph{Virtual Machine Monitor}
+\subparagraph{VM application/Hosted Virtualization}
+\paragraph{Hypervisor-based} Hypervisor chạy trực tiếp trên hardware, có khả năng điều khiển và kiểm soát phần cứng của máy chủ. Có thể quản lý cả các hệ điều hành chạy trên nó.
+
+Mô hình chia làm ba lớp chính
+\subparagraph{Hardware} I/O device, storage, microprocessor, network,...
+\subparagraph{Virtual Machine} Monitor Kết nối trực tiếp phần cứng và các ứng dụng máy ảo, quản lý và phân phối tài nguyên có các hệ điều hành nằm trên nó.
+\subparagraph{VM application/Bare-Mental Virtualization} Lấy tài nguyên từ phần cứng thông qua sự cấp phát và quản lý của hypervisor.
+
+\subparagraph{Monothic hypervisor}
+\subparagraph{Microkernel hypervisor}
+\paragraph{Hybrid} các lớp ảo hóa hypervisor chạy song song với Host OS, cả Host OS và Guest OS đều chạy trong chế độ hạt nhân.
+\subsubsection*{Ảo hóa trong điện toán đám mây}
+Trong điện toán đám mây, một trong những vấn đề nền tảng và cơ bản nhất là tính ảo hóa của hạ tầng bên dưới, giúp tối ưu hóa tài nguyên về mặt sử dụng năng lượng, sử dụng theo yêu cầu và khả năng mở rộng linh hoạt.
+
+Linux: IaaS, PaaS, Nimbus với Xen/KVM, OpenStack với KVM/QEMU, VMware với VMware Hypervisor, OpenVZ Linux Container với công nghệ OpenVZ...
+\paragraph{Khả năng trừu tượng hóa cần thiết} Các tài nguyên tính toán, lưu trữ, tài nguyên mạng được đồng nhất thành kho tài nguyên để cấp phát theo nhu cầu.
+\paragraph{Khả năng bao đóng} Mọi thao tác cài đặt, cập nhật trên nguồn tài nguyên ảo hóa chỉ diễn ra trong phạm vi máy ảo mà không ảnh hướng tới các máy ảo, tài nguyên không được cấp phát khác.
+\subparagraph{Sử dụng tài nguyên hiệu quả} Nhiều ứng dụng có thể chạy trên cùng một server.
+\subparagraph{Khả năng cấu hình cao} Yêu cầu tài nguyên như số lượng core, dung lượng bộ nhớ được thực hiện dễ dàng trong ảo hóa thay vì ở cấp độ phần cứng.
+\subparagraph{Khả năng sẵn sàng của ứng dụng cao} Khả năng phục hồi nhanh sau hư hỏng và nâng câp mà không gây ngắt quãng quá trình sử dụng của người dùng.
+\subparagraph{Khả năng đáp ứng cao} Cơ chế theo dõi và bảo trì tài nguyên một cách tự động.
+\subsubsection*{Ứng dụng ảo hóa trong doanh nghiệp}
+\begin{itemize}
+    \item Tiết kiệm chi phí (đầu tư, duy trì...)
+    \item Tiết kiệm không giand đặt máy chủ và năng lượng tiêu thụ.
+    \item Giảm thời gian khôi phục sự cố
+    \item Tận dụng hệ thống cho các môi trường kiểm thử ứng dụng.
+    \item Mở rộng hệ thống dễ dàng.
+    \item Khả năng tương thích với các chương trình cũ.
+\end{itemize}
+\paragraph{Các bước áp dụng công nghệ ảo hóa} Tất cả dữ liệu được ảo hóa trong đám mây giúp doanh nghiệp giảm thiểu chi phí vận hành bảo trì bảo dưỡng.
+\subparagraph{Tiếp nhận yêu cầu} Loại yêu cầu, thông tin khách hàng, hình thức tiếp nhận,...
+\subparagraph{Phân công người xử lý} Trực tiếp hoặc chuyển cho các bộ phận chức năng xử lý.
+\subparagraph{Quản lý kho tri thức} Quản lý các giải pháp xử lý các tình huống có sẵn. Tìm kiếm, trả lời và cập nhật giải pháp.
+
+CloudOffice.
+\subparagraph{Quản lý công việc} Bàn giao, lập kế hoạch; Báo cáo, theo dõi tiến độ và mức độ hoàn thành; Danh sách chưa báo cáo; Lịch làm việc.
+\subparagraph{Quản lý Hành chính} Công văn giấy tờ; Tài nguyên, tài sản; Văn phòng phẩm, công cụ và dụng cụ; Chấm công, báo cáo ngày; Tài liệu dùng chung; Tin tức nội bộ; Ngày làm việc; Thời gian làm việc, nghỉ phép.
+\subparagraph{CloudHelpdesk} Tiếp nhận và xử lý các vấn đề liên quan đến dịch vụ chăm sóc khách hàng tại tổ chức, doanh nghiệp. Kiểm soát chặt chẽ quy trình hỗ trợ.
+\subparagraph{CloudHRM} Tính năng quản lý xuyên suốt các thông tin về nhân viên từ lúc tuyển dụng đến nghỉ kết thúc làm việc.
+
+Quản lý nhân sự: Đợt đánh giá; Đánh giá, tổng hợp báo cáo; Tuyển dụng, hồ sơ, hợp đồng, nhân viên; Nhóm nhân viên, đào tạo.
+\subparagraph{CloudAccounting} Tính năng phục vụ các nghiệp vụ tài chính kế toán, cập nhật chế độ tài chính của tổ chức, doanh nghiệp.
+
+Quản lý tài chính kế toán: Tạm ứng; Tiền mặt, tiền gửi ngân hàng; Bán hàng, mua hàng; Lương, kho, thuế, tài sản.
+\paragraph{Kết luận} Lý thuyết công nghệ ảo hóa: Rain, San, High Availability.
+\subsection{Phân loại các mô hình điện toán đám mây}
+\paragraph{Infrastructure as a Service} Cung cấp tài nguyên xử lý, lưu trữ, mạng, hệ điều hành, các ứng dụng,...
+\paragraph{Platform as a Service} Khả năng triển khai trên hạ tầng điện toán đám mây bằng việc sử dụng ngôn ngữ lập trình, các thư viện, dịch vụ, công cụ được hỗ trợ từ bên thứ ba.
+\paragraph{Software as a Service} Cung cấp các dịch vụ phần mềm của nhà cung cấp được triển khai trên hạ tầng đám mây.
+
+Thin client interface.
+\subsection{Kiến trúc đám mây hướng thị trường}
+Một trong nhưng bài toán quan trọng là định giá cho tài nguyên trên đám mây để cho thuê.
+
+\paragraph{Định giá cố định} Đặc tả khả năng tính toán như dung lượng bộ nhớ được cấp phát, loại CPU, tốc độ,...
+\paragraph{Định giá theo đơn vị sử dụng} Lượng dữ liệu truyền tải, dung lượng bộ nhớ được sử dụng khi đã cấp phát,...
+\paragraph{Định giá theo thuê bao} "Tiên đoán". Được ứng dụng phần lớn trong mô hình SaaS.
+
+SLA (Service Level Agreement), QoS (Quality of Service)
+\paragraph{}
+
+\subsubsection*{Market Oriented Cloud}
+\paragraph{User/Broker} Gửi yêu cầu dịch vụ tới data center hay cloud để xử lý.
+\paragraph{SLA Resource Allocator} Trung gian giữa các cloud, và user, broker.
+\subparagraph{Service Request Examiner and Admission Control} Yêu cầu dịch vụ được gửi lần đầu được phiên dịch thành các yêu cầu QoS trước khi xác định chấp nhận hay từ chối
+\subparagraph{Pricing} Cơ chế quyết định cách yêu cầu dịch vụ được tính phí sử dụng. 
+\subparagraph{Accounting} Cơ chế theo dõi lưu lượng tài nguyên được sử dụng dụng để tính chi phí cho người sử dụng.
+\subparagraph{VM Moinitor} Cơ chế lưu vết, giám sát các máy ảo đang sử dụng và các thông tin về tài nguyên của chúng.
+\subparagraph{Dispatcher} Cơ chế thực thi việc cấp phát máy ảo cho các yêu cầu dịch vụ đã được chấp nhận.
+\subparagraph{Service Request Monitor} Cơ chế lưu vết tiến trình yêu cầu dịch vụ.
+\paragraph{VMs} Điểu khiển mở/tắt tự động phù hợp với yêu cầu sử dụng của stakeholders.
+\paragraph{Physical Machines} Tài nguyên hạ tầng của nhà cung cấp cloud. Chạy firmware hypervisor để cấp phát và chạy máy ảo.
+\subsection{Các công cụ mô phỏng}
+Hệ thống đám mây thương mại, các phần mềm cài đặt đám mây mã nguồn mở, công cụ mô phỏng môi trường đám mây.
+\subsubsection*{Kiến trúc CloudSim}
+\paragraph{SimJava} Low level. Công cụ mô phỏng sự kiện dùng để hiện thực những chức năng cốt lõi để mô phỏng cho lớp cao hơn như sắp xếp, xử lý sự kiện, khởi tạo các thành phần, quản lý mô phỏng đồng hồ.
+\paragraph{GridSim} Hỗ trợ mô hình hóa hệ thống mạng và liên kết đồng bộ những thành phần cơ bản như tài nguyên, tập dữ liệu, dịch vụ giám sát và lưu vết cho các lớp, phần mềm cao hơn.
+\paragraph{CloudSim} Kết quả hiện thực của GridSim. Hỗ trợ mô hình và mô hình hóa môi trường nền tảng đám mây, quản lý khởi tạo và thực thi các thực thể cốt lõi như máy ảo, thiết bị lưu trữ, ứng dụng,... trong suốt quá trình mô phỏng
+\paragraph{User-code} Cấu hình các chức năng liên quan đến máy chủ (số lượng, đặc tả máy chủ ảo,...), ứng dụng (số lượng tác vụ, yêu cầu đặc tả,...), VMs, số lượng người dùng.
+\subsubsection*{Mô hình mô phỏng đám mây}
+Được mô hình hóa trong chương trình mô phỏng bởi thành phần \textbf{data center} có trách nghiệm quản lý các VM trong chu kỳ sống của chúng.
+
+\textbf{Data center} được tạo bởi các tập hợp các \textbf{host}.
+
+\textbf{Host} là các node trong đám mây, hỗ trợ mô phỏng vi xử lý một nhân và đa nhân. Được tham số khả năng xử lý các \textbf{microprocessor CPU}, bộ nhớ, khả năng lưu trữ và chính sách định thời để xử lý việc cấp phát lõi tính toán cho VMs
+
+\textbf{Microprocessor CPU} được biểu diễn qua đơn vị \textbf{MIPS} - Milion of Instruction Per Second.
+
+Virtual Machine Provisioner phân phối VM phục vụ dịch vụ đến host, cung cấp một tập các phương thức cho người sử dụng.
+\subsubsection*{Mô hình cấp phát máy ảo VM}
+Grid computing.
+
+Triển khai tối đa công nghệ cà các công cụ ảo hóa.
+\subsubsection*{Mô hình chợ Cloud}
+Trung gian giữa nhà cung cấp và khách hàng.
+
+Mô hình chính sách, chi phí và giá cả.
+\paragraph{Chi phí mỗi bộ xử lý} 
+\paragraph{Chi phí mỗi đơn vị bộ nhớ} được kèm theo trong quá trình khởi tạo VM.
+\paragraph{Chi phí mỗi đơn vị lưu trữ} được kèm theo trong quá trình khởi tạo VM.
+\paragraph{Chi phí mỗi đơn vị bằng thông sử dụng} có trong quá trình truyền dữ liệu.
+\subsection{Câu hỏi và bài tập}
+\section{Lưu trữ và Xử lý dữ liệu}
+\subsection{Hệ thống lưu trữ phân tán và đồng nhất bộ nhớ NFS, AFS}
+\paragraph{NFS - Network File System} kiến trúc hệ thống tập tin phân tán
+\paragraph{AFS} 29
+\subsection{Hệ thống lưu trữ HDFS, GFS}
+\subsection{NoSQL Database}
+\subsection{Điện toán đám mây và dữ liệu }
+\subsection{Câu hỏi và bài tập}
+\section{An toàn và Bảo mật}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{Câu hỏi và bài tập}
+\section{Sử dụng dịch vụ}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{Câu hỏi và bài tập}
+\section{Giám sát, tránh lỗi và đảm bảo chất lượng}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{Câu hỏi và bài tập}
+\section{Các chủ đề nâng cao}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{}
+\subsection{Câu hỏi và bài tập}
