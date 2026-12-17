@@ -1,3 +1,310 @@
 \chapter{Foundations}
 \label{Chapter1}
 
+\section{Introduction}
+\paragraph{Abstraction} quá trình mô hình hóa đối tượng một cách đơn giản
+
+Tập trung vào các đặc điểm cốt lõi, che giấu 
+chi tiết cài đặt và cung cấp giao diện đơn giản cho người dùng.
+\subparagraph{Trừu tượng hóa dữ liệu} quá trình mô hình hóa các thuộc tính của lớp dựa trên thuộc tính của đối tượng.
+\subparagraph{Trừu tượng hóa hành vi} quá trình mô hình hóa các phương thức của lớp dựa trên các hành động của các đối tượng.
+
+Được thể hiên thông qua \textbf{abstract class} và \textbf{interface}.
+\paragraph{Encapsulation} gom \textbf{dữ liệu} (thuộc tính có giá trị cụ thể) và \textbf{thao tác} (hành vi) thành một thể thống nhất (class).
+
+Cơ chế này giúp \textbf{che giấu thông tin}, kiểm soát quyền truy cập dữ liệu giữa các tác nhân (internal và external).
+
+Được thể hiện thông qua \textbf{access modifier}.
+\paragraph{Inheritance} cho phép \textbf{lớp con} (sub/child/derived class) tái sử dụng và mở rộng thuộc tính và hành vi của \textbf{lớp cha} (super/parent/base class).
+
+Lớp cha thường được hình thành thông qua quá trình generalization - gom cách thành phần giống nhau của các lớp ban đầu và tổng quát hóa thành các lớp mới mang tính tổng quát hơn lớp ban đầu. 
+\paragraph{Polymorphism} khả năng sử dụng cùng một phương thức nhưng trả về kết quả khác nhau giữa các đối tượng khác nhau.
+
+Được thể hiện thông qua phương thức \textbf{overloading(nạp chồng)} và \textbf{overriding(ghi đè)}.
+\section{Class}
+\textbf{Template} định nghĩa \textbf{property} và \textbf{method} của các \textbf{object}.
+\subsection{Access modifier} 
+\paragraph{private} được truy cập từ các thành viên trong \textbf{cùng một lớp}.
+\paragraph{default} được mặc định khi không được khai báo xác định tường minh, được truy cập từ các thành viên trong cùng một lớp và \textbf{các lớp trong cùng một gói}.
+\paragraph{protected} được truy cập từ các thành viên trong cùng một lớp, các lớp trong cùng một gói và \textbf{các lớp con kế thừa nó}.
+\paragraph{public} được truy cập từ \textbf{mọi phạm vi}.
+\subsection{Non-access modifier}
+\paragraph{static}
+\paragraph{final}
+\paragraph{abstract}
+\paragraph{synchronized}
+\paragraph{volatile}
+\paragraph{transient}
+\paragraph{native}
+\subsection{Syntax}
+\begin{minted}{java}
+    [access_modifier] [non-access_modifier] class ClassName { 
+        [Fields/Properties]
+        [Constructors]
+        [Methods]       
+    }
+\end{minted}
+\subsection{Property}
+\subsubsection{Syntax}
+\begin{minted}{java}
+    [access_modifier] [non-access_modifier] DataType propertyName;
+\end{minted}
+\subsubsection{Classify property}
+\paragraph{Normal property}
+\paragraph{Static property} biến \textbf{dùng chung} cho tất cả các đối tượng, được sử dụng thông qua tên lớp mà không cần tạo đối tượng.
+\paragraph{Final property}
+\subsection{Method}
+\subsubsection{Syntax}
+\begin{minted}{java}
+    [access_modifier] [non-access_modifier] DataType methodName([Parameters]);
+\end{minted}
+\subsubsection{Classify method}
+\paragraph{Constructor} được gọi đầu tiên khi tạo đối tượng.
+
+\subparagraph{Syntax}
+\begin{minted}{java}
+        [access_modifier] ClassName [Parameters];
+\end{minted}
+\subparagraph{Classify constructor}
+\begin{itemize}
+    \item Default constructor: được tạo ra khi không khai báo tường minh, không tham số.
+    \item Constructor: has reference.
+    \item Copy constructor
+\end{itemize}
+\paragraph{Accessor method}
+\subparagraph{getter} lấy giá trị của một thuộc tính.
+
+Syntax:
+\begin{minted}{java}
+        [access_modifier] datatype getMethodName();
+        [access_modifier] boolean isMethodName();
+\end{minted}
+\subparagraph{setter} thay đổi giá trị của một thuộc tính.
+
+Syntax: 
+\begin{minted}{java}
+        [access_modifier] void setMethodName([Parameters]);
+\end{minted}   
+\paragraph{Static method}  hàm \textbf{dùng chung} cho tất cả các đối tượng lớp, có thể sử dụng trực tiếp mà không cần tạo thêm đối tượng. Chỉ truy xuất được các thành viên \textbf{tĩnh} mà không được truy xuất vào các thành viên bình thường khác của lớp.
+\paragraph{Abstract method}
+\section{Object}
+\textbf{Instance (thể hiện)} của một class, là thực thể thực sự hoạt động trong hệ thống.
+\subsection{Defined by}
+\subsubsection*{Identity} object name.
+\subsubsection*{State} present value of object.
+\subsubsection*{Behavior}
+\subsection{Initial syntax}
+\begin{minted}{java}
+    ClassName objectName = new ClassName([Arguments]);
+\end{minted}   
+\subsection{Access by object}
+\begin{minted}{java}
+    objectName.propertyName;
+    objectName.methodName([Argument]);
+\end{minted}
+\section{This reference}
+Tham số ngầm định.
+\section{Initialization block}
+Khởi tạo giá trị cho thuộc tính. Khối này được
+gọi khi đối tượng được tạo. Chạy trước cả một constructor.
+
+Các cách có thể khi khởi tạo giá trị cho thuộc tính:
+\begin{itemize}
+    \item Gán lúc khai báo.
+    \item Khởi tạo bằng constructor.
+    \item Khởi tạo bằng Initialization block.
+\end{itemize}
+
+\subsection*{Syntax}
+\begin{minted}{java}
+    // Fields
+    {
+    
+    }
+    // Constructor
+    // Methods
+\end{minted}
+\subsection*{Static initialization block}
+Khởi động thuộc tính tĩnh, chỉ chạy một lần duy nhất.
+\begin{minted}{java}
+    // Fields
+    static {
+    
+    }
+    // Constructor
+    // Methods
+\end{minted}
+\section{Overloading}
+Khả năng định nghĩa nhiều phương thức \textbf{cùng tên}, nhưng khác về danh sách \textbf{tham số} đầu vào (số lượng, kiểu dữ liệu của tham số).
+
+Tăng khả năng mở rộng chương trình, ít sửa đổi.
+\section{UML notation}
+\section{Package}
+\textbf{Gom nhóm} các lớp, giao diện, và các gói con khác. Đảm bảo tính \textbf{duy nhất} trong tên lớp.
+
+Cách sử dụng lớp thuộc gói khác:
+\begin{itemize}
+     \item Dùng đầy đủ tên lớp.
+     \item import đến class cụ thể trong package.
+     \item import tất cả các class trong package. (*)
+     \item import tĩnh. (import static)
+\end{itemize}
+
+Các gói chuẩn trong Java nằm trong hai gói \textbf{java} và \textbf{javax}.
+\section{Quan hệ giữa lớp và đối tượng}
+Object is an \textbf{instance} of class,  class is an \textbf{abstraction} of object.
+
+Các đối tượng của cùng một lớp sẽ có \textbf{cùng} các thuộc tính và phương thức.
+\section{Quan hệ giữa hai lớp}
+\paragraph{Association relation} 2 lớp A và B có mối quan hệ kết hợp nếu lớp A có thuộc tính kiểu lớp B hoặc lớp B có thuộc tính kiểu lớp A.
+\paragraph{Aggregation relation (part-whole)} khi đã có Association.
+
+Lớp A có thuộc tính kiểu lớp B, nếu đối tượng a của A bị hủy thì đối tượng b (thuộc tính của đối tượng a) của B vẫn tồn tại.
+\paragraph{Composition relation (has-a)} khi đã có Association.
+
+Lớp A có thuộc tính kiểu lớp B, nếu đối tượng a của A bị hủy thì đối tượng b (thuộc tính của đối tượng a) của B cũng bị hủy.
+\paragraph{Multiplicity (bản số)} 0..*
+\paragraph{Dependency relation (uses-a)} không có Association relation.
+
+Đối tượng kiểu lớp B có thể là đối số, kết quả trả về hoặc biến cục bộ trong các phương thức của lớp A.
+\paragraph{Inheritance relation (is-a)} A là lớp cha, trường hợp tổng quát của lớp B, B là lớp con, trường hợp đặc biệt của lớp A.
+\section{Inner class}
+\section{Immutable Class}
+\section{ArrayList Class}
+
+\section{Abstraction}
+\section{Encapsulation}
+\section{Inheritance}
+Cho phép các subclass \textbf{tái sử dụng} lại property và method của baseclass. Có thể mở rộng và ghi đè.
+\begin{minted}{java}
+    class ClassB extends ClassA {
+    
+    }
+\end{minted}
+\subsection{Classify}
+\subsubsection{Single}
+\subsubsection{Multilevel}
+\subsubsection{Hierarchical}
+\subsubsection{Multiple}
+Kế thừa trong Java
+\begin{itemize}
+    \item Không hỗ trợ multiple inheritance đối với class, chỉ hỗ trợ ở interface.
+    \item Không được phép kế thừa lớp final.
+    \item Ngầm định class luôn có một superclass (Object) khi không khai báo tường minh.
+\end{itemize}
+\subsection{Constructor}
+Subclass không được kế thừa trực tiếp các constructor từ baseclass.
+
+Khi khởi tạo các object từ subclass, các constructor sẽ được gọi theo thứ các lớp là object class, baseclass,..., subclass. Nhưng thứ tự thực thi lệnh là từ baseclass trở về trước.
+\subsection{Super}
+Cho phép subclass truy xuất vào các thành viên với đối số cụ thể phù hợp với tham số của thành viên ở baseclass.
+
+Chỉ được đặt câu lệnh này ở dòng đầu tiên trong lớp kế thừa.
+\subsubsection{Gọi constructor}
+\begin{minted}{java}
+    super([Arguments]);
+\end{minted}
+\subsubsection{Gọi property và method}
+\begin{minted}{java}
+    super.propertyName;
+    super.methodNameOfBaseClass([Arguments]);    
+\end{minted}
+\subsection{Overriding}
+Lớp con ghi đè các method của lớp cha để định nghĩa hành vi riêng của bản thân nó.
+
+Khi ghi đè, tên phương thức, danh sách tham số và kiểu trả về và cả access modifier phải giống với phương thức được ghi đè của lớp cha.
+
+Đối với các phương thức tĩnh trong quan hệ kế thừa không được ghi đề do mỗi phương thức giữa 2 lớp là 2 phương thức riêng biệt. Nên khi được \textbf{dynamic binding} sẽ trả về kết quả theo lớp cha (DeclaredType).
+\subsection{Dynamic binding}
+Cơ chế xác định phương thức nào sẽ được gọi tại thời điểm runtime.
+\begin{minted}{java}
+    DeclaredType variableName = new ActualType();
+    variableName.methodName();
+\end{minted}
+
+Khi biến gọi phương thức, máy ảo Java sẽ tìm kiếm theo thứ tự từ lớp hiện tại (ActualType) đến các lớp cha khác của nó (DeclaredType). 
+\section{Object class}
+Các phương thức
+\begin{minted}{java}
+    toString(): chuỗi đại diện cho đối tượng
+    equal(Object obj): so sánh hai đối tượng
+    hashCode(): trả về mã băm của đối tượng
+    clone(): sao chép đối tượng này ra đối tượng mới
+    getClass(): trả về tên của lớp tạo ra đối tượng
+\end{minted}
+\section{Polymorphism}
+Khả năng đối tượng có nhiều hình thức.
+\subsection{Abstract class}
+Không thể tạo được đối tượng từ lớp này.
+\subsubsection{Phương thức trừu tượng}
+Phương thức chỉ khai báo, không có phần triển khai/thân.
+
+Khi lớp con kế thừa lớp cha - lớp trừu tượng, nếu không thực \textbf{hiện thực/overriding} lại tất cả các phương thức trừu tượng của lớp cha thì lớp con cũng là lớp trừu tượng.
+\subsection{Interface}
+Hỗ trợ đa kế thừa. \\
+Các thành viên trong một interface được định nghĩa
+\paragraph{Thuộc tính} static, final.
+\paragraph{Phương thức} pulic abstract, static, default (Java 8), private (Java 9).
+\begin{minted}{java}
+    [access_modifier] [non-access_modifier] interface InterfaceName { 
+        [Fields/Properties]
+        [Methods]       
+    }
+\end{minted}
+
+Giao diện kế thừa giao diện
+\begin{minted}{java}
+    interface SubInterfaceName extends SuperInterfaceName { 
+    
+    }
+\end{minted}
+
+Hiện thức hóa giao diện
+\begin{minted}{java}
+    interface ClassName implements InterfaceName { 
+    
+    }
+\end{minted}
+
+Lớp \textbf{hiện thực hóa} interface phải \textbf{implements} tất cả các phương thức, hoặc không bản thân lớp đó sẽ thành lớp trừu tượng.
+
+Không thể tạo đối tượng.
+
+Không có constructor.
+
+Giao diện không được phép kế thừa lớp.
+
+Hinh h1 = new HinhChuNhat(15, 12);
+\subsection{Comparable interface}
+So sánh hai đối số.
+\begin{minted}{java}
+    public interface Comparable<E> { 
+        public int compareTo(E obj);
+    }
+\end{minted}
+\subsection{Cloneable interface}
+Tạo bản sao các đối tượng.
+\begin{minted}{java}
+    public interface Cloneable { 
+
+    }
+\end{minted}
+\subsection{Lambda expression}
+Hỗ trợ functional programming, khai thác về mặt hiệu suất.
+
+Mục đích chính để hiện thực các giao diện có \textbf{duy nhất} một phương thức trừu tượng.
+
+Giúp cho việc lập trình ngắn gọn, đơn giản và dễ hiểu hơn.
+\begin{minted}{java}
+    ([datatype] v1,...[datatype] vn) -> {
+        <statement>;
+    }
+\end{minted}
+\subsubsection*{Stream programming}
+DatatypeStream.
+\subsection{Generic programming}
+Tham số hóa kiểu dữ liệu.
+
+Trong Java, các kiểu dữ liệu được khai báo trong kiểu Generic là \textbf{wrapper class}.
+
+Sử dụng E, T để khai báo.

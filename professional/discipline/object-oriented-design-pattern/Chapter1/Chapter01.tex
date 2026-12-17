@@ -1,3 +1,102 @@
 \chapter{Foundations}
 \label{Chapter1}
 
+\section{Giới thiệu thiết kế hướng đối tượng}
+\subsection*{Tổng quan}
+Tập trung vào việc \textbf{thiết kế các lớp đối tượng} và \textbf{mối quan hệ giữa các lớp}.
+
+Sự tương tác giữa các \textbf{đối tượng} trong hệ thống được tạo ra bởi các lớp.
+
+Dễ \textbf{mở rộng} và \textbf{thích ứng sự thay đổi}.
+\subsection*{Các đặc tính của hướng đối tượng}
+\paragraph{Abstraction} Thể hiện thông qua \textbf{abstract class} và \textbf{interface}.
+\paragraph{Encapsulation} Thể hiện thông qua các \textbf{access modifier}.
+\paragraph{Inheritance} Extends? 
+\paragraph{Polymorphism} Được thể hiện thông qua \textbf{overloading} và \textbf{overriding}.
+\subsection*{Sơ đồ class}
+\paragraph{Tên lớp} Class, \textit{Abstract class}, \underline{Object}.
+\paragraph{Kí hiệu trước thuộc tính và phương thức} $+$ (public), $-$ (private), $\#$ (protected), $\sim$ (package).
+\paragraph{Các thuộc tính} Property, \underline{Static property}.
+\paragraph{Các phương thức} Method, \textit{Abstract method}, \underline{Static method}.
+\subsection*{Quan hệ giữa hai lớp}
+\paragraph{Quan hệ Association} A, B có mối liên hệ lớp với nhau.
+\paragraph{Quan hệ Aggregation} đối tượng B vẫn có thể tồn tại khi  đối tượng A bị hủy.
+\paragraph{Quan hệ Composition} lớp B bị ràng buộc bởi lớp A.
+\paragraph{Quan hệ Dependency} đối tượng B là \textbf{đối số}, \textbf{kết quả trả về} hoặc \textbf{biến cuộc bộ} trong các phương thức trong của lớp A.
+\paragraph{Quan hệ Inheritance} lớp B kế thừa lớp A
+\section{Nguyên lý cơ bản hướng đối tượng}
+\paragraph{Single Responsibility Principle} Mỗi class chỉ đảm nhận \textbf{một nhiệm vụ duy nhất}.
+\paragraph{Open/Closed Principle} \textbf{Hạn chế} sửa đổi, \textbf{ưu tiên} mở rộng chương trình.
+\paragraph{Liskov Substitution Principle} sử dụng lớp con thay thế cho lớp cha, trong đó không làm hỏng, lỗi hành vi chương trình.
+\paragraph{Interface Segregation Principle} chia nhỏ các interface lớn trở nên \textbf{nhỏ}, \textbf{rõ ràng}, \textbf{đúng mục đích} cụ thể.
+\paragraph{Dependency Inversion Principle} các thành phần phần chỉ nên phục thuộc vào sự trừu tượng, không phụ thuộc vào khái niệm cụ thể.
+\section{Tổng quan mẫu thiết kế hướng đối tượng}
+\subsection*{Tổng quan}
+Mẫu thiết kế mô tả các \textbf{vấn đề} và \textbf{giải pháp} cho các vấn đề. Các giải pháp đã được kiểm chứng.
+
+Cơ sở của các mẫu là \textbf{inheritance} và \textbf{polymorphism}.
+
+Cấu trúc chung của mẫu:
+\begin{itemize}
+    \item Tên mẫu
+    \item Nội dung vấn đề
+    \item Lời giải
+    \item Các hệ quả
+    \item Ví dụ áp 
+\end{itemize}
+\section{Phân loại mẫu thiết kế}
+\paragraph{Creational Pattern} cơ chế ràng buộc \textbf{loại} và \textbf{số lượng} đối tượng được tạo trong hệ thống.
+\subparagraph{Factory Method} sử dụng các phương thức để tạo các \textbf{đối tượng phức tạp} lúc thực thi.
+\subparagraph{Abstract Factory} cung cấp \textbf{cách thức} tạo các \textbf{đối tượng liên quan nhau} mà không cần xác định cụ thể lớp nào được tạo ra.
+\subparagraph{Prototype} tạo ra \textbf{đối tượng mới} bằng cách sao chép \textbf{nguyên mẫu} có sẵn.
+\subparagraph{Singleton} xây dụng \textbf{lớp} chỉ cho phép tạo \textbf{một đối tượng} từ lớp đó.
+\subparagraph{Builder}
+\paragraph{Structural Pattern} \textbf{cách thức kết hợp} các \textbf{lớp} và \textbf{đối tượng} thành cấu trúc lớn hơn.
+\subparagraph{Composite} tạo \textbf{cấu trúc phân cấp} các \textbf{đối tượng}.
+\subparagraph{Decorator} cho phép các \textbf{đối tượng} thêm vào một \textbf{đối tượng khác} trong lúc thực thi.
+\subparagraph{Adapter} cho phép \textbf{ứng dụng} tương thức với \textbf{chức năng bên ngoài}.
+\subparagraph{Facade} \textbf{quản lý} các \textbf{kiến trúc} phần mềm với số lượng \textbf{lớn} các lớp.
+\subparagraph{Flyweight} \textbf{giảm} sử dụng \textbf{bộ nhớ}, \textbf{tăng hiệu năng} với \textbf{số lượng lớn} các \textbf{đối tượng} được sử dụng dụng.
+\subparagraph{Proxy} cung cấp \textbf{đối tượng tạm thời}.
+\paragraph{Behavioral Pattern} cách thức \textbf{tương tác} giữa các \textbf{đối tượng}.
+\subparagraph{Strategy} \textbf{định nghĩa} một \textbf{nhóm} các \textbf{thuật toán dễ thay đổi tính năng} lúc thực thi mà \textbf{không thay đổi cấu trúc} chương trình.
+\subparagraph{State} \textbf{quản lý trạng thái} các \textbf{đối tượng} và \textbf{thực thi hành vi} tương ứng với trạng thái của đối tượng.
+\subparagraph{Template Method} định nghĩa \textbf{cấu trúc chung} của \textbf{thuật toán}.
+\subparagraph{Observer} định nghĩa \textbf{mối quan hệ phụ thuộc} 1$-$many giữa các \textbf{đối tượng}. \textbf{Cập nhật} tự động các đối tượng khi giữa chúng có \textbf{sự thay đổi}.
+\subparagraph{Iterator} cung cấp \textbf{cơ chế} chung \textbf{truy cập tuần tự} vào các phần tử của một cấu trúc danh sách bất kì.
+\subparagraph{Command} \textbf{tách} các \textbf{yêu cầu} đến đối tượng ra khỏi \textbf{đối tượng}. \textbf{Yêu cầu} sẽ được \textbf{chuyển đến} đối tượng \textbf{Command} để thực thi yêu cầu.
+\subparagraph{Mediator} tạo ra \textbf{đối tượng trung gian} quản lý \textbf{tương tác} giữa các \textbf{đối tượng}.
+\subparagraph{Visitor} định nghĩa \textbf{thao tác mới} trên \textbf{tập đối tượng không đồng nhất}.
+\subparagraph{Mementor} \textbf{lưu trữ} và \textbf{khôi phục trạng thái trước đó}  của \textbf{đối tượng}.
+\subparagraph{Chain of Responsibility} \textbf{kết nối} các \textbf{đối tượng} thành một \textbf{dãy} để xử lý yêu cầu theo thứ tự từng bước.
+\section{Singleton Pattern}
+Một class $\Leftrightarrow$ Một instance.
+\section{}
+f
+\section{}
+f
+\section{}
+f
+\section{}
+f
+\section{}
+f
+\section{}
+f
+\section{}
+\section{}
+f
+\section{}
+f
+\section{}
+
+\section{}
+\section{}
+\section{}
+\section{}
+\section{}
+\section{}
+\section{}
+\section{}
+\section{}
+\section{}

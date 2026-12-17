@@ -1,3 +1,2848 @@
 \chapter{Data Structures}
 \label{Chapter3}
 
+\section{Set, Subsets}
+
+\subsection{Equality of Sets}
+\paragraph{Proof: $E=F$}
+Given $E=\{x \in \mathbb{Z} : x \text{ is even}\}$ and $F=\{z \in \mathbb{Z} : z=a+b \text{ where } a, b \text{ are both odd}\}$. \\
+(1) $E \subseteq F$ \\
+Let $x \in E \rightarrow x$ is even $\rightarrow x = 2k$ for some $k \in \mathbb{Z}$. \\
+Set $a = 2k - 1$ (odd), $b = 1$ (odd) $\rightarrow x = a + b \rightarrow x \in F$. \\
+(2) $F \subseteq E$ \\
+Let $z \in F \rightarrow z = a + b$ where $a,b$ are odd. \\
+$\rightarrow a = 2m + 1, b = 2n + 1$ for some $m, n \in \mathbb{Z}$. \\
+$\rightarrow z = 2m + 2n + 2 = 2(m + n + 1) \rightarrow z$ is even. \\
+$\rightarrow z \in E$. \\
+Therefore $E = F$.
+
+\subsection{Subset}
+\paragraph{Proof: $T \subseteq P$}
+Let $(p,q,r) \in T$, so:
+$$p = x^2 - y^2$$
+$$q = 2xy$$
+$$r = x^2 + y^2$$
+for some $x,y \in \mathbb{Z}$. Compute $p^2+q^2$:
+$$p^2+q^2 = (x^2 - y^2)^2 + (2xy)^2$$
+$$= x^4 - 2x^2y^2 + y^4 + 4x^2y^2$$
+$$= x^4 + 2x^2y^2 + y^4$$
+$$= (x^2 + y^2)^2 = r^2$$
+Since $p^2+q^2 = r^2$, we have $(p,q,r) \in P$. \\
+Therefore $T \subseteq P$.
+
+\subsection{Exercises}
+\paragraph{10.1} Write out the following sets by listing their elements between curly braces. \\
+a. $\{x \in \mathbb{N} : x \leq 10 \text{ and } 3|x\}$. \\
+$\{3, 6, 9\}$ \\
+b. $\{x \in \mathbb{Z} : x \text{ is prime and } 2|x\}$. \\
+$\{2\}$ \\
+c. $\{x \in \mathbb{Z} : x^2 = 4\}$.\\
+$\{-2, 2\}$ \\
+d. $\{x \in \mathbb{Z} : x^2 = 5\}$. \\
+$\emptyset$ \\
+e. $2^\emptyset$. \\
+$2^\emptyset = \{\emptyset\}$ \\
+g. $\{x : x \subseteq \{1, 2, 3, 4, 5\} \text{ and } |x| \leq 1\}$. \\
+$\{\emptyset, \{1\}, \{2\}, \{3\}, \{4\}, \{5\}\}$
+\paragraph{10.2} For each of the following sets, find a way to rewrite the set using set-builder notation (rather than listing the elements). \\
+a. $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$. \\
+$\{x \in \mathbb{N} : 1 \leq x \leq 10\}$ \\
+b. $\{-8, -6, -4, -2, 0, 2, 4, 6, 8\}$. \\
+$\{x \in \mathbb{Z} : -8 \leq x \leq 8 \text{ and } 2 \mid x\}$ \\
+c. $\{1, 3, 5, 7, 9, 11, 13, \dots\}$. \\
+$\{x \in \mathbb{N} : x \text{ is odd}\}$ \\
+d. $\{1, 4, 9, 16, 25, 36, 64, 81, 100\}$. \\
+$\{n^2 : n \in \{1, 2, 3, 4, 5, 6, 8, 9, 10\}\}$
+\paragraph{10.3} Find the cardinality of the following sets. \\
+a. $\{x \in \mathbb{Z} : |x| \leq 10\} \Rightarrow \{-10, -9, -8, \dots, 8, 9, 10\}$. Cardinality $= 21$. \\
+b. $\{x \in \mathbb{Z} : 1 \leq x^2 \leq 2\} \Rightarrow \{-1, 1\}$. Cardinality $= 2$. \\
+c. $\{x \in \mathbb{Z}: x\in \emptyset\}.$ Cardinality $= 0$ (Because there are no elements in the empty set). \\
+d. $\{x \in \mathbb{Z} : \emptyset \in x\}$. Because integers are not sets, so they cannot contain $\emptyset$. Cardinality $= 0$. \\
+e. $\{x \in \mathbb{Z} : \emptyset \subseteq \{x\}\}$. The empty set is a subset of every set, so the condition holds for all $x \in \mathbb{Z}$. Cardinality $= \infty$. \\
+f. $2^{2^{\{1,2,3\}}}$. \\
+$2^{\{1,2,3\}} = 2^3 = 8$. \\
+$2^{2^{\{1,2,3\}}} = 2^8 = 256$. \\
+Cardinality $= 256$. \\
+g. $\{x \in 2^{\{1,2,3,4\}} : |x| = 1\}$. One element subset of $\{1,2,3,4\}: \{1\}, \{2\}, \{3\}, \{4\}$. Cardinality $= 4$. \\
+h. $\{\{1,2\}, \{3,4,5\}\}$. Cardinality $= 2$.
+\paragraph{10.4} Find the cardinality of the following sets.\\
+a. $2 \bigcirc \{1, 2, 3\}$. \\
+$2 \in \{1, 2, 3\}$ \\
+b. $\{2\} \bigcirc \{1, 2, 3\}$. \\
+$\{2\} \subseteq \{1, 2, 3\}$ \\
+c. $\{2\} \bigcirc \{\{1\}, \{2\}, \{3\}\}$. \\
+$\{2\} \in \{\{1\}, \{2\}, \{3\}\}$ \\
+d. $\emptyset \bigcirc \{1, 2, 3\}$. \\
+$\emptyset \subseteq \{1, 2, 3\}$ \\
+e. $\mathbb{N} \bigcirc \mathbb{Z}$. \\
+$\mathbb{N} \subseteq \mathbb{Z}$ \\
+f. $\{2\} \bigcirc \mathbb{Z}$. \\
+$\{2\} \subseteq \mathbb{Z}$ \\
+g. $\{2\} \bigcirc 2^{\mathbb{Z}}$. \\
+$\{2\} \in 2^\mathbb{Z}$
+\section{Operations}
+\subsection{Symmetric Difference}
+Proof: $A \Delta B = (A \cup B) - (A \cap B)$\\
+($\subseteq$) Direction $A \Delta B \subseteq (A \cup B) - (A \cap B)$
+
+Let $x \in A \Delta B$. By definition, $A \Delta B = (A - B) \cup (B - A)$, so there are two cases:
+
+Case 1: $x \in A - B$, meaning $x \in A$ and $x \notin B$.
+
+Since $x \in A$, we have $x \in A \cup B$.
+
+Since $x \notin B$, $x$ cannot be in both $A$ and $B$, so $x \notin A \cap B$.
+
+Therefore $x \in (A \cup B) - (A \cap B)$.
+
+Case 2: $x \in B - A$, meaning $x \in B$ and $x \notin A$.
+
+Since $x \in B$, we have $x \in A \cup B$.
+
+Since $x \notin A$, $x$ cannot be in both $A$ and $B$, so $x \notin A \cap B$.
+Therefore $x \in (A \cup B) - (A \cap B)$. \\
+($\supseteq$) Direction $(A \cup B) - (A \cap B) \subseteq A \Delta B$
+
+Let $x \in (A \cup B) - (A \cap B)$.
+
+- $x \in A \cup B$, so $x \in A$ or $x \in B$ (or both).
+
+- $x \notin A \cap B$, so $x$ is not both $A$ and $B$ simultaneously. \\
+Conclusion:
+
+Since $A \Delta B \subseteq (A \cup B) - (A \cap B)$ and $(A \cup B) - (A \cap B) \subseteq A \Delta B$, we conclude $A \Delta B = (A \cup B) - (A \cap B)$.
+\subsection*{12.30}
+\paragraph{a.} $A \times (B \cup C) = (A \times B) \cup (A \times C)$ \\
+Let $(x, y)$ be an arbitrary ordered pair. \\
+$(x, y) \in A \times (B \cup C)$ \\
+$\Leftrightarrow x \in A$ and $y \in (B \cup C)$ \\
+$\Leftrightarrow x \in A$ and $(y \in B \text{ or } y \in C)$ \\
+$\Leftrightarrow (x \in A \text{ and } y \in B) \text{ or } (x \in A \text{ and } y \in C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) \text{ or } (x, y) \in (A \times C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) \cup (A \times C)$ \\
+Therefore, $A \times (B \cup C) = (A \times B) \cup (A \times C)$.
+
+\paragraph{b.} $A \times (B \cap C) = (A \times B) \cap (A \times C)$ \\
+Let $(x, y)$ be an arbitrary ordered pair. \\
+$(x, y) \in A \times (B \cap C)$ \\
+$\Leftrightarrow x \in A$ and $y \in (B \cap C)$ \\
+$\Leftrightarrow x \in A$ and $(y \in B \text{ and } y \in C)$ \\
+$\Leftrightarrow (x \in A \text{ and } y \in B) \text{ and } (x \in A \text{ and } y \in C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) \text{ and } (x, y) \in (A \times C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) \cap (A \times C)$ \\
+Therefore, $A \times (B \cap C) = (A \times B) \cap (A \times C)$.
+
+\paragraph{c.} $A \times (B - C) = (A \times B) - (A \times C)$ \\
+Let $(x, y)$ be an arbitrary ordered pair. \\
+$(x, y) \in A \times (B - C)$ \\
+$\Leftrightarrow x \in A$ and $y \in (B - C)$ \\
+$\Leftrightarrow x \in A$ and $(y \in B \text{ and } y \notin C)$ \\
+$\Leftrightarrow (x \in A \text{ and } y \in B) \text{ and } y \notin C$ \\
+$\Leftrightarrow (x \in A \text{ and } y \in B) \text{ and } (x \notin A \text{ or } y \notin C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) \text{ and } \neg(x \in A \text{ and } y \in C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) \text{ and } (x, y) \notin (A \times C)$ \\
+$\Leftrightarrow (x, y) \in (A \times B) - (A \times C)$ \\
+Therefore, $A \times (B - C) = (A \times B) - (A \times C)$.
+
+\paragraph{d.} $A \times (B \Delta C) = (A \times B) \Delta (A \times C)$ \\
+Using the definition of symmetric difference $X \Delta Y = (X - Y) \cup (Y - X)$ combined with the results proven in parts (a) and (c): \\
+$A \times (B \Delta C) = A \times ((B - C) \cup (C - B))$ \\
+Applying the distributive property proven in part (a): \\
+$= (A \times (B - C)) \cup (A \times (C - B))$ \\
+Applying the difference property proven in part (c) to both sides: \\
+$= ((A \times B) - (A \times C)) \cup ((A \times C) - (A \times B))$ \\
+By the definition of symmetric difference, where $X = (A \times B)$ and $Y = (A \times C)$: \\
+$= (A \times B) \Delta (A \times C)$ \\
+Therefore, $A \times (B \Delta C) = (A \times B) \Delta (A \times C)$.
+
+
+\section{Relations}
+
+\subsection*{14.1}
+Write the following relations on the set $\{1, 2, 3, 4, 5\}$ as sets of ordered pairs. \\
+a. The is-less-than relation. \\
+$(a,b)$ where $a < b$: $\{(1,2), (1,3), (1,4), (1,5), (2,3), (2,4), (2,5), (3,4), (3,5), (4,5)\}$ \\
+b. The is-divisible-by relation.\\
+$(a,b)$ where $b$ divides $a$: $\{(1,1), (2,1), (2,2), (3,1), (3,3), (4,1), (4,2), (4,4), (5,1), (5,5)\}$ \\
+c. The is-equal-to relation.\\
+$(a,b)$ where $a=b$: $\{(1,1), (2,2), (3,3), (4,4), (5,5)\}$ \\
+d. The has-the-same-parity-as relation.\\
+$(a,b)$ where $a$ and $b$ have the same parity (both odd or even): $\{(1,1), (1,3), (1,5), (2,2), (2,4), (3,1), (3,3), (3,5), (4,2), (4,4), (5,1), (5,3), (5,5)\}$
+\subsection*{14.2}
+a. $a$ is one less than $b$ \\
+b. $a$ is greater than or equal to $b$ \\
+c. $a$ and $b$ sum to 6 \\
+d. $a$ divides $b$
+
+\subsection*{14.3}
+a. $R = \{(1,1), (2,2), (3,3), (4,4), (5,5)\}$ \\
+- Reflexive: Yes. Because all $(a,a) \in R$ element $x \in A$. \\
+- Irreflexive: No. Because it contains $(1,1)$. \\
+- Symmetric: Yes. Because there are no distinct pairs $(a,b)$ only $(a,a)$. \\
+- Antisymmetric: Yes. Because there are no pairs. \\
+- Transitive: Yes. Because $(a,a) \land (a,a) \Rightarrow (a,a) \in R$.
+
+b. $R = \{(1,2), (2,3), (3,4), (4,5)\}$ \\
+- Reflexive: No. It missing $(1,1), (2,2)$, etc. \\
+- Irreflexive: Yes. Because there are no $(a,a)$ pairs in $R$. \\
+- Symmetric: No. It contains $(1,2)$ but not $(2,1)$. \\
+- Antisymmetric: Yes. Because there are no $(a,b)$ and $(b,y)$ in $R$ exist. \\
+- Transitive: No. It contains $(1,2)$ and $(2,3)$, but not $(1,3)$.
+
+c. $R = \{(1,1), (1,2), (1,3), (1,4), (1,5)\}$ \\
+- Reflexive: No. It missing $(2,2), (3,3)$, etc. \\
+- Irreflexive: No. It contains $(1,1)$. \\
+- Symmetric: No. It contains $(1,2)$ but not $(2,1)$. \\
+- Antisymmetric: Yes. Because there are no pair $(a,b)$ with $a \neq b$ has both $(a,b)$ and $(b,a)$ in $R$. \\
+- Transitive: Yes. Whenever $(1,a)$ and $(1,b)$ are in $R$, $(1,b)$ is in $R$.
+
+d. $R = \{(1,1), (1,2), (2,1), (3,4), (4,3)\}$ \\
+- Reflexive: No. Because $(2,2), (3,3), (4,4), (5,5) \notin R$. \\
+- Irreflexive: No. Because $(1,1) \in R$. \\
+- Symmetric: Yes. Because $(1,2)$ and $(2,1)$ both in $R$, $(3,4)$ and $(4,3)$ both in $R$. \\
+- Antisymmetric: No. Because $(1,2) \in R$ and $(2,1) \in R$ but $1 \neq 2$. \\
+- Transitive: No. Because $(1,2) \in R$, $(2,1) \in R$ but $(2,2) \notin R$.
+
+e. $R = \{1,2,3,4,5\} \times \{1,2,3,4,5\}$ \\
+- Reflexive: Yes. All $(a,a)$ pairs are present in $R$. \\
+- Irreflexive: No. Because it contains $(a,a)$. Ex: $(1,1)$. \\
+- Symmetric: Yes. Because if any pair $(a,b)$ in the set, $(b,a)$ is automatically in the set, because the set includes all combinations. \\
+- Antisymmetric: No. Because $(1,2)$ and $(2,1)$ but $1 \neq 2$. \\
+- Transitive: Yes. Because $(x,y) \land (y,z) \rightarrow (x,z)$, all possible pairs are included in the set.
+
+\subsection*{14.5}
+Prove that the equality relation on the set of integers is antisymmetric.
+
+Let $E$ denote the equality relation on $\mathbb{Z}$, defined as:
+$$E = \{(x,y) \in \mathbb{Z} \times \mathbb{Z} : x = y\}$$
+By definition, a relation is antisymmetric if and only if:
+For all $a, b \in \mathbb{Z}$, if $(a,b) \in E$ and $(b,a) \in E$, then $a = b$. \\
+Suppose $(a,b) \in E$ and $(b,a) \in E$ for arbitrary integers $a$ and $b$. By the definition of the equality relation:
+$(a,b) \in E \Rightarrow a = b$. \\
+$\Rightarrow$ The equality relation is antisymmetric.
+
+\subsection*{14.6}
+Let us say that two integers are near one another provided the absolute value of their
+difference is 2 or smaller (i.e., the numbers are at most 2 apart). For example, 3 is near
+to 5, 10 is near to 9, but 8 is not near to 4. Let $R$ stand for this is-near-to relation. Please
+do the following:\\
+a. $R = \{(x,y) \in \mathbb{Z} \times \mathbb{Z} : |x - y| \leq 2\}$ \\
+b. $R$ is reflexive.\\
+Let $x \in \mathbb{Z}$ be arbitrary. Then: $|x - x| = 0$. \\
+Since $0 \leq 2$, we have: $|x - x| \leq 2$. \\
+By definition of $R$, this means $(x,x) \in R$. \\
+Since $x$ was arbitrary, $R$ is reflexive. \\
+c. $R$ is irreflexive. \\
+A relation is irreflexive if $(x,x) \notin R$ for all $x \in \mathbb{Z}$. \\
+Since from part b), we have shown that $(x,x) \in R$ for all $x \in \mathbb{Z}$ \\
+$\Rightarrow R$ is not irreflexive. \\
+d. $R$ is symmetric. \\
+Suppose $(x,y) \in R$ for arbitrary integers $x, y \in \mathbb{Z}$. \\
+By definition of $R$: $|x - y| \leq 2$. \\
+By the property of absolute value: $|y - x| = |x - y|$. \\
+Therefore: $|y - x| = |x - y| \leq 2$. \\
+By definition of $R$, this means $(y,x) \in R$. \\
+Since $x$ and $y$ were arbitrary, $R$ is symmetric. \\
+e $R$ is antisymmetric. \\
+A relation is antisymmetric if whenever $(a,b) \in R$ and $(b,a) \in R$, we have $a = b$. Suppose $a = 1$ and $b = 3$: \\
+Since both $(1,3) \in R$ and $(3,1) \in R$, but $1 \neq 3$. \\
+$\Rightarrow R$ is not antisymmetric. \\
+f. $R$ is transitive. \\ 
+A relation is transitive if $(a,b) \in R$ and $(b,c) \in R$, we have $(a,c) \in R$. Suppose $a = 1, b = 3, c = 5$: \\
+Since $(1,3) \in R$ and $(3,5) \in R$, but $(1,5) \notin R$. \\
+$\Rightarrow R$ is not transitive.
+
+\subsection*{14.7}
+For each of the following relations, find $R^{-1}$. \\
+a. $R = \{(1, 2), (2, 3), (3, 4)\}$. \\
+$R^{-1} = \{(2,1), (3,2), (4,3)\}$ \\
+b. $R = \{(1, 1), (2, 2), (3, 3)\}$. \\
+$R^{-1} = \{(1,1), (2,2), (3,3)\}$ \\
+c. $R = \{(x, y) : x, y \in \mathbb{Z}, x - y = 1\}$.\\
+$R^{-1} = \{(x,y) : x,y \in \mathbb{Z}, y - x = 1\}$ \\
+d. $R = \{(x, y) : x, y \in \mathbb{N}, x|y\}$. \\
+$R^{-1} = \{(x,y) : x,y \in \mathbb{N}, y \mid x\}$ \\
+e. $R = \{(x, y) : x, y \in \mathbb{Z}, xy > 0\}$. \\
+$R^{-1} = \{(x,y) : x,y \in \mathbb{Z}, xy > 0\} = R$
+\subsection*{14.8}
+Suppose that $R$ and $S$ are relations and $R = S^{-1}$. Prove that $S = R^{-1}$.
+
+$R = S^{-1}$ if and only if $(x,y) \in R \Leftrightarrow (y,x) \in S$.
+
+We need to show that $S = R^{-1}$, which means:
+
+$(x,y) \in S \Leftrightarrow (y,x) \in R$.
+
+Starting from our given condition, replace $x$ with $y$ and $y$ with $x$:
+
+$(y,x) \in R \Leftrightarrow (x,y) \in S$
+
+This is logically equivalent to $(x,y) \in S \Leftrightarrow (y,x) \in R$.
+
+$\Rightarrow S = R^{-1}$.
+\subsection*{14.9}
+Let $R$ be a relation on a set $A$. Prove or disprove: If $R$ is antisymmetric, then $R$ is irreflexive.
+
+Consider $R$ on the set $A = \{1,2,3\}$ defined as \\
+$R = \{(1,1), (1,2), (1,3), (2,2), (2,3), (3,3)\}$
+
+$\Rightarrow$ This is the less than or equal to relation. 
+
+$(x,y) \in R$ if and only if $x \leq y$.
+
+Check Antisymmetry: Yes. Because for any $a, b \in A$, suppose $(a,b) \in R$ and $(b,a) \in R \Rightarrow a \leq b$ and $b \leq a$, which implies $a = b \Rightarrow R$ is antisymmetric. (1)
+
+Check irreflexive: A relation is irreflexive if $(x,x) \notin R$ for all $x \in A$.
+
+However we have $(1,1), (2,2), (3,3) \in R \Rightarrow R$ is NOT irreflexive. (2)
+
+From (1)(2) $\Rightarrow$ The statement is false.
+\subsection*{14.13}
+The property \textit{irreflexive} is not the same as being not reflexive. To illustrate this, please do the following:
+
+a. Give an example of a relation on a set that is neither reflexive nor irreflexive.
+
+Let $A = \{1,2,3\}$ and define: $R = \{(1,1), (1,2), (2,3), (3,3)\}$
+
+- Reflexive: No! Because $(1,1) \in R$ and $(3,3) \in R$ but $(2,2) \notin R$.
+
+- Irreflexive: No! Because $(1,1) \in R$ and $(3,3) \in R$, meaning some elements are related to themselves.
+
+$\Rightarrow R$ is not reflexive or irreflexive.
+
+b. Give an example of a relation on a set that is both reflexive and irreflexive.
+
+Let $A = \emptyset$ and define $R = \emptyset$
+
+- Reflexive: For all $x \in A$, we have $(x,x) \in R$. Since $A$ is empty, there are no elements to check. The condition is vacuously true. Thus, $R$ is reflexive.
+
+- Irreflexive: For all $x \in A$, $(x,x) \notin R$. Since $A$ is empty, there are no elements to check $\Rightarrow$ The condition is vacuously true $\Rightarrow R$ is irreflexive.
+\subsection*{14.14}
+A fancy way to say $R$ is symmetric is $R = R^{-1}$. Prove this (i.e., prove that a relation $R$ is symmetric if and only if $R = R^{-1}$).
+
+(1) If $R$ is symmetric, then $R = R^{-1}$.
+Assume $R$ is symmetric, we must show $R \subseteq R^{-1}$ and $R^{-1} \subseteq R$.
+
+- $R \subseteq R^{-1}$: Let $(x,y) \in R$. By symmetry, $(y,x) \in R$. By the definition of an inverse relation, this means $(x,y) \in R^{-1}$.
+
+- $R^{-1} \subseteq R$: Let $(x,y) \in R^{-1}$. By the definition of an inverse relation, $(y,x) \in R$. By symmetry, $(x,y) \in R$.
+
+Since both subsets hold, $R = R^{-1}$. 
+
+(2) If $R = R^{-1}$, then $R$ is symmetric.
+
+Assume $R = R^{-1}$. We must show that if $(x,y) \in R$, then $(y,x) \in R$.
+
+- Let $(x,y) \in R$. Because $R = R^{-1}$, it is also true that $(x,y) \in R^{-1}$.
+
+By definition of an inverse relation, if $(x,y) \in R^{-1} \rightarrow (y,x) \in R$.
+
+$\rightarrow R$ is symmetric.
+
+(1)(2) $\Rightarrow$ Proven.
+
+\subsection*{14.15}
+Prove: A relation $R$ on a set $A$ is antisymmetric if and only if
+$$R \cap R^{-1} \subseteq \{(a, a) : a \in A\}.$$
+
+(1) $R$ is antisymmetric $\Rightarrow R \cap R^{-1} \subseteq \{(a,a) : a \in A\}$
+
+Assume $R$ is antisymmetric. We must show that every element of $R \cap R^{-1}$ is of the form $(a,a)$.
+
+Let $(x,y) \in R \cap R^{-1}$.
+
+By definition of intersection: $(x,y) \in R$ and $(x,y) \in R^{-1} \rightarrow$ we have $(y,x) \in R$.
+
+Since $R$ is antisymmetric, this implies $x = y$.
+
+$\Rightarrow (x,y) = (x,x) \in \{(a,a) : a \in A\}$.
+
+$\Rightarrow R \cap R^{-1} \subseteq \{(a,a) : a \in A\}$.
+
+(2) $R \cap R^{-1} \subseteq \{(a,a) : a \in A\} \Rightarrow R$ is antisymmetric.
+
+Assume $R \cap R^{-1} \subseteq \{(a,a) : a \in A\}$. We must show that $R$ is antisymmetric.
+
+Suppose $(x,y) \in R$ and $(y,x) \in R$. 
+
+Then: $(x,y) \in R$ and $(x,y) \in R^{-1}$ (since $(y,x) \in R$ implies $(x,y) \in R^{-1}$).
+
+Therefore $(x,y) \in R \cap R^{-1}$.
+
+By our assumption $R \cap R^{-1} \subseteq \{(a,a) : a \in A\} \Rightarrow (x,y) \in \{(a,a) : a \in A\}$, which means $(x,y) = (x,x)$.
+
+Therefore, $x = y \Rightarrow R$ is antisymmetric.
+
+(1)(2) $\Rightarrow$ Proven.
+\subsection*{14.16}
+Give an example of a relation on a set that is both symmetric and transitive but not reflexive.
+
+Let $A = \{1,2,3,4,5\}$ and define:
+$R = \{(1,1), (2,2), (2,3), (3,2), (3,3)\}$
+
+- Symmetric: Yes. Because $(x,y) \in R \Rightarrow (y,x) \in R$. Every pairs in $R$ is satisfies.
+
+- Transitive: Yes. Because $(x,y) \in R$ and $(y,z) \in R$ imply $(x,z) \in R$. We have $(2,3) \in R$ \& $(3,2) \in R$ and $(2,2) \in R$. We have $(3,2) \in R$ and $(2,3) \in R$ and $(3,3) \in R$.
+
+- Reflexive: No. Because $(4,4) \notin R, (5,5) \notin R$.
+
+$\Rightarrow$ Conclusion: $R$ is symmetric and transitive but not reflexive.
+\subsection*{15.1}
+a. $23 \equiv 13 \pmod{N}$
+
+We need $N \mid (23 - 13) = 10$.
+
+The division of 10 are: $1, 2, 5, 10$.
+
+Since we require $N > 1$: $N \in \{2, 5, 10\}$.\\
+b. $10 \equiv 5 \pmod{N}$
+
+$N \mid (10 - 5) = 5$.
+
+The division of 5 are: $1, 5$.
+
+Since we require $N > 1$: $N \in \{5\}$.\\
+c. $6 \equiv 60 \pmod{N}$
+
+$N \mid (6 - 60) = -54$.
+
+Since divisibility depends only on the absolute value: $N \mid 54$.
+
+The divisors of 54 are: $1, 2, 3, 6, 9, 18, 27, 54$.
+
+Since $N > 1 \Rightarrow N \in \{2, 3, 6, 9, 18, 27, 54\}$.\\
+d. $23 \equiv 22 \pmod{N}$
+
+$N \mid (23 - 22) = 1$.
+
+The only divisor of 1 is 1.
+
+Since $N > 1 \Rightarrow N \in \emptyset$.
+\subsection*{15.2}
+Let $a$ and $b$ be distinct (i.e., unequal) integers. What is the largest integer $N$ such that $a \equiv b \pmod{N}$? Explain.
+
+$a \equiv b \pmod{N}$ holds if and only if $N \mid (a - b)$.
+
+Since $a \neq b$, we have $a - b \neq 0$, so $|a - b| > 0$.
+
+The set of all positive divisors of the non-zero integer $(a - b)$ includes: $1, d_1, d_2, \dots, |a - b|$ where $d_i$ are intermediate divisors.
+
+The largest divisor of any non-zero integer $n$ is $|n|$ itself.
+
+Therefore, the largest positive integer $N$ that divides $(a - b)$ is: $N = |a - b|$.
+\subsection*{15.3}
+Which of the following are equivalence relations?
+
+a. $R = \{(1,1), (1,2), (2,1), (2,2), (3,3)\}$ on $\{1,2,3\}$
+
+- Reflexive: Yes. Because $(1,1), (2,2), (3,3) \in R$.
+
+- Symmetric: Yes. Because $(1,2) \in R$ and $(2,1) \in R$. All other pairs are reflexive.
+
+- Transitive: Yes. Because $(a,b), (b,c) \in R \Rightarrow (a,c) \in R$. $(1,2), (2,1) \in R \Rightarrow (1,1) \in R$. All other reflexive pair with themselves are trivially transitive.
+
+$\Rightarrow R$ is equivalence relation.
+
+b. $R = \{(1,2), (2,3), (3,1)\}$ on $\{1,2,3\}$
+
+- Reflexive: No. Because $(1,1), (2,2), (3,3) \notin R$.
+
+$\Rightarrow R$ is NOT an equivalence relation.
+
+c. $\mid$ on $\mathbb{Z}$
+
+- Reflexive: Yes. $a \mid a$ for all $a \in \mathbb{Z}$.
+
+- Symmetric: No. $a \mid b$ imply $b \mid a$. Because $2 \mid 4$ (since $4 = 2 \cdot 2$), but $4 \nmid 2$.
+
+$\Rightarrow R$ is NOT an equivalence relation.
+
+d. $\leq$ on $\mathbb{Z}$
+
+- Reflexive: $a \leq a$ for all $a \in \mathbb{Z} \rightarrow$ Yes.
+
+- Symmetric: No. Because $1 \leq 2$, but $2 \nleq 1$.
+
+$\Rightarrow R$ is NOT an equivalence relation.
+
+e. $\{1,2,3\} \times \{1,2,3\}$ on the set $\{1,2,3\}$
+
+- Reflexive: Yes. Because all $(a,a) \in R$.
+
+- Symmetric: Yes. Because we have $(a,b) \in R$, $(b,a) \in R$ (since $R$ contains all pairs from $\{1,2,3\} \times \{1,2,3\}$).
+
+- Transitive: Yes. Because for any $(a,b), (b,c) \in R$, we have $(a,c) \in R$ (since $R$ is the full Cartesian product).
+$\Rightarrow R$ is an equivalence relation.
+
+f. $\{1,2,3\} \times \{1,2,3\}$ on the set $\{1,2,3,4\}$
+
+- Reflexive: No. Because $(4,4) \notin R$.
+
+$\Rightarrow R$ is NOT an equivalence relation.
+\section{Induction}
+\paragraph{Proposition} Let $n$ be a natural number. Then
+$$0^2+1^2+2^2+...+n^2=\frac{(2n+1)(n+1)(n)}{6}(1)$$ 
+Check (1) with $n=0$
+
+LHS $=0^2=0$
+
+RHS $=\frac{(2\times0+1)(0+1)(0)}{6}=0$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it mean:
+
+$$0^2+1^2+2^2+...+k^2=\frac{(2k+1)(k+1)(k)}{6}$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$0^2+1^2+2^2+...+k^2+(k+1)^2=\frac{[2(k+1)+1][(k+1)+1](k+1)}{6}(2)$$
+
+With LHS of (2), we have:
+
+$$0^2+1^2+2^2+...+k^2+(k+1)^2=\frac{(2k+1)(k+1)(k)}{6}+(k+1)^2(3)$$
+
+With RHS of (2), we have:
+
+$$\frac{[2(k+1)+1][(k+1)+1](k+1)}{6}=\frac{(2k+3)(k+2)(k+1)}{6}(4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$\frac{(2k+1)(k+1)(k)}{6}+(k+1)^2=\frac{(2k+3)(k+2)(k+1)}{6}$$
+
+$$LHS=\frac{(2k+1)(k+1)(k)}{6}+(k+1)^2$$
+
+$$LHS=(k+1)\left[ \frac{(2k+1)(k)}{6} +(k+1) \right]$$
+
+$$LHS=(k+1)\left[ \frac{(2k+1)(k)+(6k+6)}{6}\right]$$
+
+$$LHS=(k+1)\left[ \frac{2k^2+7k+6}{6}\right]$$
+
+$$LHS=(k+1)\left[ \frac{(2k+3)(k+2)}{6}\right]=RHS$$ \\
+Thus, (1) is true with $n\in \mathbb{N}$ and for $n=k+1$.
+
+\paragraph{Ex 2} Let $n \in \mathbb{Z}^+$. Then
+$$1 \cdot 1! + 2 \cdot 2! + ... + n \cdot n! = (n+1)! - 1 \quad (1)$$
+Check (1) with $n=1$
+
+LHS $= 1 \cdot 1! = 1$
+
+RHS $= (1+1)! - 1 = 2! - 1 = 2 - 1 = 1$
+
+$\rightarrow$ LHS = RHS
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$1 \cdot 1! + 2 \cdot 2! + ... + k \cdot k! = (k+1)! - 1$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$1 \cdot 1! + 2 \cdot 2! + ... + (k+1) \cdot (k+1)! = (k+2)! - 1$$
+
+LHS $= 1 \cdot 1! + 2 \cdot 2! + ... + k \cdot k! + (k+1)(k+1)!$
+
+$$= (k+1)! - 1 + (k+1)(k+1)!$$
+
+$$= (k+1)! (1 + k + 1) - 1$$
+
+$$= (k+1)! (k+2) - 1$$
+
+$$= (k+2)! - 1 = RHS$$ \\
+$\rightarrow$ (1) is true for $n=k+1$. Thus, (1) is true $\forall n \in \mathbb{Z}^+$.
+
+\subsection*{22.4}
+
+\paragraph{a} Let $n$ be a positive integer. Then
+$$1+4+7+...+(3n-2)=\frac{n(3n-1)}{2}(1)$$ \\
+Check (1) with $n=1$
+
+LHS $=3(1)-2=1$
+
+RHS $=\frac{1(3\times1-1)}{2}=1$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$1+4+7+...+(3k-2)=\frac{k(3k-1)}{2}$$ 
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$1+4+7+...+(3k-2)+(3(k+1)-2)=\frac{(k+1)[3(k+1)-1]}{2}(2)$$
+
+With LHS of (2), we have:
+
+$$1+4+7+...+(3k-2)+(3k+1)=\frac{k(3k-1)}{2}+(3k+1)(3)$$
+
+With RHS of (2), we have:
+
+$$\frac{(k+1)[3(k+1)-1]}{2}=\frac{(k+1)(3k+2)}{2}(4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$\frac{k(3k-1)}{2}+(3k+1)=\frac{(k+1)(3k+2)}{2}$$
+
+$$LHS=\frac{k(3k-1)}{2}+\frac{2(3k+1)}{2}$$
+
+$$LHS=\frac{3k^2-k+6k+2}{2}$$
+
+$$LHS=\frac{3k^2+5k+2}{2}$$
+
+$$LHS=\frac{(k+1)(3k+2)}{2}=RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{b.} Let $n$ be a positive integer. Then
+$$1^3+2^3+...+n^3=\frac{n^2(n+1)^2}{4}(1)$$ \\
+Check (1) with $n=1$
+
+LHS $=1^3=1$
+
+RHS $=\frac{1^2(1+1)^2}{4}=1$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$1^3+2^3+...+k^3=\frac{k^2(k+1)^2}{4}$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$1^3+2^3+...+k^3+(k+1)^3=\frac{(k+1)^2[(k+1)+1]^2}{4}(2)$$
+
+With LHS of (2), we have:
+
+$$1^3+2^3+...+k^3+(k+1)^3=\frac{k^2(k+1)^2}{4}+(k+1)^3(3)$$
+
+With RHS of (2), we have:
+
+$$\frac{(k+1)^2[(k+1)+1]^2}{4}=\frac{(k+1)^2(k+2)^2}{4}(4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$\frac{k^2(k+1)^2}{4}+(k+1)^3=\frac{(k+1)^2(k+2)^2}{4}$$
+
+$$LHS=\frac{k^2(k+1)^2}{4}+\frac{4(k+1)^3}{4}$$
+
+$$LHS=\frac{(k+1)^2[k^2+4(k+1)]}{4}$$
+
+$$LHS=\frac{(k+1)^2(k^2+4k+4)}{4}$$
+
+$$LHS=\frac{(k+1)^2(k+2)^2}{4}=RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{c.} Let $n$ be a positive integer. Then
+$$9+9\times10+9\times10^2+...+9\times10^{n-1}=10^n-1 (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=9\times10^{1-1}=9\times10^0=9$
+
+RHS $=10^1-1=9$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$9+9\times10+9\times10^2+...+9\times10^{k-1}=10^k-1$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+$$9+9\times10+9\times10^2+...+9\times10^{k-1}+9\times10^k=10^{k+1}-1 (2)$$
+
+With LHS of (2), we have:
+$$9+9\times10+...+9\times10^{k-1}+9\times10^k=(10^k-1)+9\times10^k (3)$$
+
+With RHS of (2), we have:
+
+$$10^{k+1}-1 (4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$(10^k-1)+9\times10^k=10^{k+1}-1$$
+
+$$LHS=10^k+9\times10^k-1$$
+
+$$LHS=10^k(1+9)-1$$
+
+$$LHS=10^k\times10-1$$
+
+$$LHS=10^{k+1}-1=RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{d.} Let $n$ be a positive integer. Then
+$$\frac{1}{1\cdot 2}+\frac{1}{2\cdot 3}+...+\frac{1}{n(n+1)}=1-\frac{1}{n+1}(1)$$ \\
+Check (1) with $n=1$
+
+LHS $=\frac{1}{1\cdot 2}=\frac{1}{2}$
+
+RHS $=1-\frac{1}{1+1}=\frac{1}{2}$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$\frac{1}{1\cdot 2}+\frac{1}{2\cdot 3}+...+\frac{1}{k(k+1)}=1-\frac{1}{k+1}$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$\frac{1}{1\cdot 2}+\frac{1}{2\cdot 3}+...+\frac{1}{k(k+1)}+\frac{1}{(k+1)[(k+1)+1]}=1-\frac{1}{(k+1)+1}(2)$$
+
+With LHS of (2), we have:
+
+$$\frac{1}{1\cdot 2}+...+\frac{1}{k(k+1)}+\frac{1}{(k+1)(k+2)}=1-\frac{1}{k+1}+\frac{1}{(k+1)(k+2)}(3)$$
+
+With RHS of (2), we have:
+
+$$1-\frac{1}{(k+1)+1}=1-\frac{1}{k+2}(4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$1-\frac{1}{k+1}+\frac{1}{(k+1)(k+2)}=1-\frac{1}{k+2}$$
+
+$$LHS=1-\left[ \frac{1}{k+1} - \frac{1}{(k+1)(k+2)} \right]$$
+
+$$LHS=1-\left[ \frac{(k+2)-1}{(k+1)(k+2)} \right]$$
+
+$$LHS=1-\left[ \frac{k+1}{(k+1)(k+2)} \right]$$
+
+$$LHS=1-\frac{1}{k+2}=RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{e.} Let $n$ be a positive integer. Assume $x \neq 1$. Then
+$$1+x+x^2+...+x^n=\frac{1-x^{n+1}}{1-x} (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=1+x$
+
+RHS $=\frac{1-x^2}{1-x}=\frac{(1-x)(1+x)}{1-x}=1+x$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$1+x+x^2+...+x^k=\frac{1-x^{k+1}}{1-x}$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$1+x+x^2+...+x^k+x^{k+1}=\frac{1-x^{k+2}}{1-x} (2)$$
+
+With LHS of (2), we have:
+
+$$1+x+x^2+...+x^k+x^{k+1}=\frac{1-x^{k+1}}{1-x}+x^{k+1} (3)$$
+
+With RHS of (2), we have:
+
+$$\frac{1-x^{k+2}}{1-x} (4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$\frac{1-x^{k+1}}{1-x}+x^{k+1}=\frac{1-x^{k+2}}{1-x}$$
+
+$$LHS=\frac{1-x^{k+1}+x^{k+1}(1-x)}{1-x}$$
+
+$$LHS=\frac{1-x^{k+1}+x^{k+1}-x^{k+2}}{1-x}$$
+
+$$LHS=\frac{1-x^{k+2}}{1-x}=RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{f.} Let $n$ be a positive integer. Then
+$$\lim_{x\rightarrow\infty}\frac{x^n}{e^x}=0 (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=\lim_{x\rightarrow\infty}\frac{x}{e^x}$
+
+Applying L'H\^opital's rule for the $\frac{\infty}{\infty}$ form:
+
+LHS $=\lim_{x\rightarrow\infty}\frac{1}{e^x}=0$
+
+RHS $=0$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$\lim_{x\rightarrow\infty}\frac{x^k}{e^x}=0$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$\lim_{x\rightarrow\infty}\frac{x^{k+1}}{e^x}=0 (2)$$
+
+With LHS of (2), we have:
+
+$$LHS=\lim_{x\rightarrow\infty}\frac{x^{k+1}}{e^x}$$
+
+Applying L'H\^opital's rule since it's an $\frac{\infty}{\infty}$ form:
+
+$$LHS=\lim_{x\rightarrow\infty}\frac{(k+1)x^k}{e^x} (3)$$
+
+With RHS of (2), we have:
+
+$$0 (4)$$
+
+We need to show that RHS of (3) equals RHS of (4):
+
+$$LHS=(k+1)\lim_{x\rightarrow\infty}\frac{x^k}{e^x}$$
+
+Using the inductive hypothesis, substitute the limit with $0$:
+
+$$LHS=(k+1) \times 0 = 0 = RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{g.} Let $n$ be a positive integer. Then
+$$\int_{0}^{\infty}x^ne^{-x}dx=n! (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=\int_{0}^{\infty}xe^{-x}dx$
+
+Using integration by parts ($u=x \Rightarrow du=dx$ and $dv=e^{-x}dx \Rightarrow v=-e^{-x}$):
+
+LHS $=\left[-xe^{-x}\right]_{0}^{\infty} - \int_{0}^{\infty}(-e^{-x})dx$
+
+LHS $=0 - \left[e^{-x}\right]_{0}^{\infty} = 0 - (0 - 1) = 1$
+
+RHS $=1!=1$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$\int_{0}^{\infty}x^ke^{-x}dx=k!$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$\int_{0}^{\infty}x^{k+1}e^{-x}dx=(k+1)! (2)$$
+
+With LHS of (2), we have:
+
+$$LHS=\int_{0}^{\infty}x^{k+1}e^{-x}dx$$
+
+Using integration by parts ($u=x^{k+1} \Rightarrow du=(k+1)x^kdx$ and $dv=e^{-x}dx \Rightarrow v=-e^{-x}$):
+
+$$LHS=\left[-x^{k+1}e^{-x}\right]_{0}^{\infty} - \int_{0}^{\infty}(-e^{-x})(k+1)x^kdx$$
+
+Since $\lim_{x\rightarrow\infty}\frac{x^{k+1}}{e^x}=0$, the first term evaluates to $0$:
+
+$$LHS=0 + (k+1)\int_{0}^{\infty}x^ke^{-x}dx (3)$$
+
+With RHS of (2), we have:
+
+$$(k+1)! = (k+1) \times k! (4)$$
+
+We need to show that RHS of (3) equals RHS of (4). Using the inductive hypothesis, replace the integral in (3):
+
+$$LHS=(k+1) \times k!$$
+
+$$LHS=(k+1)! = RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\noindent \textbf{Question:} What is the correct right hand side when $x = 1$? \\
+When $x = 1$, substituting it into the LHS gives $1 + 1 + 1^2 + ... + 1^n$. Since there are $n+1$ terms in total (from exponent $0$ to $n$), the sum evaluates to $n+1$. Thus, the correct right hand side when $x=1$ is simply $n+1$.
+
+\paragraph{h.} Let $n$ be a positive integer. Then
+$$\frac{d^n}{dx^n}x^n=n! (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=\frac{d}{dx}x=1$
+
+RHS $=1!=1$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$\frac{d^k}{dx^k}x^k=k!$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$\frac{d^{k+1}}{dx^{k+1}}x^{k+1}=(k+1)! (2)$$
+
+With LHS of (2), we have:
+
+$$\frac{d^{k+1}}{dx^{k+1}}x^{k+1}=\frac{d^k}{dx^k}\left(\frac{d}{dx}x^{k+1}\right) = \frac{d^k}{dx^k}\left((k+1)x^k \right)$$
+
+Since $(k+1)$ is a constant, we can factor it out:
+
+$$LHS=(k+1)\frac{d^k}{dx^k}x^k (3)$$
+
+Using the inductive hypothesis, substitute $\frac{d^k}{dx^k}x^k = k!$ into (3):
+
+$$LHS=(k+1)k!$$
+
+$$LHS=(k+1)! = RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\subsection*{22.5}
+
+\paragraph{a.} Let $n$ be a positive integer. Then
+$$2^n \leq 2^{n+1} - 2^{n-1} - 1 \quad (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=2^1=2$
+
+RHS $=2^{1+1}-2^{1-1}-1 = 4-1-1=2$
+
+$\rightarrow$(1) is true as $n=1$ since $2 \leq 2$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$2^k \leq 2^{k+1} - 2^{k-1} - 1$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$2^{k+1} \leq 2^{k+2} - 2^k - 1 \quad (2)$$
+
+With LHS of (2), we have:
+
+$$2^{k+1} = 2 \cdot 2^k$$
+
+From the inductive hypothesis, multiplying both sides by 2, we get:
+
+$$2 \cdot 2^k \leq 2(2^{k+1} - 2^{k-1} - 1)$$
+
+$$2^{k+1} \leq 2^{k+2} - 2^k - 2$$
+
+Since $-2 < -1$, we can deduce:
+
+$$2^{k+2} - 2^k - 2 < 2^{k+2} - 2^k - 1$$
+
+Thus:
+
+$$2^{k+1} \leq 2^{k+2} - 2^k - 1$$
+
+Which exactly means LHS of (2) $\leq$ RHS of (2). \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{b.} Let $n$ be a positive integer. Then
+$$\left(1-\frac{1}{2}\right)\left(1-\frac{1}{4}\right)\left(1-\frac{1}{8}\right)... \left(1-\frac{1}{2^n}\right) \geq \frac{1}{4} + \frac{1}{2^{n+1}} \quad (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=1-\frac{1}{2}=\frac{1}{2}$
+
+RHS $=\frac{1}{4}+\frac{1}{2^{1+1}} = \frac{1}{4}+\frac{1}{4}=\frac{1}{2}$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$\left(1-\frac{1}{2}\right)\left(1-\frac{1}{4}\right)...\left(1-\frac{1}{2^k}\right) \geq \frac{1}{4} + \frac{1}{2^{k+1}}$$
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$\left(1-\frac{1}{2}\right)\left(1-\frac{1}{4}\right)... \left(1-\frac{1}{2^k}\right)\left(1-\frac{1}{2^{k+1}}\right) \geq \frac{1}{4} + \frac{1}{2^{k+2}} \quad (2)$$
+
+With LHS of (2), applying the inductive hypothesis:
+
+$$LHS \geq \left( \frac{1}{4} + \frac{1}{2^{k+1}} \right) \left( 1 - \frac{1}{2^{k+1}} \right)$$
+
+$$LHS \geq \frac{1}{4} - \frac{1}{4 \cdot 2^{k+1}} + \frac{1}{2^{k+1}} - \frac{1}{2^{2k+2}}$$
+
+$$LHS \geq \frac{1}{4} + \frac{1}{2^{k+1}} \left( 1 - \frac{1}{4} \right) - \frac{1}{2^{2k+2}}$$
+
+$$LHS \geq \frac{1}{4} + \frac{3}{4 \cdot 2^{k+1}} - \frac{1}{2^{2k+2}}$$
+
+$$LHS \geq \frac{1}{4} + \frac{3}{2^{k+3}} - \frac{1}{2^{2k+2}}$$
+
+We need to show that this is greater than or equal to RHS of (2), which is $\frac{1}{4} + \frac{1}{2^{k+2}} = \frac{1}{4} + \frac{2}{2^{k+3}}$:
+
+$$\frac{1}{4} + \frac{3}{2^{k+3}} - \frac{1}{2^{2k+2}} \geq \frac{1}{4} + \frac{2}{2^{k+3}}$$
+
+$$\frac{1}{2^{k+3}} \geq \frac{1}{2^{2k+2}}$$
+
+$$2^{2k+2} \geq 2^{k+3}$$
+
+$$2k+2 \geq k+3 \implies k \geq 1$$
+
+Since $k \geq 1$ (as $k$ is a positive integer), the inequality holds. \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{c.} Let $n$ be a positive integer. Then
+$$1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+...+\frac{1}{2^n} \geq 1+\frac{n}{2} \quad (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=1+\frac{1}{2^1}=\frac{3}{2}$
+
+RHS $=1+\frac{1}{2}=\frac{3}{2}$
+
+$\rightarrow$(1) is true as $n=1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$1+\frac{1}{2}+\frac{1}{3}+...+\frac{1}{2^k} \geq 1+\frac{k}{2}$$
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$1+\frac{1}{2}+...+\frac{1}{2^k}+\frac{1}{2^k+1}+...+\frac{1}{2^{k+1}} \geq 1+\frac{k+1}{2} \quad (2)$$
+
+With LHS of (2), we can group the terms as follows:
+
+$$LHS = \left( 1+\frac{1}{2}+...+\frac{1}{2^k} \right) + \left( \frac{1}{2^k+1} + \frac{1}{2^k+2} + ... + \frac{1}{2^{k+1}} \right)$$
+
+Using the inductive hypothesis on the first part:
+
+$$LHS \geq \left( 1+\frac{k}{2} \right) + \left( \frac{1}{2^k+1} + \frac{1}{2^k+2} + ... + \frac{1}{2^{k+1}} \right)$$
+
+Notice that in the second parentheses, there are exactly $2^{k+1} - 2^k = 2^k$ terms. Each of these terms is strictly greater than or equal to the smallest term $\frac{1}{2^{k+1}}$.
+
+$$\frac{1}{2^k+1} + \frac{1}{2^k+2} + ... + \frac{1}{2^{k+1}} > 2^k \times \frac{1}{2^{k+1}} = \frac{1}{2}$$
+
+Therefore:
+
+$$LHS \geq 1+\frac{k}{2} + \frac{1}{2}$$
+
+$$LHS \geq 1+\frac{k+1}{2} = RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{d.} Let $n$ be a positive integer. Then
+$$\binom{2n}{n} < 4^n \quad (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=\binom{2}{1}=2$
+
+RHS $=4^1=4$
+
+$\rightarrow$(1) is true as $n=1$ since $2 < 4$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$\binom{2k}{k} < 4^k$$
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$\binom{2(k+1)}{k+1} < 4^{k+1} \quad (2)$$
+
+With LHS of (2), using the factorial definition of combinations:
+
+$$LHS = \binom{2k+2}{k+1} = \frac{(2k+2)!}{(k+1)!(k+1)!}$$
+
+$$LHS = \frac{(2k+2)(2k+1)(2k)!}{(k+1)k!(k+1)k!}$$
+
+$$LHS = \frac{(2k+2)(2k+1)}{(k+1)(k+1)} \binom{2k}{k}$$
+
+$$LHS = \frac{2(k+1)(2k+1)}{(k+1)(k+1)} \binom{2k}{k} = \frac{4k+2}{k+1} \binom{2k}{k}$$
+
+Using the inductive hypothesis $\binom{2k}{k} < 4^k$:
+
+$$LHS < \frac{4k+2}{k+1} \cdot 4^k$$
+
+Since $4k+2 < 4k+4 = 4(k+1)$, we know that $\frac{4k+2}{k+1} < 4$.
+
+$$LHS < 4 \cdot 4^k = 4^{k+1} = RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{e} Let $n$ be a positive integer. Then
+$$n! \leq n^n \quad (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=1!=1$
+
+RHS $=1^1=1$
+
+$\rightarrow$(1) is true as $n=1$ since $1 \leq 1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$k! \leq k^k$$
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$(k+1)! \leq (k+1)^{k+1} \quad (2)$$
+
+With LHS of (2), we have:
+
+$$LHS = (k+1)! = (k+1) \cdot k!$$
+
+Using the inductive hypothesis $k! \leq k^k$:
+
+$$LHS \leq (k+1) \cdot k^k$$
+
+Since $k \geq 1$, we know that $k < k+1$. Because both are positive, raising to the power of $k$ gives $k^k < (k+1)^k$.
+
+$$LHS < (k+1) \cdot (k+1)^k$$
+
+$$LHS < (k+1)^{k+1} = RHS$$ \\
+Thus, (1) is true for all positive integers $n$.
+
+\paragraph{f.} Let $n$ be a positive integer. Then
+$$1+2+3+...+n \leq n^2 (1)$$ \\
+Check (1) with $n=1$
+
+LHS $=1$
+
+RHS $=1^2=1$
+
+$\rightarrow$(1) is true as $n=1$ since $1 \leq 1$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it means:
+
+$$1+2+3+...+k \leq k^2$$ 
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$1+2+3+...+k+(k+1) \leq (k+1)^2 (2)$$
+
+With LHS of (2), we have:
+
+$$1+2+3+...+k+(k+1) \leq k^2+(k+1) (3)$$
+
+With RHS of (2), we have:
+
+$$(k+1)^2 = k^2+2k+1 (4)$$
+
+We need to show that RHS of (3) is less than or equal to RHS of (4):
+
+$$k^2+k+1 \leq k^2+2k+1$$
+
+Since $k \geq 1$ (as $k$ is a positive integer), we have:
+
+$$k \leq 2k \implies k^2+k+1 \leq k^2+2k+1$$
+
+Thus, LHS of (2) $\leq k^2+k+1 \leq (k+1)^2 = RHS$ of (2). \\
+Thus, (1) is true for all positive integers $n$.
+
+\subsection*{22.8}
+$$A = \begin{bmatrix} 2 & 2 \\ -1 & 5 \end{bmatrix}$$
+
+Prove by induction that for a positive integer $n$ we have
+$$A^n = \begin{bmatrix} 2 \cdot 3^n - 4^n & 2 \cdot 4^n - 2 \cdot 3^n \\ 3^n - 4^n & 2 \cdot 4^n - 3^n \end{bmatrix}$$
+
+Step 1: Check as $n=1$
+
+We need to verify that $A = \begin{bmatrix} 2 \cdot 3^1 - 4^1 & 2 \cdot 4^1 - 2 \cdot 3^1 \\ 3^1 - 4^1 & 2 \cdot 4^1 - 3^1 \end{bmatrix}$
+
+Computing right side:
+$\begin{bmatrix} 2(3) - 4 & 2(4) - 2(3) \\ 3 - 4 & 2(4) - 3 \end{bmatrix} = \begin{bmatrix} 2 & 2 \\ -1 & 5 \end{bmatrix} = A$
+
+$\rightarrow$ (1) is true for $n=1$.
+
+Step 2: Inductive Hypothesis
+
+Assume (1) is true for $n=k$:
+$$A^k = \begin{bmatrix} 2 \cdot 3^k - 4^k & 2 \cdot 4^k - 2 \cdot 3^k \\ 3^k - 4^k & 2 \cdot 4^k - 3^k \end{bmatrix}$$
+
+Step 3: We'll prove that (1) is true for $n=k+1$. Compute $A^{k+1} = A^k \cdot A$:
+$$A^{k+1} = \begin{bmatrix} 2 \cdot 3^k - 4^k & 2 \cdot 4^k - 2 \cdot 3^k \\ 3^k - 4^k & 2 \cdot 4^k - 3^k \end{bmatrix} \begin{bmatrix} 2 & 2 \\ -1 & 5 \end{bmatrix}$$
+
+Computing each entry:
+
+Entry (1,1):
+$2(2 \cdot 3^k - 4^k) - (2 \cdot 4^k - 2 \cdot 3^k) = 4 \cdot 3^k - 2 \cdot 4^k - 2 \cdot 4^k + 2 \cdot 3^k = 6 \cdot 3^k - 4 \cdot 4^k = 2 \cdot 3^{k+1} - 4^{k+1}$
+
+Entry (1,2):
+$2(2 \cdot 3^k - 4^k) + 5(2 \cdot 4^k - 2 \cdot 3^k) = 4 \cdot 3^k - 2 \cdot 4^k + 10 \cdot 4^k - 10 \cdot 3^k = 8 \cdot 4^k - 6 \cdot 3^k = 2 \cdot 4^{k+1} - 2 \cdot 3^{k+1}$
+
+Entry (2,1):
+$2(3^k - 4^k) - (2 \cdot 4^k - 3^k) = 2 \cdot 3^k - 2 \cdot 4^k - 2 \cdot 4^k + 3^k = 3 \cdot 3^k - 4 \cdot 4^k = 3^{k+1} - 4^{k+1}$
+
+Entry (2,2):
+$2(3^k - 4^k) + 5(2 \cdot 4^k - 3^k) = 2 \cdot 3^k - 2 \cdot 4^k + 10 \cdot 4^k - 15 \cdot 3^k = 8 \cdot 4^k - 13 \cdot 3^k = 2 \cdot 4^{k+1} - 3^{k+1}$
+
+Therefore:
+$$A^{k+1} = \begin{bmatrix} 2 \cdot 3^{k+1} - 4^{k+1} & 2 \cdot 4^{k+1} - 2 \cdot 3^{k+1} \\ 3^{k+1} - 4^{k+1} & 2 \cdot 4^{k+1} - 3^{k+1} \end{bmatrix}$$
+
+$\rightarrow$ (1) is true for $n=k+1$.
+$\rightarrow$ (1) is true for all positive integers $n$.
+\subsection*{22.16}
+\paragraph{a.} The next three terms are: $31, 63, 127$
+
+Proof: $a_n = 2^{n+1} - 1$ (1)
+
+Step 1: Check (1) for $n=0$
+
+LHS $= a_0 = 1$ 
+
+RHS $= 2^{0+1} - 1 = 2^1 - 1 = 1 \rightarrow$ LHS = RHS $\rightarrow$ (1) is true for $n=0$ 
+
+Step 2: Inductive hypothesis 
+
+Assume (1) is true for $n=k$: $a_k = 2^{k+1} - 1$ 
+
+Step 3: We'll prove that (1) is true for $n=k+1$. Equivalently: $a_{k+1} = 2^{k+2} - 1$ 
+
+Using the recursive definition: 
+
+LHS $= a_{k+1} = 2a_k + 1 = 2(2^{k+1} - 1) + 1 = 2^{k+2} - 2 + 1 = 2^{k+2} - 1 = \text{RHS}$ 
+
+$\rightarrow$ (1) is true for $n=k+1 \rightarrow a_n = 2^{n+1} - 1$ for all $n \geq 0$.
+\paragraph{b.} The first five terms are: $1, 2, 5, 14, 41$ 
+
+Proof that: $b_n = \frac{3^n + 1}{2}$ (1) 
+
+Step 1: Check (1) for $n=0$
+
+LHS $= b_0 = 1$
+
+RHS $= \frac{3^0 + 1}{2} = \frac{1+1}{2} = 1 \rightarrow$ LHS = RHS $\rightarrow$ (1) is true for $n=0$. 
+
+Step 2: Inductive hypothesis 
+
+Assume (1) is true for $n=k$: $b_k = \frac{3^k + 1}{2}$ 
+
+Step 3: We'll prove that (1) is true for $n=k+1$. Equivalently: $b_{k+1} = \frac{3^{k+1} + 1}{2}$ 
+
+LHS $= b_{k+1} = 3b_k - 1 = 3 \cdot \frac{3^k + 1}{2} - 1 = \frac{3^{k+1} + 3}{2} - \frac{2}{2} = \frac{3^{k+1} + 1}{2} = \text{RHS}$ 
+
+$\rightarrow$ (1) is true for $n=k+1 \rightarrow b_n = \frac{3^n + 1}{2}$ for all $n \geq 0$.
+\paragraph{c.} The first five terms are: $3, 4, 6, 9, 13$ 
+
+Proof that: $c_n = \frac{n^2 + n + 6}{2}$ (1) 
+
+Step 1: Check (1) as $n=0$: 
+
+LHS $= c_0 = 3$ 
+
+RHS $= \frac{0+0+6}{2} = 3 \rightarrow$ LHS = RHS $\rightarrow$ (1) is true for $n=0$ 
+
+Step 2: Inductive hypothesis 
+
+Assume (1) is true for $n=k$: $c_k = \frac{k^2 + k + 6}{2}$ 
+
+Step 3: We'll prove that (1) is true for $n=k+1$. Equivalently: $c_{k+1} = \frac{k^2 + 3k + 8}{2}$ 
+
+LHS $= c_{k+1} = c_k + (k+1) = \frac{k^2 + k + 6}{2} + (k+1) = \frac{k^2 + k + 6 + 2(k+1)}{2} = \frac{k^2 + 3k + 8}{2} = \text{RHS}$
+
+$\rightarrow$ (1) is true for $n=k+1 \rightarrow c_n = \frac{n^2 + n + 6}{2}$ for all $n \geq 0$.
+\paragraph{d.} The first five terms are: $2, 5, 13, 35, 97$ 
+
+Proof that $d_n = 2^n + 3^n$ (1) 
+
+Step 1: Check (1) as $n=0$: $d_0 = 2 \times 2^0 + 3^0 = 1+1=2 \rightarrow$ LHS=RHS 
+
+Check (1) as $n=1$: $d_1 = 5$ and $2^1 + 3^1 = 2+3=5 \rightarrow$ LHS=RHS 
+
+$\rightarrow$ (1) is true for $n=0$ and $n=1$. 
+
+Step 2: Inductive hypothesis 
+
+Assume (1) is true for $n=k$ and $n=k+1$: 
+
+$d_k = 2^k + 3^k$
+
+$d_{k+1} = 2^{k+1} + 3^{k+1}$ 
+
+Step 3: We'll prove that (1) is true for $n=k+2$. 
+
+LHS $= d_{k+2} = 5d_{k+1} - 6d_k$
+
+$= 5(2^{k+1} + 3^{k+1}) - 6(2^k + 3^k)$ 
+
+$= 5 \cdot 2^{k+1} + 5 \cdot 3^{k+1} - 6 \cdot 2^k - 6 \cdot 3^k$ 
+
+$= 2^k(5 \cdot 2 - 6) + 3^k(5 \cdot 3 - 6)$ 
+
+$= 2^k(4) + 3^k(9) = 2^k \cdot 2^2 + 3^k \cdot 3^2 = 2^{k+2} + 3^{k+2} = \text{RHS}$ 
+
+$\rightarrow$ (1) is true for $n=k+2 \rightarrow d_n = 2^n + 3^n$ for all $n \geq 0$.
+\paragraph{e.} The first five terms are: $1, 4, 12, 32, 80$ 
+
+Proof that $e_n = (n+1)2^n$ (1) 
+
+Step 1: Check (1) as $n=0$: $e_0 = 1$ \& $(0+1)2^0=1$ 
+
+$n=1$: $e_1 = 4$ \& $(1+1)2^1=2 \cdot 2 = 4$ 
+
+$\rightarrow$ LHS = RHS $\rightarrow$ (1) is true for $n=0$ and $n=1$. 
+
+Step 2: Inductive hypothesis 
+
+Assume (1) is true for $n=k$: $e_k = (k+1)2^k$ and $n=k+1$: $e_{k+1} = (k+2)2^{k+1}$ 
+
+Step 3: We'll prove that $e_{k+2} = (k+3)2^{k+2}$ 
+
+LHS $= e_{k+2} = 4(e_{k+1} - e_k) = 4((k+2)2^{k+1} - (k+1)2^k)$ 
+
+$= 4 \cdot 2^k(2(k+2) - (k+1))$ 
+
+$= 4 \cdot 2^k(2k+4 - k - 1)$ 
+
+$= 2^2 \cdot 2^k(k+3) = (k+3)2^{k+2} = \text{RHS}$ 
+
+$\rightarrow$ (1) is true for $n=k+2 \rightarrow e_n = (n+1)2^n$ for all $n \geq 0$.
+\paragraph{f.} Proof that $F_n = \frac{(1+\sqrt{5})^{n+1} - (1-\sqrt{5})^{n+1}}{2^{n+1}\sqrt{5}}$ 
+
+Let $\phi = \frac{1+\sqrt{5}}{2}, \hat{\phi} = \frac{1-\sqrt{5}}{2}$ 
+
+Both $\phi, \hat{\phi}$ satisfy the equation $x^2 = x + 1$ 
+
+$\Rightarrow \phi^2 = \phi + 1$ 
+
+$\Rightarrow \hat{\phi}^2 = \hat{\phi} + 1$ 
+
+Step 1: Check (1) as $n=0$: $F_0 = 1$ and $\frac{\phi^1 - \hat{\phi}^1}{\sqrt{5}} = \frac{\sqrt{5}}{\sqrt{5}} = 1$ 
+
+$n=1$: $F_1 = 1$ and $\frac{\phi^2 - \hat{\phi}^2}{\sqrt{5}} = \frac{(\phi+1) - (\hat{\phi}+1)}{\sqrt{5}} = \frac{\phi - \hat{\phi}}{\sqrt{5}} = 1$ 
+
+$\rightarrow$ LHS = RHS $\rightarrow$ (1) is true for $n=0$ and $n=1$. 
+
+Step 2: Inductive hypothesis 
+
+Assume (1) is true for $n=k$: $F_k = \frac{\phi^{k+1} - \hat{\phi}^{k+1}}{\sqrt{5}}$ and $n=k+1$: $F_{k+1} = \frac{\phi^{k+2} - \hat{\phi}^{k+2}}{\sqrt{5}}$ 
+
+Step 3: We'll prove that (1) is true for $n=k+2$: $F_{k+2} = \frac{\phi^{k+3} - \hat{\phi}^{k+3}}{\sqrt{5}}$ 
+
+LHS $= F_{k+2} = F_{k+1} + F_k = \frac{\phi^{k+2} - \hat{\phi}^{k+2}}{\sqrt{5}} + \frac{\phi^{k+1} - \hat{\phi}^{k+1}}{\sqrt{5}}$ 
+
+$= \frac{\phi^{k+1}(\phi+1) - \hat{\phi}^{k+1}(\hat{\phi}+1)}{\sqrt{5}}$ 
+
+$= \frac{\phi^{k+1} \cdot \phi^2 - \hat{\phi}^{k+1} \cdot \hat{\phi}^2}{\sqrt{5}}$ 
+
+$= \frac{\phi^{k+3} - \hat{\phi}^{k+3}}{\sqrt{5}} = \text{RHS}$ 
+
+$\rightarrow$ (1) is true for $n=k+2 \rightarrow$ (1) is true for all $n \geq 0$.
+\section{Combinatorics}
+\subsection*{17.1}
+a. $\binom{9}{0} = \frac{9!}{0!(9-0)!} = \frac{9!}{1 \cdot 9!} = 1$ \\
+b. $\binom{9}{9} = \frac{9!}{9!(9-9)!} = \frac{9!}{9! \cdot 0!} = 1$ \\
+c. $\binom{9}{1} = \frac{9!}{1!(9-1)!} = \frac{9 \cdot 8!}{1 \cdot 8!} = 9$ \\
+d. $\binom{9}{8} = \frac{9!}{8!(9-8)!} = \frac{9 \cdot 8!}{8! \cdot 1!} = 9$ (Because $\binom{n}{k} = \binom{n}{n-k}$) \\
+e. $\binom{9}{6} - \binom{9}{3}$ \\
+$\binom{9}{6} = \frac{9!}{6!(9-6)!} = \frac{9!}{6!3!} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 84$ \\
+$\binom{9}{3} = \frac{9!}{3!(9-3)!} = \frac{9!}{3!6!} = 84$ \\
+$\binom{9}{6} - \binom{9}{3} = 84 - 84 = 0$ \\
+f. $\binom{0}{0} = \frac{0!}{0!(0-0)!} = \frac{1}{1 \cdot 1} = 1$ \\
+h. $\binom{0}{2} = 0$ (Since $k = 2 > n = 0$, $\binom{n}{k} = 0$ when $k > n$) \\
+g. $\binom{2}{0} = \frac{2!}{0!(2-0)!} = \frac{2!}{1 \cdot 2!} = 1$
+
+\subsection*{17.3}
+a. $x^3$ in $(1+x)^6$
+
+Using Binomial Theorem: $(1+x)^6 = \sum_{k=0}^{6} \binom{6}{k} 1^{6-k} x^k = \sum_{k=0}^{6} \binom{6}{k} x^k$ 
+
+The term with $x^3$ occurs when $k=3$:
+
+Coefficient $= \binom{6}{3} = \frac{6!}{3!3!} = 20$ \\
+b. $x^3$ in $(2x-3)^6$ 
+
+Using Binomial Theorem with $a=2x$ and $b=-3$: 
+
+$(2x-3)^6 = \sum_{k=0}^{6} \binom{6}{k} (2x)^{6-k} (-3)^k$ 
+
+The term with $x^3$ occurs when $6-k = 3$, so $k=3$: 
+
+Term $= \binom{6}{3} (2x)^3 (-3)^3 = 20 \cdot 8x^3 \cdot (-27) = -4320x^3$ 
+
+$\Rightarrow$ Coefficient of $x^3$: $-4320$ \\
+c. $x^3$ in $(x+1)^{20} + (x-1)^{20}$
+
+For $(x+1)^{20}$: Coefficient of $x^3 = \binom{20}{3} = \frac{20 \cdot 19 \cdot 18}{3 \cdot 2 \cdot 1} = 1140$ 
+
+For $(x-1)^{20}$:
+
+$(x-1)^{20} = \sum_{k=0}^{20} \binom{20}{k} x^{20-k} (-1)^k$ 
+
+The term with $x^3$ occurs when $20-k=3$, so $k=17$ 
+
+Coefficient of $x^3 = \binom{20}{17} (-1)^{17} = -\binom{20}{17} = -1140$ 
+
+Total coefficient: $1140 + (-1140) = 0$ \\
+d. $x^3y^3$ in $(x+y)^6$ 
+
+Using the Binomial Theorem: 
+
+$(x+y)^6 = \sum_{k=0}^{6} \binom{6}{k} x^{6-k} y^k$ 
+
+The term with $x^3y^3$ occurs when $6-k = 3$ and $k=3$: 
+
+Coefficient $= \binom{6}{3} = 20$ \\
+e. $x^3y^3$ in $(x+y)^7$ 
+
+Using the Binomial Theorem: 
+
+$(x+y)^7 = \sum_{k=0}^{7} \binom{7}{k} x^{7-k} y^k$ 
+
+For $x^3y^3$ to appear, we need $7-k = 3$ and $k = 3$, which gives $7 = 6$. This is impossible. 
+
+$\Rightarrow$ Therefore the coefficient of $x^3y^3$ is 0.
+\section{Graphs}
+$$G=(V,E)$$
+write as
+$$G=(\{1,2,3,4,5\},\{\{1,2\},\{1,3\},\{1,4\},\{1,5\}\})$$
+
+The elements of $V$ are called the vertices (vertex) or note, point. The elements of E are called the edges or arcs, links, lines. The elements of E are subsets of V.
+
+$$E\subseteq V$$
+\subsection{Adjacency}
+$G=(V,E) $ with vertices $u,v \in V$. $u$ \textit{is-adjacent-to} $v$ ($u \sim v$) provided $\{u,v\} \in E$.
+
+It not "connected", that may say "joined".
+
+If $\{u,v\}$ is an edge of $G$, $uv$ or "$u$ and $v$" called the \textit{endpoints} of the edge.
+
+$v$ is a vertex and an endpoint of the edge $e$, that $v \in e$, it called $v$ is \textit{incident} with $e$.
+
+The various properties relations of adjacent exhibit are irreflexive (but graphs are not allowed to have loops or \textit{simple graph}), symmetric. No reflexive. Antisymmetric and transitive are optional.
+\subsection{Degree}
+$G=(V,E) \text{ and } u,v \in V \text{ and } u \sim v$. We called $ u$ and $v$ are \textit{neighbors}. The set of all neighbors of a vertex is called \textit{neighborhood}, denoted $N(v)$:
+$$N(v)=\{u\in V: u \sim v \}.$$
+The number of neighbors of a vertex is called \textit{degree}.
+$d_G(v)$: degree (valence), is the number of edges with which $v$ is incident.
+$$d(v) = |N(v)|.$$
+The sum of the degrees of the vertices in $G$ is twice the number of edges.
+$$\sum_{v \in V} d(v) = 2 |E|.$$
+\subsection{Further Notation and Vocabulary}
+\paragraph{Maximum and minimum degree} $\Delta(G)$ and $\delta(G)$.
+\paragraph{Regular graphs} All vertices in $G$ have the same degree. Graph r-regular.
+% \paragraph{Vertex and edge sets}
+\paragraph{Order and size} The order of $G$ is the number of vertices in $G$, is $|V|$. The size of $G$ is the number of edges, is $|E(G)|$.
+$$v(G)=|V(G)|\text { and }\epsilon(G)=|E(G)|$$
+\paragraph{Complete graphs} $K_n$, all pairs of distinct vertices are adjacent in $G$. In contrast, it called \textit{edgeless}.
+
+\subsection*{47.1}
+a. $(V, E) = (\{1, 2, 3, 4, 5, 6\}, \{\{1,2\}, \{2,3\}, \{1,4\}, \{2,5\}, \{3,6\}, \{4,5\}, \{5,6\}\})$ \\
+b. $(V, E) = (\{1, 2, 3, 4, 5, 6\}, \{\{1,2\}, \{2,3\}, \{3,4\}, \{4,5\}, \{5,6\}, \{6,1\}, \{1,4\}, \{2,5\}, \{4,6\}\})$ \\
+c. $(V, E) = (\{1, 2, 3, 4, 5, 6\}, \{\{1,2\}, \{4,5\}\})$
+\subsection{Subgraphs}
+$G, H$ be graphs. $G$ is call \textit{subgraph} of $H$ provided $V(G) \subseteq V(H)$ and $E(G) \subseteq E(H)$.
+
+\paragraph{Induced and Spanning Subgraphs}
+Form a subgraph $G$ from a graph $H$ by deleting various parts (edge deletion) of $H$. $H- e$.
+\paragraph{Spanning subgraph} $G \subseteq H$ and $V(G) = V(H)$.
+% \paragraph{Vertex delection}
+\paragraph{Induced subgraph} Graph $H$, $A \subseteq V(H)$, defined by
+$$V(H[A]) = A \text{ and}$$ $$E(H[A]) = \{xy \in E(H):x \in A \text{ and } y \in A\}.$$
+$A$ is the set of vertices need keep. $H[A]$ is the induced graph whose
+vertex set is A and whose edges are all those edges of H that are legally possible.
+\paragraph{Cliques and Independent Sets} 
+\subparagraph{Clique, clique number} Graph $G$, $S\subseteq V(G)$ and S is the complete graph.
+The clique number of $G$ is the size (number of degree) of largest clique, $\omega(G)$. \textit{Maximal clique}: cannot be extended.
+\subparagraph{Independent set, independence number} $G$, $S\subseteq V(G)$ and S is the edgeless.
+The independent number of $G$ is the size (number of degree) of largest independent set, $\alpha(G)$. 
+
+\subparagraph{Complement}
+The complement of a graph $G$ is a graph denoted $\overline{G}$ defined by $V(\overline{G}) = V(G)$ and $E(\overline{G}) = \{xy: x,y \in V(G), x \neq y, xy \notin E(G)\}$.
+Furthermore, $\omega(G) = \alpha(\overline{G})$ and $\alpha(G) = \omega(\overline{G})$.
+
+\subsection{Walks and Paths}
+\paragraph{Walk} A walk in $G$ is a sequence of vertices $W = (v_0, v_1, \dots, v_l)$ with $v_0 \sim v_1 \sim \dots \sim v_l$. The length of this walk is $l$. A walk is closed if it begins and ends at the same vertex.
+\paragraph{Concatenation} Joining two walks $W_1$ and $W_2$ where the end of $W_1$ is the start of $W_2$ is denoted as $W_1 + W_2$.
+\paragraph{Path} A path in a graph is a walk in which no vertex is repeated. A path does not traverse any edge more than once. A path graph on $n$ vertices is denoted $P_n$.
+
+\subsection{Connectivity}
+\paragraph{Connected to} A vertex $u$ is connected to $v$ provided there is a $(u,v)$-path in $G$. This relation is an equivalence relation on $V(G)$.
+\paragraph{Component} A subgraph induced on an equivalence class of the is-connected-to relation is called a component.
+\paragraph{Connected Graph} A graph is connected provided each pair of vertices is connected by a path (the graph has exactly one component).
+\paragraph{Cut Vertex and Cut Edge} A vertex $v$ or edge $e$ is called a cut vertex or cut edge if removing it ($G-v$ or $G-e$) results in more components than $G$.
+
+\subsection{Trees and Forests}
+\paragraph{Cycle} A walk of length at least three in which the first and last vertex are the same, but no other vertices are repeated. A cycle graph on $n$ vertices is denoted $C_n$.
+\paragraph{Forest} A graph containing no cycles (an acyclic graph) is called a forest.
+\paragraph{Tree} A connected, acyclic graph is called a tree.
+\paragraph{Properties of Trees}
+\begin{itemize}
+    \item For any two vertices $a, b \in V(T)$, there is a unique $(a,b)$-path.
+    \item A connected graph is a tree if and only if every edge of the graph is a cut edge.
+    \item A leaf is a vertex of degree 1. Every tree with at least two vertices has a leaf.
+    \item Deleting a leaf from a tree results in a smaller tree.
+    \item A tree with $n \geq 1$ vertices has exactly $n-1$ edges.
+\end{itemize}
+\paragraph{Spanning Tree} A spanning tree of $G$ is a spanning subgraph of $G$ that is a tree. A graph has a spanning tree if and only if it is connected.
+
+\subsection{Coloring}
+\paragraph{Graph Coloring} A $k$-coloring of $G$ is a function $f: V(G) \rightarrow \{1, 2, \dots, k\}$. It is a proper coloring provided that adjacent vertices receive different colors ($\forall xy \in E(G), f(x) \neq f(y)$).
+\paragraph{Chromatic Number} The smallest positive integer $k$ for which $G$ is $k$-colorable is the chromatic number, denoted $\chi(G)$.
+\begin{itemize}
+    \item For a complete graph, $\chi(K_n) = n$.
+    \item If $G$ is a subgraph of $H$, then $\chi(G) \leq \chi(H)$.
+    \item If $G$ has a maximum degree $\Delta$, then $\chi(G) \leq \Delta + 1$.
+\end{itemize}
+\paragraph{Bipartite Graphs} A graph is bipartite provided it is 2-colorable. A graph is bipartite if and only if it does not contain an odd cycle. Trees are always bipartite.
+\paragraph{Complete Bipartite Graph} Denoted $K_{n,m}$, where vertices are partitioned into two sets $X$ ($|X|=n$) and $Y$ ($|Y|=m$), with all possible edges connecting $X$ to $Y$ and no edges within $X$ or $Y$.
+
+\subsection{Planar Graphs}
+\paragraph{Embedding} An embedding assigns each vertex to a point in the plane and each edge to a curve. It is crossing-free if curves do not intersect except at their endpoints.
+\paragraph{Planar Graph} A graph that has a crossing-free embedding in the plane is called a planar graph.
+\paragraph{Euler's Formula} For a connected planar graph with $n$ vertices, $m$ edges, and $f$ faces in a crossing-free embedding: $n - m + f = 2$.
+\paragraph{Properties of Planar Graphs}
+\begin{itemize}
+    \item The sum of the degrees of the faces in a crossing-free embedding equals $2|E(G)|$.
+    \item For a planar graph with at least two edges, $|E(G)| \leq 3|V(G)| - 6$.
+    \item The minimum degree of a planar graph satisfies $\delta \leq 5$.
+    \item The graphs $K_5$ and $K_{3,3}$ are nonplanar.
+\end{itemize}
+\paragraph{Kuratowski's Theorem} A graph is planar if and only if it does not contain a subdivision of $K_5$ or $K_{3,3}$ as a subgraph.
+\paragraph{Four Color Theorem} If $G$ is a planar graph, then $\chi(G) \leq 4$. (A simpler version proved is the Five Color Theorem, $\chi(G) \leq 5$).
+
+\subsection*{48.2}
+Which of the various properties of relations does the is-a-subgraph-of relation exhibit? Is it reflexive? Irreflexive? Symmetric? Antisymmetric? Transitive?
+
+Properties of "is a subgraph of":
+\begin{itemize}
+    \item Reflexive: Yes. Every graph is a subgraph of itself (take all vertices, all edges)
+    \item Irreflexive: No. It's reflexive, so it cannot be irreflexive.
+    \item Symmetric: No. A single vertex $K_1$ is a subgraph of $K_2$, but $K_2$ is not a subgraph of $K_1$.
+    \item Antisymmetric: Yes. If $H \subseteq G$ and $G \subseteq H$ then $V(H) \subseteq V(G) \subseteq V(H)$ and likewise for edges, so $H = G$.
+    \item Transitive: Yes. If $F \subseteq H$ and $H \subseteq G$, then $V(F) \subseteq V(G)$ and $E(F) \subseteq E(G)$.
+\end{itemize}
+
+$\Rightarrow$ It is a partial order on graphs.
+
+\subsection*{48.6}
+Find a graph G with $\alpha(G) = \omega(G) = 5$.
+
+Take $G = K_5 \cup \overline{K_5}$ (disjoint union of complete graph $K_5$ and 5 isolated vertices).
+
+- $\alpha(G) = 5$ (select all 5 isolated vertices)
+
+- $\omega(G) = 5$ (select all 5 vertices in $K_5$)
+\subsection*{48.7}
+Suppose that $G \subseteq H$. Prove or disprove:
+
+a. $\alpha(G) \leq \alpha(H)$
+
+True. Because any independent set in G is also independent in H.
+
+b. $\alpha(G) \geq \alpha(H)$
+
+False. Counterexample: $G = K_2$, $H = K_5$ give $1 \neq 1$ (or fewer edges $\rightarrow$ larger independent set).
+
+c. $\omega(G) \leq \omega(H)$
+
+True. Because any clique in G is also a clique in H.
+
+d. $\omega(G) \geq \omega(H)$
+
+False. Counterexample: $G = K_2$, $H = K_5$ gives $2 < 5$.
+\subsection*{48.8}
+Let $G$ be with $V(G) = X \cup Y$ where $X = \{x_1, x_2, x_3\}$ and $Y = \{y_1, y_2, y_3, y_4, y_5\}$. Every vertex in $X$ is adjacent to every vertex in $Y$, but there are no other edges in $G$. Please do:
+
+Given: $X = \{x_1, x_2, x_3\}$ and $Y = \{y_1, y_2, y_3, y_4, y_5\}$. All vertices in X adjacent to all in Y.
+
+a. Maximal independent sets: $X$ and $Y$
+
+b. Maximum independent sets: $Y = \{y_1, y_2, y_3, y_4, y_5\}$
+
+c. Maximal cliques:
+
+- Type 1: $\{x_i, y_1, y_2, y_3, y_4, y_5\}$ for $i=1,2,3$ (size 6) - 3 cliques 
+
+- Type 2: $\{x_1, x_2, x_3, y_j\}$ for $j=1,2,3,4,5$ (size 4) - 5 cliques 
+
+$\Rightarrow 8$ maximal cliques 
+
+d. Maximum cliques: $\{x_i, y_1, y_2, y_3, y_4, y_5\}$ for $i=1,2,3$ (Size 6; Type 1 cliques only)
+\subsection*{48.10}
+a. Number of edges in G
+
+Each edge $uv$ survives in card $G - i$ whenever $i \neq u, v$, so it appears exactly $n-2 = 4$ times. Counting edges in the figure:
+
+Card: $G-1, G-2, G-3, G-4, G-5, G-6$
+
+Edges: $5, 4, 4, 4, 5, 6$ 
+
+Total = 28, hence $|E(G)| = 28 / 4 = 7$ \\
+b. Degrees of the vertices 
+
+Deleting vertex $i$ removes exactly $\deg(i)$ edges, so $\deg(i) = |E(G)| - |E(G-i)| = 7 - e_i$: 
+
+$\deg 1 = 2, \deg 2 = 3, \deg 3 = 3, \deg 4 = 3, \deg 5 = 2, \deg 6 = 1$ 
+
+Check: $2+3+3+3+2+1 = 14 = 2\times 7$. 
+
+c. Determining G \\
+Since $\deg(6) = 1$, the card $G-6$ contains all of G except one edge. 
+
+Reading $G-6$: a triangle on $\{1,2,3\}$, plus 4-cycle 2-3-5-4-2. That gives the edges $12, 13, 23, 24, 35, 45$. 
+
+Vertex 6 must attach to a vertex whose degree in $G-6$ is one less than its degree in G. Only vertex 4 fits, so the missing edge is 46. 
+
+$E(G) = \{12, 13, 23, 24, 35, 45, 46\}$
+\subsection*{48.11}
+a. G is the path a-b-c-d. Its complement consists of the remaining pairs: $\overline{G} = \{ac, ad, bd\}$, which is the path c-a-d-b.
+
+The bijection $\phi: a \rightarrow c, b \rightarrow a, c \rightarrow d, d \rightarrow b$ sends $ab \rightarrow ca, bc \rightarrow ad, cd \rightarrow db$ - exactly the three edges of $\overline{G}$. Hence $G \cong \overline{G}$.\\
+b. Take $G = C_5$, the 5-cycle. Its complement is again a 5-cycle (the pentagram), so $C_5 \cong \overline{C_5}$ and $C_5$ is self-complementary. \\
+c. If $G \cong \overline{G}$ then $|E(G)| = |E(\overline{G})|$. Since $|E(G)| + |E(\overline{G})| = \binom{n}{2} = \frac{n(n-1)}{2}$, we get $|E(G)| = \frac{n(n-1)}{4}$.
+
+This must be an integer, so $4 \mid n(n-1)$. As $n$ and $n-1$ have opposite parity, all factors of 2 lie in one of them, so that one must be divisible by 4.
+
+\subsection*{48.12}
+Find a graph $G$ on five vertices for which $\omega(G) < 3$ and $\omega(\overline{G}) < 3$ (equivalently $\alpha(G) < 3$ and $\omega(G) < 3$). This shows that the number six in Proposition 48.13 is best possible.
+
+Take $G = C_5$, the 5-cycle on $\{1,2,3,4,5\}$ with edges $12, 23, 34, 45, 51$.
+
+\begin{itemize}
+    \item $\omega(G) = 2$: any three vertices of $C_5$ contain two that are not consecutive, so there is no triangle. Edges exist, so $\omega(G) \geq 2$.
+    \item $\overline{G}$ has edges $13, 35, 52, 24, 41$. This is the 5-cycle $1-3-5-2-4-1$, which has no triangle, so $\omega(\overline{G}) = 2$.
+\end{itemize}
+
+Hence $\omega(G) < 3$ and $\omega(\overline{G}) < 3$ (and $\alpha(G) = \omega(\overline{G}) = 2 < 3$).
+
+\subsection*{48.13}
+Let $G$ be a graph with at least two vertices. Prove that $\alpha(G) \geq 2$ or $\omega(G) \geq 2$.
+
+Choose two distinct vertices $u, v$ of $G$.
+
+\begin{itemize}
+    \item If $u \sim v$, then $\{u,v\}$ is a clique, so $\omega(G) \geq 2$.
+    \item If $u \not\sim v$, then $\{u,v\}$ is an independent set, so $\alpha(G) \geq 2$.
+\end{itemize}
+
+In either case $\alpha(G) \geq 2$ or $\omega(G) \geq 2$.
+
+\subsection*{48.14}
+Notation: $n \to (a,b)$ means that every graph $G$ on $n$ vertices has $\alpha(G) \geq a$ or $\omega(G) \geq b$. Prove:
+
+a. If $n \geq 2$, then $n \to (2,2)$.
+
+This is exactly Exercise 48.13 (every graph with at least two vertices has $\alpha \geq 2$ or $\omega \geq 2$).
+
+b. For any integer $n \geq 2$, $n \to (n,2)$.
+
+Let $G$ have $n$ vertices.
+\begin{itemize}
+    \item If $G$ has an edge, then $\omega(G) \geq 2$.
+    \item If $G$ has no edge, then all $n$ vertices are independent, so $\alpha(G) = n$.
+\end{itemize}
+Either way $\alpha(G) \geq n$ or $\omega(G) \geq 2$.
+
+c. If $n \to (a,b)$ and $m \geq n$, then $m \to (a,b)$.
+
+Let $G$ have $m$ vertices. Choose any $n$ of them and let $H$ be the induced subgraph on these vertices. Since $n \to (a,b)$, $H$ has an independent set of size $a$ or a clique of size $b$. An independent set (clique) of an induced subgraph is also an independent set (clique) of $G$. So $\alpha(G) \geq a$ or $\omega(G) \geq b$.
+
+d. If $n \to (a,b)$, then $n \to (b,a)$.
+
+Recall $\alpha(\overline{G}) = \omega(G)$ and $\omega(\overline{G}) = \alpha(G)$. Let $G$ have $n$ vertices. Apply $n \to (a,b)$ to $\overline{G}$: $\alpha(\overline{G}) \geq a$ or $\omega(\overline{G}) \geq b$, that is, $\omega(G) \geq a$ or $\alpha(G) \geq b$. This says $\alpha(G) \geq b$ or $\omega(G) \geq a$. Since $G$ was arbitrary, $n \to (b,a)$.
+
+e. The least $n$ such that $n \to (3,3)$ is $n = 6$.
+
+\begin{itemize}
+    \item $6 \to (3,3)$: let $G$ have 6 vertices and pick a vertex $v$. Among the other 5 vertices, $v$ is adjacent to at least 3 or non-adjacent to at least 3 of them.
+    \begin{itemize}
+        \item Suppose $v$ is adjacent to $x, y, z$. If two of them are adjacent, say $x \sim y$, then $\{v,x,y\}$ is a triangle, so $\omega \geq 3$. Otherwise $\{x,y,z\}$ is independent, so $\alpha \geq 3$.
+        \item Suppose $v$ is non-adjacent to $x, y, z$. If two of them are non-adjacent, say $x \not\sim y$, then $\{v,x,y\}$ is independent, so $\alpha \geq 3$. Otherwise $\{x,y,z\}$ is a triangle, so $\omega \geq 3$.
+    \end{itemize}
+    \item $5 \not\to (3,3)$: by 48.12, $C_5$ has $\alpha = \omega = 2$.
+    \item If $n \leq 5$ and $n \to (3,3)$, then by (c) we would get $5 \to (3,3)$, a contradiction.
+\end{itemize}
+So the least such $n$ is $6$.
+
+f. $10 \to (3,4)$.
+
+Use part (g), which is proved right below, with $a = 3$, $b = 4$, $n = 4$, $m = 6$.
+\begin{itemize}
+    \item $4 \to (a-1,b) = (2,4)$: let $G$ have 4 vertices. If $G$ has two non-adjacent vertices then $\alpha \geq 2$. Otherwise $G = K_4$ and $\omega = 4$.
+    \item $6 \to (a,b-1) = (3,3)$: this is part (e).
+\end{itemize}
+Hence $(4+6) = 10 \to (3,4)$.
+
+g. Suppose $a, b \geq 3$. If $n \to (a-1,b)$ and $m \to (a,b-1)$, then $(n+m) \to (a,b)$.
+
+Let $G$ have $n+m$ vertices and fix a vertex $v$. Let $A$ be the set of neighbors of $v$ and $B$ the set of non-neighbors of $v$ (other than $v$). Then $|A| + |B| = n+m-1$.
+
+Therefore $|A| \geq m$ or $|B| \geq n$ (otherwise $|A| + |B| \leq (m-1)+(n-1) = n+m-2$).
+
+\begin{itemize}
+    \item If $|A| \geq m$: the induced subgraph on $m$ vertices of $A$ has an independent set of size $a$ (done) or a clique of size $b-1$. In the second case, $v$ is adjacent to every vertex of $A$, so adding $v$ gives a clique of size $b$.
+    \item If $|B| \geq n$: the induced subgraph on $n$ vertices of $B$ has an independent set of size $a-1$ or a clique of size $b$ (done). In the first case, $v$ is non-adjacent to every vertex of $B$, so adding $v$ gives an independent set of size $a$.
+\end{itemize}
+In every case $\alpha(G) \geq a$ or $\omega(G) \geq b$. $\blacksquare$
+
+h. $20 \to (4,4)$.
+
+Use (g) with $a = b = 4$, $n = m = 10$.
+\begin{itemize}
+    \item $10 \to (a-1,b) = (3,4)$: this is part (f).
+    \item $10 \to (a,b-1) = (4,3)$: this follows from (f) and part (d).
+\end{itemize}
+Hence $(10+10) = 20 \to (4,4)$.
+% \subsection*{49.1 - 49.5}
+\subsection*{49.1}
+Let $G$ be the graph in the figure.
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{fig_49_1.png}
+\end{center}
+a. How many different paths are there from $a$ to $b$?
+
+Let $x_1,\dots,x_5$ be the five middle vertices adjacent to $a$ and to the center vertex $c$, and let $y_1,y_2,y_3$ be the three lower vertices adjacent to $c$ and to $b$. The vertex $a$ is joined only to $x_1,\dots,x_5$, and $b$ is joined only to $y_1,y_2,y_3$. Every vertex $x_i$ has neighbors only $a$ and $c$, and every $y_j$ has neighbors only $c$ and $b$.
+
+So a path from $a$ to $b$ must have the form
+\[
+a,\ x_i,\ c,\ y_j,\ b ,
+\]
+with $5$ choices for $x_i$ and $3$ choices for $y_j$ (no vertex is repeated, and no other route exists). Hence there are
+\[
+5 \cdot 3 = 15
+\]
+different paths from $a$ to $b$.
+
+b. How many different walks are there from $a$ to $b$?
+
+Infinitely many. A walk may repeat vertices and edges, so from any walk $W$ from $a$ to $b$ we can build longer ones, e.g.\ for each $k \ge 0$
+\[
+a,\ x_1,\ (a,\ x_1)^{k},\ c,\ y_1,\ b
+\]
+(that is, go back and forth along the edge $a x_1$ exactly $k$ extra times). These walks have different lengths, so they are all different.
+
+\subsection*{49.2}
+Is concatenation a commutative operation?
+
+No. If $W_1$ is a walk from $u$ to $v$ and $W_2$ is a walk from $v$ to $w$ with $u \neq w$, then $W_1W_2$ is defined but $W_2W_1$ is not (the last vertex of $W_2$ is $w$, which is not the first vertex $u$ of $W_1$).
+
+Even when both products are defined the results can differ. In the triangle with vertices $1,2,3$ take the closed walks $W_1 = (1,2,1)$ and $W_2 = (1,3,2,1)$. Then
+\[
+W_1W_2 = (1,2,1,3,2,1) \neq (1,3,2,1,2,1) = W_2W_1 .
+\]
+
+\subsection*{49.3}
+Prove that $K_n$ is connected.
+
+Let $u$ and $v$ be any two distinct vertices of $K_n$. In $K_n$ every two distinct vertices are adjacent, so $uv \in E(K_n)$ and $(u,v)$ is a path from $u$ to $v$. (For $u = v$ the trivial path $(u)$ works.) Hence every pair of vertices is joined by a path, i.e.\ $K_n$ is connected.
+
+\subsection*{49.4}
+Let $n \ge 2$ and let $G_n$ have as vertices all $2$-element subsets of $\{1,2,\dots,n\}$, with $\{a,b\}$ and $\{c,d\}$ adjacent exactly when $\{a,b\} \cap \{c,d\} = \emptyset$.
+
+a. How many vertices does $G_n$ have?
+
+Each vertex is a $2$-element subset of an $n$-element set, so
+\[
+|V(G_n)| = \binom{n}{2} = \frac{n(n-1)}{2}.
+\]
+
+b. How many edges does $G_n$ have?
+
+Fix a vertex $\{a,b\}$. Its neighbors are the $2$-subsets of the remaining $n-2$ elements, so $\deg\{a,b\} = \binom{n-2}{2}$. By the handshake lemma
+\[
+|E(G_n)| = \frac12 \binom{n}{2}\binom{n-2}{2}
+= \frac12 \cdot \frac{n(n-1)}{2}\cdot\frac{(n-2)(n-3)}{2}
+= \frac{n(n-1)(n-2)(n-3)}{8}.
+\]
+(Equivalently, $3\binom{n}{4}$: each $4$-element set splits into two disjoint pairs in $3$ ways.)
+
+c. For which $n \ge 2$ is $G_n$ connected?
+
+\textbf{Answer:} $G_n$ is connected exactly for $n = 2$ and for all $n \ge 5$; it is disconnected for $n = 3$ and $n = 4$.
+
+\emph{Proof.}
+\begin{itemize}
+    \item $n = 2$: $G_2$ has the single vertex $\{1,2\}$, which is trivially connected.
+    \item $n = 3$: $G_3$ has three vertices $\{1,2\},\{1,3\},\{2,3\}$, any two of which intersect, so there are no edges. Hence $G_3$ is disconnected.
+    \item $n = 4$: $\{1,2\}$ is adjacent only to $\{3,4\}$, so the component of $\{1,2\}$ is $\{\{1,2\},\{3,4\}\}$ and does not contain $\{1,3\}$. Hence $G_4$ is disconnected.
+    \item $n \ge 5$: let $A$ and $B$ be two distinct vertices. If $A \cap B = \emptyset$, then $A$ and $B$ are adjacent. Otherwise $A = \{a,b\}$ and $B = \{a,c\}$ with $b \neq c$. Since $n \ge 5$, there are two elements $d,e \in \{1,\dots,n\} \setminus \{a,b,c\}$. The vertex $D = \{d,e\}$ is disjoint from both $A$ and $B$, so $A, D, B$ is a path from $A$ to $B$. Thus any two vertices are joined by a path and $G_n$ is connected.
+\end{itemize}
+
+\subsection*{49.5}
+Consider the (incorrect) restatement: ``A graph $G$ is connected provided there is a path that contains every pair of vertices in $G$.'' What is wrong with this sentence?
+
+The quantifiers are wrong. The sentence asks for \emph{one single path} that contains all pairs of vertices, which means a single path passing through every vertex of $G$. Many connected graphs have no such path: in the star $K_{1,3}$ with center $c$ and leaves $x,y,z$, any path can contain at most two leaves, so no path contains all four vertices, yet $K_{1,3}$ is connected.
+
+The correct definition is: $G$ is connected provided that \emph{for every pair} of vertices $u,v$ there \emph{exists} a path from $u$ to $v$ (a possibly different path for each pair).
+
+% \subsection*{49.9 - 49.12}
+\subsection*{49.9}
+Consider the is-connected-to relation $\sim$ on the vertices of a graph: $u \sim v$ iff there is a path from $u$ to $v$. Show that it need not be irreflexive or antisymmetric.
+
+\begin{itemize}
+    \item \textbf{Not irreflexive.} For every vertex $v$ the trivial path $(v)$ is a path from $v$ to $v$, so $v \sim v$ for all $v$. The relation is in fact reflexive, so (on any graph with at least one vertex) it is not irreflexive.
+    \item \textbf{Not antisymmetric.} Take $G = K_2$ with vertices $u \neq v$ and the edge $uv$. Then $u \sim v$ and $v \sim u$ (the path $(u,v)$ and its reverse), but $u \neq v$. So antisymmetry fails.
+\end{itemize}
+
+(In fact $\sim$ is an equivalence relation: reflexive, symmetric via reversing paths, and transitive via concatenating walks.)
+
+\subsection*{49.10}
+Let $G$ be a graph. Prove that $G$ or $\overline{G}$ (or both) must be connected.
+
+If $G$ is connected we are done, so assume $G$ is disconnected. We show $\overline{G}$ is connected. Let $u \neq v$ be vertices of $\overline{G}$ (the vertex set is the same as that of $G$).
+
+\textit{Case 1: $u$ and $v$ lie in different components of $G$.} Then $uv \notin E(G)$, so $uv \in E(\overline{G})$ and $(u,v)$ is a path in $\overline{G}$.
+
+\textit{Case 2: $u$ and $v$ lie in the same component $C$ of $G$.} Since $G$ is disconnected, there is a vertex $w$ in another component. Then $w$ is not adjacent in $G$ to $u$ or to $v$, so $uw, wv \in E(\overline{G})$, and $(u,w,v)$ is a path in $\overline{G}$.
+
+In both cases $u$ and $v$ are joined by a path in $\overline{G}$, hence $\overline{G}$ is connected.
+
+\subsection*{49.11}
+Let $G$ be a graph with $n \ge 2$ vertices. Prove that if $\delta(G) \ge \tfrac12 n$, then $G$ is connected.
+
+Let $u \neq v$ be vertices of $G$. If $uv \in E(G)$ then $(u,v)$ is a path, so assume $u$ and $v$ are not adjacent. Then $N(u)$ and $N(v)$ (the neighbor sets) are both subsets of $V(G) \setminus \{u,v\}$, a set with $n-2$ elements, and
+\[
+|N(u)| + |N(v)| \ge \delta(G) + \delta(G) \ge n > n - 2 .
+\]
+If $N(u) \cap N(v)$ were empty, then $|N(u)| + |N(v)| = |N(u) \cup N(v)| \le n-2$, a contradiction. So there is a vertex $w \in N(u) \cap N(v)$, and $(u,w,v)$ is a path from $u$ to $v$. Hence $G$ is connected.
+
+\subsection*{49.12}
+Let $G$ be a graph with $n \ge 2$ vertices.
+
+a. Prove that if $G$ has at least $\binom{n-1}{2} + 1$ edges, then $G$ is connected.
+
+We prove the contrapositive: if $G$ is disconnected, then $|E(G)| \le \binom{n-1}{2}$.
+
+Suppose $G$ is disconnected. Let $C$ be one component, with $k$ vertices, where $1 \le k \le n-1$. There are no edges between $C$ and the other $n-k$ vertices, so
+\[
+|E(G)| \le \binom{k}{2} + \binom{n-k}{2}.
+\]
+Compute
+\begin{align*}
+\binom{n-1}{2} - \binom{k}{2} - \binom{n-k}{2}
+&= \frac{(n-1)(n-2) - k(k-1) - (n-k)(n-k-1)}{2} \\
+&= \frac{2nk - 2k^2 - 2n + 2}{2}
+= nk - k^2 - n + 1
+= (k-1)(n-k-1) \ge 0,
+\end{align*}
+because $1 \le k \le n-1$. Therefore
+\[
+|E(G)| \le \binom{k}{2} + \binom{n-k}{2} \le \binom{n-1}{2},
+\]
+so a graph with at least $\binom{n-1}{2} + 1$ edges cannot be disconnected.
+
+b. Show that the result in (a) is best possible: for each $n \ge 2$ there is a graph with $\binom{n-1}{2}$ edges that is not connected.
+
+Let $G = K_{n-1} \cup K_1$, the complete graph on $n-1$ vertices together with one isolated vertex. It has $n$ vertices and $\binom{n-1}{2}$ edges. The isolated vertex has no neighbors, so there is no path from it to any other vertex, and $G$ is not connected. (For $n=2$ this is two isolated vertices with $\binom{1}{2} = 0$ edges.) Hence the bound $\binom{n-1}{2}+1$ in (a) cannot be lowered.
+
+% \subsection*{49.14 - 49.15}
+\subsection*{49.14}
+Let $A$ be the adjacency matrix of a graph $G$ with vertices $v_1, \dots, v_n$. Prove that for every $k \in \mathbb{N}$ the $i,j$-entry of $A^k$ is the number of walks of length $k$ from $v_i$ to $v_j$.
+
+\emph{Proof.} We use induction on $k$. Write $(A^k)_{ij}$ for the $i,j$-entry of $A^k$ and $W_k(i,j)$ for the number of walks of length $k$ from $v_i$ to $v_j$.
+
+\textit{Base case $k = 1$.} A walk of length $1$ from $v_i$ to $v_j$ is just the edge $v_iv_j$. So $W_1(i,j) = 1$ if $v_iv_j \in E(G)$ and $0$ otherwise, which is exactly $A_{ij}$.
+
+\textit{Inductive step.} Assume $(A^k)_{ij} = W_k(i,j)$ for all $i,j$. Since $A^{k+1} = A^k A$,
+\[
+(A^{k+1})_{ij} = \sum_{l=1}^{n} (A^k)_{il}\, A_{lj} = \sum_{l=1}^{n} W_k(i,l)\, A_{lj}.
+\]
+Now classify the walks of length $k+1$ from $v_i$ to $v_j$ according to their next-to-last vertex $v_l$. Such a walk is exactly a walk of length $k$ from $v_i$ to $v_l$ followed by the edge $v_lv_j$, and this edge exists iff $A_{lj} = 1$. Thus the number of walks of length $k+1$ whose next-to-last vertex is $v_l$ equals $W_k(i,l)\,A_{lj}$. Every walk has exactly one next-to-last vertex, so summing over $l$ gives
+\[
+W_{k+1}(i,j) = \sum_{l=1}^{n} W_k(i,l)\, A_{lj} = (A^{k+1})_{ij}.
+\]
+This completes the induction.
+
+\subsection*{49.15}
+Let $1 \le k < n$. Form the graph $G$ with vertex set $\{0,1,\dots,n-1\}$ in which $a$ and $b$ are adjacent iff $a - b \equiv \pm k \pmod n$. Let $g = \gcd(n,k)$.
+
+\textbf{Key fact.} Starting at a vertex $a$, each step along an edge changes the vertex by $\pm k \pmod n$. Hence the vertices reachable from $a$ by walks are exactly
+\[
+\{\, a + mk \bmod n : m \in \mathbb{Z} \,\}.
+\]
+(Every such $a+mk$ is reached by $|m|$ steps of $+k$ or of $-k$; conversely every walk produces a vertex of this form.)
+
+By B\'ezout's identity, the set $\{mk \bmod n : m \in \mathbb{Z}\}$ is the set of residues of the form $xn + mk$ reduced mod $n$, that is, the multiples of $g = \gcd(n,k)$ in $\{0,1,\dots,n-1\}$. Therefore the component of $a$ is
+\[
+\{\, b \in \{0,\dots,n-1\} : b \equiv a \pmod g \,\},
+\]
+which has exactly $n/g$ vertices.
+
+a. Necessary and sufficient conditions for $G$ to be connected.
+
+$G$ is connected iff the component of $0$ is all of $\{0,\dots,n-1\}$, i.e.\ iff $n/g = n$, i.e.\ iff $g = 1$. So
+\[
+G \text{ is connected} \iff \gcd(n,k) = 1 .
+\]
+
+b. Number of connected components.
+
+The components are the residue classes mod $g$: two vertices lie in the same component iff they are congruent mod $g$, and there are $g$ such classes, each of size $n/g$. Hence
+\[
+\#\text{components of } G = \gcd(n,k).
+\]
+
+\emph{Check.} For $n = 20$ and $k = 6$ we get $\gcd(20,6) = 2$ components, namely the even vertices and the odd vertices. Indeed vertex $2$ is adjacent to $8$ and $16$, both even.
+
+% \subsection*{50.1 - 50.7}
+\subsection*{50.1}
+Let $G$ be a graph in which every vertex has degree $2$. Is $G$ necessarily a cycle?
+
+No. Take $G = C_3 \cup C_3$, the disjoint union of two triangles. Every vertex has degree $2$, but $G$ is not connected, so it is not a cycle. (If $G$ is also assumed connected, then $G$ is a cycle; but degree $2$ alone is not enough.)
+
+\subsection*{50.2}
+Let $T$ be a tree. Prove that the average degree of a vertex in $T$ is less than $2$.
+
+Let $T$ have $n$ vertices. A tree on $n$ vertices has $n-1$ edges, so by the handshake lemma $\sum_{v} \deg(v) = 2(n-1)$. The average degree is therefore
+\[
+\frac{2(n-1)}{n} = 2 - \frac{2}{n} < 2. \qquad
+\]
+
+\subsection*{50.3}
+How many trees have vertex set $\{1,2,3,4\}$?
+
+A tree on $4$ vertices has $3$ edges and is isomorphic to either the star $K_{1,3}$ or the path $P_4$.
+\begin{itemize}
+    \item \textbf{Stars:} the center can be any of the $4$ vertices, giving $4$ trees.
+    \item \textbf{Paths:} a path is an ordering of the $4$ vertices, and an ordering and its reverse give the same path, so there are $4!/2 = 12$ paths.
+\end{itemize}
+Total: $4 + 12 = 16$ trees (in agreement with Cayley's formula $n^{n-2} = 4^2 = 16$).
+
+\subsection*{50.4}
+Let $d_1,\dots,d_n$ be $n \ge 2$ positive integers. Prove that they are the degrees of the vertices of a tree on $n$ vertices if and only if $\sum_{i=1}^n d_i = 2n-2$.
+
+\emph{($\Rightarrow$)} A tree on $n$ vertices has $n-1$ edges, so the sum of the degrees is $2(n-1) = 2n-2$.
+
+\emph{($\Leftarrow$)} We use induction on $n$.
+
+\textit{Base case $n = 2$.} Then $d_1 + d_2 = 2$ with $d_1,d_2 \ge 1$, so $d_1 = d_2 = 1$, which are the degrees of the tree $K_2$.
+
+\textit{Inductive step.} Let $n \ge 3$ and assume the statement for $n-1$. Suppose $\sum d_i = 2n-2$ with all $d_i \ge 1$.
+\begin{itemize}
+    \item Some $d_i = 1$: otherwise all $d_i \ge 2$ and $\sum d_i \ge 2n > 2n-2$.
+    \item Some $d_j \ge 2$: otherwise all $d_i = 1$ and $\sum d_i = n < 2n-2$ because $n \ge 3$.
+\end{itemize}
+Relabel so that $d_n = 1$ and $d_{n-1} \ge 2$. The $n-1$ positive integers $d_1,\dots,d_{n-2},\,d_{n-1}-1$ have sum $(2n-2) - 1 - 1 = 2(n-1)-2$. By the induction hypothesis they are the degrees of a tree $T'$ on $n-1$ vertices $v_1,\dots,v_{n-1}$ with $\deg_{T'}(v_{n-1}) = d_{n-1}-1$. Add a new vertex $v_n$ and the edge $v_nv_{n-1}$. The result $T$ is connected and acyclic (a new leaf creates no cycle), so it is a tree, and its degrees are $d_1,\dots,d_{n-2}$, $d_{n-1}$, and $d_n = 1$. $\blacksquare$
+
+\subsection*{50.5}
+Let $e$ be an edge of a graph $G$. Prove that $e$ is not a cut edge if and only if $e$ is in a cycle of $G$.
+
+Let $e = uv$. Recall that $e$ is a cut edge if $G-e$ has more components than $G$.
+
+\emph{($\Leftarrow$)} Suppose $e$ lies on a cycle $C$. Then $C - e$ is a path $Q$ from $u$ to $v$ in $G - e$. Let $x,y$ be vertices joined by a path in $G$. If that path avoids $e$, it is still a path in $G-e$. If it uses $e$, replace $e$ by $Q$; the result is a walk from $x$ to $y$ in $G-e$, and any walk contains a path between its endpoints. So $x$ and $y$ are still connected in $G-e$. Hence $G-e$ has the same components as $G$ and $e$ is not a cut edge.
+
+\emph{($\Rightarrow$)} Suppose $e$ is not a cut edge. If $u$ and $v$ were in different components of $G - e$, then adding $e$ back would join two components into one, so $G$ would have fewer components than $G-e$, and $e$ would be a cut edge. Hence $u$ and $v$ are in the same component of $G-e$, so there is a path $P$ from $u$ to $v$ in $G-e$. Since $P$ does not use the edge $uv$, it has length at least $2$, and $P$ together with $e$ forms a cycle containing $e$. $\blacksquare$
+
+\subsection*{50.6}
+Prove that if $G$ is a graph in which any two vertices are joined by a unique path, then $G$ is a tree.
+
+A tree is a connected graph with no cycles.
+
+\emph{Connected.} Any two vertices are joined by a path (in fact a unique one), so $G$ is connected.
+
+\emph{Acyclic.} Suppose $G$ contained a cycle $(v_1,v_2,\dots,v_k,v_1)$ with $k \ge 3$. Then $v_1$ and $v_2$ are joined by the path $(v_1,v_2)$ of length $1$, and also by the path $(v_1,v_k,v_{k-1},\dots,v_3,v_2)$ of length $k-1 \ge 2$. These are two different paths between the same two vertices, contradicting uniqueness. So $G$ has no cycle.
+
+Thus $G$ is connected and acyclic, i.e.\ a tree.
+
+\subsection*{50.7}
+Let $T$ be a tree with at least two vertices and let $v \in V(T)$. Prove that if $T - v$ is a tree, then $v$ is a leaf.
+
+Since $T$ is connected and has at least two vertices, $v$ has at least one neighbor, so $\deg(v) \ge 1$. Suppose, for contradiction, that $\deg(v) \ge 2$, and let $x \neq y$ be two neighbors of $v$. Both $x$ and $y$ lie in $T - v$, which is a tree and hence connected, so there is a path $P$ from $x$ to $y$ in $T - v$. This path does not contain $v$. Then
+\[
+v,\ x,\ P,\ y,\ v
+\]
+is a cycle in $T$, contradicting that $T$ is acyclic. Hence $\deg(v) = 1$, i.e.\ $v$ is a leaf.
+
+\emph{Alternative via edge count.} $T$ has $n-1$ edges and the tree $T-v$ has $(n-1)-1 = n-2$ edges, so $\deg(v) = (n-1)-(n-2) = 1$.
+
+% \subsection*{52.1 - 52.3}
+% \subsection*{52.4 - 52.9}
+\subsection*{52.1}
+Let $G$ and $H$ be the graphs in the figure. Please find $\chi(G)$ and $\chi(H)$.
+
+\begin{center}
+    \includegraphics[width=0.85\textwidth]{fig_52_1.png}
+\end{center}
+
+\textbf{Reading the graphs} (vertices are labeled in the figure).
+\begin{itemize}
+    \item $G$: the hexagon $1-2-3-4-5-6-1$ together with the diagonal $14$.
+    \item $H$: $V(H) = \{a,b,c,d,e,f,g,t,u\}$ and
+    \[
+    \begin{aligned}
+    E(H) = \{&ab, ac, ad, bc, bd, ce, de, ct,\\
+             &du, ef, ft, fu, fg, gt, gu, tu\}.
+    \end{aligned}
+    \]
+\end{itemize}
+
+\textbf{Result for $G$: $\chi(G) = 2$}
+\begin{itemize}
+    \item $\chi(G) \geq 2$, because $G$ has an edge.
+    \item A proper 2-coloring: $1 \mapsto 1,\ 2 \mapsto 2,\ 3 \mapsto 1,\ 4 \mapsto 2,\ 5 \mapsto 1,\ 6 \mapsto 2$. The six edges of the hexagon join vertices of consecutive positions, which have different colors. The diagonal $14$ joins color 1 and color 2.
+    \item (Another way to see it: the diagonal cuts the hexagon into two 4-cycles, and $G$ has no odd cycle, so $G$ is bipartite.)
+\end{itemize}
+
+\textbf{Result for $H$: $\chi(H) = 4$}
+
+Lower bound: the vertices $f, g, t, u$ are pairwise adjacent (the six edges $fg, ft, fu, gt, gu, tu$ all belong to $E(H)$), so they form a clique $K_4$.
+ Hence $\chi(H) \geq \omega(H) \geq 4$.
+
+Upper bound: a proper 4-coloring $\phi$ of $H$:
+
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+vertex & $a$ & $b$ & $c$ & $d$ & $e$ & $f$ & $g$ & $t$ & $u$ \\ \hline
+color & 2 & 3 & 1 & 1 & 2 & 1 & 2 & 3 & 4
+\end{tabular}
+\end{center}
+
+Check of all 16 edges (the two colors differ):
+$ab: 2,3$; $ac: 2,1$; $ad: 2,1$; $bc: 3,1$; $bd: 3,1$; $ce: 1,2$; $de: 1,2$; $ct: 1,3$; $du: 1,4$; $ef: 2,1$; $ft: 1,3$; $fu: 1,4$; $fg: 1,2$; $gt: 2,3$; $gu: 2,4$; $tu: 3,4$.
+
+So $\chi(H) \leq 4$, and therefore $\chi(H) = 4$.
+
+$\Rightarrow$ $\chi(G) = 2$ and $\chi(H) = 4$.
+
+\subsection*{52.2}
+Determine $\chi(M_{2n})$ for the ladder M\"obius $M_{2n}$ ($n \ge 3$): cycle $1 \sim 2 \sim \cdots \sim 2n \sim 1$ plus edges $\{t,t+n\}$ for $1 \le t \le n$.
+
+\textbf{Answer:}
+Let $n \geq 3$. The M\"obius ladder $M_{2n}$ has vertices $1,\dots,2n$, the cycle $1 \sim 2 \sim \cdots \sim 2n \sim 1$, and the chords $\{t, t+n\}$ for $1 \leq t \leq n$ (figure: $M_8$). Determine $\chi(M_{2n})$.
+ 
+\begin{center}
+    \includegraphics[width=0.32\textwidth]{fig_52_2_book.png}
+\end{center}
+ 
+\textbf{Answer:} $\chi(M_{2n}) = 2$ if $n$ is odd, and $3$ if $n$ is even.
+ 
+\textbf{Case $n$ odd.}
+\begin{itemize}
+    \item Color $t$ by parity: $1$ if $t$ is odd, $2$ if $t$ is even.
+    \item Cycle edges join consecutive numbers (and $2n$ with $1$), so the parities differ.
+    \item A chord $\{t,t+n\}$ joins opposite parities because $n$ is odd.
+\end{itemize}
+$\Rightarrow$ proper 2-coloring, so $\chi(M_{2n}) = 2$.
+ 
+\textbf{Case $n$ even.}
+\begin{itemize}
+    \item Lower bound: the path $1,2,\dots,n+1$ plus the chord $\{1,n+1\}$ is a cycle of odd length $n+1$ $\Rightarrow$ $\chi \geq 3$.
+    \item Upper bound: color $t \le n$ with $1$ (odd) / $2$ (even); color $s > n$ with $2$ (odd) / $1$ (even); then recolor $n+1$ and $2n$ with $3$.
+    \item Check: since $n$ is even, a chord $\{t,t+n\}$ joins equal parities, which get colors $1,2$ or $2,1$. The edges $\{n,n+1\}$ and $\{2n,1\}$ were the only monochromatic ones; after recoloring they are $2,3$ and $3,1$. The vertices $n+1$ and $2n$ (color $3$) are not adjacent, and the chords at them, $\{1,n+1\}$ and $\{n,2n\}$, have colors $1,3$ and $2,3$.
+\end{itemize}
+$\Rightarrow$ $\chi(M_{2n}) = 3$. Example $M_8$: colors $(1,2,1,2,3,1,2,3)$.
+ 
+\begin{center}
+    \includegraphics[width=0.36\textwidth]{fig_52_2_color.png}
+\end{center}
+
+\subsection*{52.3}
+Prove that $\chi(G - v) \le \chi(G) \le \chi(G-v) + 1$.
+
+\emph{Left inequality.} Restricting a proper coloring of $G$ with $\chi(G)$ colors to $V(G) \setminus \{v\}$ gives a proper coloring of $G - v$, so $\chi(G-v) \le \chi(G)$.
+
+\emph{Right inequality.} Properly color $G - v$ with $\chi(G-v)$ colors and give $v$ a brand-new color. Edges at $v$ join $v$ to vertices of other colors, so the coloring of $G$ is proper and uses $\chi(G-v)+1$ colors. Hence $\chi(G) \le \chi(G-v)+1$.
+
+\subsection*{52.4}
+Let $a,b\ge 3$. The torus graph $T_{a,b}$ has vertices $(x,y)$, $0\le x<a$, $0\le y<b$, and $(x,y)$ is adjacent to $(x\pm1,y)$ and $(x,y\pm1)$, with $x$ taken mod $a$ and $y$ mod $b$ (figure: $T_{4,3}$). Determine $\chi(T_{a,b})$.
+ 
+\begin{center}
+    \includegraphics[width=0.30\textwidth]{fig_52_4.png}
+\end{center}
+ 
+\textbf{Answer:} $\chi(T_{a,b})=2$ if $a$ and $b$ are both even, and $3$ otherwise.
+ 
+\textbf{Both $a,b$ even.}
+\begin{itemize}
+    \item Color $(x,y)$ by the parity of $x+y$.
+    \item A neighbor changes $x$ or $y$ by $\pm1$, and wrapping around mod an even number keeps the parity rule consistent, so the parity of $x+y$ changes.
+\end{itemize}
+$\Rightarrow$ proper 2-coloring, and $\chi\ge2$ since there are edges, so $\chi=2$.
+ 
+\textbf{$a$ or $b$ odd.}
+\begin{itemize}
+    \item Lower bound: if $a$ is odd, the vertices $(0,y),(1,y),\dots,(a-1,y)$ form an odd cycle $\Rightarrow$ $\chi\ge3$ (same if $b$ is odd, using a column).
+    \item Upper bound: let $f$ be a proper coloring of the cycle $C_a$ with values in $\{0,1,2\}$, and $g$ the same for $C_b$ (for example $0,1,0,1,\dots$, with a final $2$ if the length is odd). Set
+    \[
+    c(x,y)=f(x)+g(y)\pmod 3 .
+    \]
+    Moving $x\to x\pm1$ changes $c$ by $f(x\pm1)-f(x)\not\equiv0$, and moving $y\to y\pm1$ changes it by $g(y\pm1)-g(y)\not\equiv0$. So adjacent vertices get different colors.
+\end{itemize}
+$\Rightarrow$ $\chi(T_{a,b})=3$. (For $T_{4,3}$: $\chi=3$.)
+
+\subsection*{52.5}
+Let $G$ be a graph with just one vertex. It is correct to say $G$ is three-colorable. How can this be?
+
+``$k$-colorable'' means that there is a proper coloring using \emph{at most} $k$ colors, i.e.\ a function $f : V(G) \to \{1,\dots,k\}$ with adjacent vertices getting different values; the function need not be onto. The single vertex can get color $1$ and the colors $2$ and $3$ simply go unused. (The \emph{chromatic number} is the smallest such $k$; here $\chi(G) = 1$, and $G$ is $k$-colorable for every $k \ge 1$.)
+
+\subsection*{52.6}
+Let $G$ be properly colored, with one color red. What property do the red vertices have?
+
+The set of red vertices is an \emph{independent set}: no two red vertices are adjacent, since adjacent vertices must receive different colors. Thus a proper coloring is a partition of $V(G)$ into independent sets (the color classes).
+
+\subsection*{52.7}
+Let $G$ be a graph with $n$ vertices that is not complete. Prove that $\chi(G) < n$.
+
+Since $G$ is not complete, there are distinct non-adjacent vertices $u$ and $v$. Give $u$ and $v$ the same color and give each of the other $n-2$ vertices its own distinct color. This uses $1 + (n-2) = n-1$ colors. It is proper: the only two vertices sharing a color are $u$ and $v$, and they are not adjacent. Hence $\chi(G) \le n-1 < n$. $\blacksquare$
+
+\subsection*{52.8}
+Let $G$ be a graph with $n$ vertices. Prove that $\chi(G) \ge \omega(G)$ and $\chi(G) \ge n/\alpha(G)$.
+
+\emph{First inequality.} A maximum clique has $\omega(G)$ vertices that are pairwise adjacent, so they must receive $\omega(G)$ different colors. Hence $\chi(G) \ge \omega(G)$.
+
+\emph{Second inequality.} In an optimal coloring with $\chi(G)$ colors, each color class is an independent set, so it has at most $\alpha(G)$ vertices. The $n$ vertices are split among $\chi(G)$ classes, so $n \le \chi(G)\,\alpha(G)$, i.e.\ $\chi(G) \ge n/\alpha(G)$. $\blacksquare$
+
+\subsection*{52.9}
+Let $G = K_{n,m}$. Determine $|V(G)|$ and $|E(G)|$.
+
+$K_{n,m}$ has parts of sizes $n$ and $m$, so $|V(G)| = n + m$. Every vertex of one part is adjacent to every vertex of the other part and there are no other edges, so $|E(G)| = nm$.
+
+% \subsection*{52.10 - 52.14}
+subsection*{52.10}
+Let $G$ have $n$ vertices. Prove that $\chi(G)\chi(\overline G)\ge n$.
+ 
+\begin{itemize}
+    \item Let $k=\chi(G)$, $m=\chi(\overline G)$, with proper colorings $f$ of $G$ and $g$ of $\overline G$.
+    \item Give each vertex $v$ the pair $(f(v),g(v))$. There are at most $km$ different pairs.
+    \item Two distinct vertices $u,v$ cannot have the same pair. If $f(u)=f(v)$, then $uv\notin E(G)$, so $uv\in E(\overline G)$ and hence $g(u)\ne g(v)$.
+\end{itemize}
+$\Rightarrow$ the $n$ vertices get $n$ different pairs, so $n\le km=\chi(G)\chi(\overline G)$. $\blacksquare$
+ 
+\subsection*{52.11}
+Let $G$ be the seven-vertex graph in the figure. Prove that $\chi(G)=4$.
+ 
+\begin{center}
+    \includegraphics[width=0.30\textwidth]{fig_52_11.png}
+\end{center}
+ 
+Edges: $47,42,43,75,76,23,56,51,31,21,61$.
+ 
+\textbf{Lower bound.} Suppose $G$ has a proper 3-coloring with colors $A,B,C$ and let vertex $1$ have color $A$.
+\begin{itemize}
+    \item The neighbors $2,3,5,6$ of $1$ cannot use $A$, so they use only $B,C$.
+    \item $2\sim3$, so $\{2,3\}$ gets both $B$ and $C$. Vertex $4$ is adjacent to $2$ and $3$, so $4$ has color $A$.
+    \item $5\sim6$, so $\{5,6\}$ gets both $B$ and $C$. Vertex $7$ is adjacent to $5$ and $6$, so $7$ has color $A$.
+    \item But $4\sim7$ and both have color $A$. Contradiction.
+\end{itemize}
+$\Rightarrow$ $\chi(G)\ge4$.
+ 
+\textbf{Upper bound.} Colors: $1\!\to\!a$, $2\!\to\!b$, $3\!\to\!c$, $4\!\to\!a$, $5\!\to\!b$, $6\!\to\!c$, $7\!\to\!d$. Checking each edge, the ends always differ.
+ 
+$\Rightarrow$ $\chi(G)=4$.
+ 
+\subsection*{52.12}
+Let $G$ have exactly one cycle. Prove that $\chi(G)\le3$.
+ 
+\begin{itemize}
+    \item Let $uv$ be an edge of the cycle. $G-uv$ has no cycle, so it is a forest, hence 2-colorable with colors $1,2$.
+    \item Put $uv$ back. If $u,v$ have different colors, we are done.
+    \item Otherwise recolor $u$ with color $3$. No neighbor of $u$ has color $3$, so the coloring is proper.
+\end{itemize}
+$\Rightarrow$ $\chi(G)\le3$.
+
+\subsection*{52.13}
+$Q_n$ has the $2^n$ lists of $0$s and $1$s of length $n$ as vertices; two are adjacent if they differ in exactly one position.
+ 
+\textbf{(a)} $Q_2$ has vertices $00,01,10,11$. The edges are $00\!-\!01$, $01\!-\!11$, $11\!-\!10$, $10\!-\!00$, while $00,11$ and $01,10$ differ in two positions (not adjacent).
+$\Rightarrow$ $Q_2$ is the four-cycle $00-01-11-10-00$.
+
+\textbf{(b)}
+\begin{center}
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  \node[circle,fill,inner sep=1.5pt,label=below left:{000}]  (v000) at (0,0) {};
+  \node[circle,fill,inner sep=1.5pt,label=below right:{100}] (v100) at (2,0) {};
+  \node[circle,fill,inner sep=1.5pt,label=above left:{010}]  (v010) at (0,2) {};
+  \node[circle,fill,inner sep=1.5pt,label=above right:{110}] (v110) at (2,2) {};
+  \node[circle,fill,inner sep=1.5pt,label=below right:{001}] (v001) at (0.9,0.9) {};
+  \node[circle,fill,inner sep=1.5pt,label=right:{101}]       (v101) at (2.9,0.9) {};
+  \node[circle,fill,inner sep=1.5pt,label=above left:{011}]  (v011) at (0.9,2.9) {};
+  \node[circle,fill,inner sep=1.5pt,label=above right:{111}] (v111) at (2.9,2.9) {};
+  \draw (v000)--(v100) (v010)--(v110) (v001)--(v101) (v011)--(v111);
+  \draw (v000)--(v010) (v100)--(v110) (v001)--(v011) (v101)--(v111);
+  \draw (v000)--(v001) (v100)--(v101) (v010)--(v011) (v110)--(v111);
+\end{tikzpicture}
+\end{center}
+ Read a vertex $xyz$ as the point with coordinates $(x,y,z)$. The $8$ vertices are the corners of the unit cube, and two corners are joined exactly when they differ in one coordinate, i.e.\ when they are the ends of an edge of the cube. That is why it is called a cube.
+ 
+\textbf{(c)} Each vertex has exactly $n$ neighbors (flip one of the $n$ positions). By the handshake lemma, $|E|=\frac{n\cdot2^n}{2}=n\,2^{n-1}$.
+ 
+\textbf{(d)} Let $A$ be the lists with an even number of $1$s and $B$ those with an odd number. An edge changes exactly one position, so it changes the number of $1$s by $1$ and joins $A$ to $B$.
+$\Rightarrow$ $Q_n$ is bipartite.
+ 
+\textbf{(e)} Suppose $u\ne v$ have a common neighbor $w$.
+\begin{itemize}
+    \item $u$ and $v$ each differ from $w$ in one position, so they differ from each other in at most two positions. They cannot differ in exactly one position, since then $u,v,w$ would be a triangle, impossible in a bipartite graph (part d). So $u,v$ differ in exactly two positions $i,j$.
+    \item Then $w$ must agree with $u$ except in position $i$ or $j$: only $2$ choices.
+\end{itemize}
+So two vertices have at most $2$ common neighbors, while $K_{2,3}$ needs two vertices with $3$ common neighbors.
+$\Rightarrow$ $K_{2,3}\not\subseteq Q_n$ for every $n$.
+
+\subsection*{52.14}
+Let $\Delta>1$ be the maximum degree of $G$, attained at only one vertex $v$. Prove that $\chi(G)\le\Delta$.
+ 
+\begin{itemize}
+    \item Use the colors $1,\dots,\Delta$ and color greedily, \textbf{starting with $v$}: give $v$ color $1$.
+    \item Color the other vertices one at a time. Each vertex $w\ne v$ has $\deg w\le\Delta-1$, so at most $\Delta-1$ neighbors are already colored, and one of the $\Delta$ colors is free.
+\end{itemize}
+$\Rightarrow$ this is a proper coloring with $\Delta$ colors, so $\chi(G)\le\Delta$.
+
+% \subsection*{52.15 - 52.16}
+% \subsection*{52.17 - 52.18}
+\subsection*{52.15}
+Let $G$ be a graph with $\delta(H)\le d$ for every induced subgraph $H$ of $G$. Prove that $\chi(G)\le d+1$.
+
+Induction on the number of vertices $n$.
+\begin{itemize}
+    \item $n=1$: $\chi(G)=1\le d+1$.
+    \item Step: take $H=G$, so $G$ has a vertex $v$ with $\deg v\le d$. The graph $G-v$ is an induced subgraph, and all its induced subgraphs are induced subgraphs of $G$, so $G-v$ has the same property. By induction $\chi(G-v)\le d+1$.
+    \item Color $G-v$ with $d+1$ colors. The vertex $v$ has at most $d$ neighbors, so at least one of the $d+1$ colors is not used on them. Give that color to $v$.
+\end{itemize}
+$\Rightarrow$ $\chi(G)\le d+1$.
+
+\subsection*{52.16}
+The graph in the figure has no triangle. (a) Show it is 4-colorable. (b) Show $\chi=4$. (c) Show that deleting any edge gives chromatic number $3$.
+
+\begin{center}
+    \includegraphics[width=0.32\textwidth]{fig_52_16.png}
+\end{center}
+
+I label it as follows: the outer 5-cycle $u_1u_2u_3u_4u_5$, the inner vertices $v_1,\dots,v_5$ with $v_i$ adjacent to $u_{i-1}$ and $u_{i+1}$ (indices mod $5$), and the center $w$ adjacent to all $v_i$. This gives $5+10+5=20$ edges.
+
+\textbf{(a)}
+\begin{itemize}
+    \item $u_1,\dots,u_5$ get colors $1,2,1,2,3$ (a proper coloring of $C_5$).
+    \item Each $v_i$ gets the color of $u_i$. This is proper: $v_i$ is adjacent only to $u_{i\pm1}$ (whose colors differ from $u_i$'s) and to $w$.
+    \item $w$ gets color $4$.
+\end{itemize}
+$\Rightarrow$ $\chi\le4$.
+
+\textbf{(b)} Suppose there is a proper 3-coloring with colors $1,2,3$, and let $w$ have color $3$.
+\begin{itemize}
+    \item All $v_i$ are adjacent to $w$, so every $v_i$ has color $1$ or $2$.
+    \item Recolor every $u_i$ of color $3$ with the color of $v_i$ (which is $1$ or $2$).
+    \item This is still proper on the outer cycle: $u_i$ and $u_{i+1}$ cannot both have been $3$; and if $u_i$ is recolored, its new color $c(v_i)$ differs from $c(u_{i\pm1})$ because $v_i\sim u_{i\pm1}$.
+    \item So the 5-cycle gets a proper coloring with only $2$ colors, impossible for an odd cycle.
+\end{itemize}
+$\Rightarrow$ $\chi\ge4$, hence $\chi=4$.
+
+\textbf{(c)} Rotation $i\mapsto i+1$ and reflection $i\mapsto -i$ are symmetries, and the $20$ edges form $3$ types: outer edges $u_iu_{i+1}$, edges $u_iv_{i\pm1}$, and edges $v_iw$. It is enough to give a 3-coloring after deleting one edge of each type (the deleted edge may have equal ends). Colors, listed as $(u_1,\dots,u_5;\ v_1,\dots,v_5;\ w)$:
+\begin{itemize}
+    \item delete $u_1u_2$: $(1,1,3,1,3;\ 2,2,2,2,2;\ 1)$
+    \item delete $u_2v_1$: $(1,2,3,1,3;\ 2,2,3,2,2;\ 1)$
+    \item delete $v_1w$: $(1,3,1,3,2;\ 1,2,2,3,2;\ 1)$
+\end{itemize}
+Each one is checked to be proper on all the remaining edges (I also checked all $20$ edges by computer).
+
+Lower bound: if $\chi(G-e)\le2$, then giving one end of $e$ a new third color would 3-color $G$ (as in 52.3), contradicting $\chi(G)=4$. So $\chi(G-e)\ge3$.
+
+$\Rightarrow$ deleting any edge gives $\chi=3$.
+
+\subsection*{52.17}
+$G$ has $100$ vertices. A computer checks $10^6$ colorings per second. How long to check all three-colorings?
+
+\begin{itemize}
+    \item Number of colorings: $3^{100}\approx5.15\times10^{47}$.
+    \item Time: $3^{100}/10^6\approx5.15\times10^{41}$ seconds.
+    \item One year is about $3.16\times10^7$ seconds, so this is about $1.6\times10^{34}$ years.
+\end{itemize}
+$\Rightarrow$ about $1.6\times10^{34}$ years, roughly $10^{24}$ times the age of the universe ($\approx1.4\times10^{10}$ years). Checking all colorings is hopeless.
+
+\subsection*{52.18}
+A proper $k$-edge coloring of $G$ is a map $f:E(G)\to\{1,\dots,k\}$ with $f(e)\ne f(e')$ whenever distinct edges $e,e'$ share an endpoint. $\chi'(G)$ is the least such $k$.
+
+\begin{center}
+    \includegraphics[width=0.30\textwidth]{fig_52_18.png}
+\end{center}
+
+\textbf{(a)} The graph is the $5\times5$ grid. Let vertex $(r,k)$ be in row $r$, column $k$ ($0\le r,k\le4$).
+\begin{itemize}
+    \item Lower bound: an interior vertex has $4$ edges, which pairwise share that vertex, so they need $4$ different colors $\Rightarrow$ $\chi'\ge4$.
+    \item Upper bound: color the horizontal edge $(r,k)(r,k+1)$ with $1+((r+k)\bmod2)$, i.e.\ colors $1,2$; color the vertical edge $(r,k)(r+1,k)$ with $3+((r+k)\bmod2)$, i.e.\ colors $3,4$.
+    \item Check at a vertex $(r,k)$: its left and right horizontal edges have $r+k-1$ and $r+k$ of different parity, so they get colors $1,2$ (different). Its up and down vertical edges likewise get colors $3,4$. Horizontal colors $\{1,2\}$ never equal vertical colors $\{3,4\}$.
+\end{itemize}
+$\Rightarrow$ $\chi'=4$.
+
+\begin{center}
+    \includegraphics[width=0.32\textwidth]{fig_52_18_color.png}
+\end{center}
+
+\textbf{(b)} Let $T$ be a tree with $\Delta=\Delta(T)$.
+\begin{itemize}
+    \item Lower bound: a vertex of degree $\Delta$ has $\Delta$ edges pairwise sharing it, so $\chi'(T)\ge\Delta$.
+    \item Upper bound: pick a root $r$ and color the edges going down level by level. At a vertex $v$, the edge to its parent is already colored, and $v$ has at most $\Delta-1$ children. So the child edges can get distinct colors from $\{1,\dots,\Delta\}$ different from the parent edge's color. At the root there are at most $\Delta$ child edges, all distinct.
+    \item Edges meeting at $v$ are the parent edge and the child edges, all different, so the coloring is proper.
+\end{itemize}
+$\Rightarrow$ $\chi'(T)=\Delta(T)$.
+
+\textbf{(c)} Take $G=K_3$ (a triangle). Then $\Delta=2$, but its $3$ edges pairwise share a vertex, so they need $3$ different colors: $\chi'(K_3)=3>2=\Delta$.
+
+% \subsection*{53.1 - 53.4}
+\subsection*{53.1}
+Give an example of a curve that is closed but not simple.
+\begin{itemize}
+    \item Closed: it starts and ends at the same point.
+    \item Not simple: the figure eight crosses itself at the center, so that point is visited twice.
+\end{itemize}
+$\Rightarrow$ the figure eight $\infty$ is closed but not simple.
+
+\subsection*{53.2}
+Each graph in the figure is planar. Redraw them without crossings.
+
+\begin{center}
+    \includegraphics[width=0.75\textwidth]{fig_53_2.png}
+\end{center}
+
+\textbf{Graph 1.} Label the octagon vertices $1,\dots,8$ clockwise from the top-left. Edges: the $8$ sides and $15,\,16,\,25,\,37,\,38,\,47$.
+
+\textbf{Graph 2} (triangular prism). Outer triangle $a,d,e$; inner triangle $f,c,b$; joined by $af$, $cd$, $be$.
+
+\textbf{Graph 3} (octahedron, $K_6$ minus a perfect matching). Outer triangle $a,c,d$; inner triangle $f,e,b$; each inner vertex joins the two outer vertices it is adjacent to ($f$: $a,c$; $e$: $a,d$; $b$: $c,d$).
+
+\begin{center}
+    \includegraphics[height=3.4cm]{fig_53_2a.png}\hspace{6pt}
+    \includegraphics[height=3.2cm]{fig_53_2b.png}\hspace{6pt}
+    \includegraphics[height=3.4cm]{fig_53_2c.png}
+\end{center}
+
+\subsection*{53.3}
+Let $G$ be planar with $n$ vertices, $m$ edges, $c$ components and $f$ faces. Prove $n-m+f-c=1$.
+
+Induction on $c$.
+\begin{itemize}
+    \item $c=1$: Euler's formula gives $n-m+f=2$, so $n-m+f-c=2-1=1$.
+    \item $c>1$: choose a face whose boundary touches two different components, and draw a new edge $e$ across it joining them. Since $e$ joins different components, it closes no cycle, so it does not split any face: $f$ and $n$ stay the same, $m\to m+1$, $c\to c-1$.
+    \item Then $n-m+f-c$ is unchanged ($-1$ from $m$, $+1$ from $c$). The new graph has $c-1$ components, so by induction its value is $1$.
+\end{itemize}
+$\Rightarrow$ $n-m+f-c=1$.
+
+\subsection*{53.4}
+Prove that if $G$ is planar, has at least two edges, and does not contain $K_3$ as a subgraph, then $|E(G)| \le 2|V(G)| - 4$.
+
+Let $n = |V(G)|$, $m = |E(G)|$, let $c \ge 1$ be the number of components and $f$ the number of faces of a crossing-free embedding. Define the \emph{degree} of a face $F$ to be the number of edge-sides on its boundary (an edge with $F$ on both sides is counted twice). Each edge has two sides, so
+\[
+\sum_{F} \deg(F) = 2m .
+\]
+
+\emph{Claim: every face has degree at least $4$.} The boundary of a face $F$ consists of closed walks, and $F$ has at least one boundary edge because $m \ge 1$.
+\begin{itemize}
+    \item If some edge is traversed only once by these closed walks, then that edge lies on a cycle contained in the boundary of $F$. A cycle in a simple graph has length at least $3$, and length $3$ is excluded since $G$ has no $K_3$, so the cycle has length at least $4$ and $\deg(F) \ge 4$.
+    \item Otherwise every boundary edge is traversed twice, so $\deg(F) = 2k$ where $k$ is the number of boundary edges. If $k = 1$, the face $F$ would be the whole plane minus one edge, which would force $G$ to have just that one edge, contradicting $m \ge 2$. So $k \ge 2$ and $\deg(F) \ge 4$.
+\end{itemize}
+
+Therefore $2m = \sum_F \deg(F) \ge 4f$, i.e.\ $f \le m/2$. By 53.3, $f = 1 + c + m - n$, hence
+\[
+1 + c + m - n \le \frac{m}{2}
+\quad\Longrightarrow\quad
+m \le 2n - 2c - 2 \le 2n - 4,
+\]
+because $c \ge 1$. So $|E(G)| \le 2|V(G)| - 4$.
+
+% \subsection*{53.5 - 53.10}
+\subsection*{53.5}
+Let $G$ be a graph with $11$ vertices. Prove that $G$ or $\overline{G}$ must be nonplanar.
+
+Recall that a planar graph with $n \ge 3$ vertices has at most $3n - 6$ edges. For $n = 11$ this is $3 \cdot 11 - 6 = 27$.
+
+Suppose both $G$ and $\overline{G}$ were planar. Then $|E(G)| \le 27$ and $|E(\overline{G})| \le 27$. But every pair of the $11$ vertices is an edge of exactly one of $G$ and $\overline{G}$, so
+\[
+|E(G)| + |E(\overline{G})| = \binom{11}{2} = 55 > 54 = 27 + 27 ,
+\]
+a contradiction. Hence $G$ or $\overline{G}$ is nonplanar.
+
+\subsection*{53.6}
+Let $G$ be a $5$-regular graph with ten vertices. Prove that $G$ is nonplanar.
+
+By the handshake lemma, $|E(G)| = \frac{5 \cdot 10}{2} = 25$. If $G$ were planar we would have $|E(G)| \le 3 \cdot 10 - 6 = 24$. Since $25 > 24$, $G$ is nonplanar.
+
+\subsection*{53.7}
+For which values of $n$ is the $n$-cube $Q_n$ planar? Prove your answer.
+
+\begin{itemize}
+    \item $n\le 3$: $Q_1=K_2$ and $Q_2=C_4$ are planar. $Q_3$ is planar: two nested squares joined by $4$ edges, with no crossings (figure).
+    \item $n=4$: $Q_4$ has $2^4=16$ vertices and $4\cdot 2^3=32$ edges, and it is bipartite, so it has no $K_3$. If it were planar, Exercise 53.4 would give $|E|\le 2\cdot 16-4=28$. But $32>28$.
+    \item $n\ge 5$: $Q_n$ contains $Q_4$ as a subgraph (fix the last $n-4$ coordinates to $0$), so it is not planar either.
+\end{itemize}
+$\Rightarrow$ $Q_n$ is planar exactly when $n\le 3$.
+
+\subsection*{53.8}
+Prove that Petersen's graph is nonplanar by finding a subdivision of $K_5$ or $K_{3,3}$ as a subgraph.
+
+Label the outer $5$-cycle $u_0,\dots,u_4$ ($u_j\sim u_{j+1}$), the inner star $v_0,\dots,v_4$ ($v_j\sim v_{j+2}$), and the spokes $u_j\sim v_j$ (indices mod $5$).
+
+\begin{center}
+    \includegraphics[height=3.9cm]{fig_53_8.png}\hspace{8pt}
+    \includegraphics[height=3.9cm]{fig_53_8_color.png}
+\end{center}
+
+Delete $v_0$ and take $X=\{u_1,u_3,v_4\}$, $Y=\{u_2,u_4,v_1\}$. Join each vertex of $X$ to each vertex of $Y$ by a path:
+\begin{center}
+\begin{tabular}{lll}
+$u_1u_2$ & $u_1u_0u_4$ & $u_1v_1$ \\
+$u_3u_2$ & $u_3u_4$ & $u_3v_3v_1$ \\
+$v_4v_2u_2$ & $v_4u_4$ & $v_4v_1$
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item Every step is an edge of Petersen's graph.
+    \item The interior vertices $u_0,v_3,v_2$ are all different and not in $X\cup Y$, so the paths share no vertices except at the ends.
+\end{itemize}
+$\Rightarrow$ these $9$ paths form a subdivision of $K_{3,3}$ inside Petersen's graph, so it is nonplanar.
+
+\subsection*{53.9}
+Give a short proof that $\chi(G) \le 6$ for planar graphs by applying Exercise 52.15 and Corollary 53.6.
+
+Corollary 53.6 says that every planar graph has a vertex of degree at most $5$. (Reason: if all degrees were at least $6$, then $2m \ge 6n$, so $m \ge 3n > 3n - 6$, contradicting $m \le 3n-6$.)
+
+Let $G$ be planar. Every induced subgraph $H$ of $G$ is also planar, so $\delta(H) \le 5$. Thus $G$ satisfies the hypothesis of Exercise 52.15 with $d = 5$, and so $\chi(G) \le d + 1 = 6$.
+
+\subsection*{53.10}
+Let $G = (V,E)$ be a planar graph in which every cycle has length $8$ or greater.
+
+a. Prove that $|E| \le \frac43|V| - \frac83$ (assuming $G$ has at least one cycle).
+
+Let $n = |V|$, $m = |E|$, let $c \ge 1$ be the number of components and $f$ the number of faces of a crossing-free embedding. Define the degree of a face to be the number of edge-sides on its boundary (an edge with the face on both sides counts twice), so $\sum_F \deg(F) = 2m$.
+
+\emph{Each face has degree at least $8$.} The boundary of every face contains a cycle: otherwise the boundary would be a forest, whose complement in the plane is connected, so the face would be the whole plane minus that forest and $G$ itself would be that forest, contradicting that $G$ has a cycle. A cycle on the boundary has length at least $8$, and each of its edges contributes at least $1$ to the degree of the face.
+
+Therefore $2m \ge 8f$, i.e.\ $f \le m/4$. By Exercise 53.3, $f = 1 + c + m - n$, so
+\[
+1 + c + m - n \le \frac{m}{4}
+\ \Longrightarrow\
+\frac34 m \le n - 1 - c \le n - 2
+\ \Longrightarrow\
+m \le \frac43 (n-2) = \frac43 n - \frac83 . \qquad
+\]
+
+b. Prove that $\delta(G) \le 2$.
+
+If $G$ has no cycle, it is a forest, so $m \le n-1$ and the sum of the degrees is $2m \le 2n-2 < 3n$; hence some vertex has degree less than $3$.
+
+If $G$ has a cycle, suppose $\delta(G) \ge 3$. Then $2m \ge 3n$, i.e.\ $m \ge \frac32 n$. Combining with (a),
+\[
+\frac32 n \le m \le \frac43 n - \frac83
+\ \Longrightarrow\
+\frac16 n \le -\frac83 ,
+\]
+which is impossible since $n > 0$. Hence $\delta(G) \le 2$.
+
+c. Prove that $\chi(G) \le 3$.
+
+Let $H$ be any induced subgraph of $G$. Then $H$ is planar, and every cycle of $H$ is a cycle of $G$, so it has length at least $8$. By (b) applied to $H$, $\delta(H) \le 2$. So $G$ satisfies the hypothesis of Exercise 52.15 with $d = 2$, and therefore $\chi(G) \le d + 1 = 3$.
+
+% \subsection*{53.11 - 53.13}
+\subsection*{53.11}
+A graph is \emph{outerplanar} if it can be drawn in the plane so that all the vertices are incident with the unbounded face.
+
+a. Let $G$ be a graph containing a vertex $v$ adjacent to all other vertices. Show that $G$ is planar if and only if $G - v$ is outerplanar.
+
+\emph{($\Leftarrow$)} Draw $G - v$ so that all its vertices lie on the boundary of the unbounded face $F$. Put $v$ in $F$. Since every vertex of $G - v$ is on the boundary of $F$, we can join $v$ to each of them by arcs lying inside $F$ that do not cross each other or any edge (draw the arcs one at a time, in the order in which the vertices appear when we walk around the boundary of $F$). This is a crossing-free drawing of $G$, so $G$ is planar.
+
+\emph{($\Rightarrow$)} Take a crossing-free drawing of $G$. Deleting $v$ and its edges leaves a crossing-free drawing of $G - v$ in which $v$ lay inside some face $F$ of $G - v$. Each edge $vx$ was a curve from $v$ to $x$ lying in $F$ except for its endpoint $x$, so every vertex $x$ of $G - v$ lies on the boundary of $F$. Any face of a plane graph can be made the unbounded face (redraw on the sphere and puncture inside $F$). With $F$ as the unbounded face, all vertices of $G - v$ lie on it, so $G - v$ is outerplanar.
+
+b. Show that $K_4$ is not outerplanar.
+
+The graph $K_5$ has a vertex $v$ adjacent to all others and $K_5 - v = K_4$. Since $K_5$ is not planar, part (a) shows that $K_4$ is not outerplanar.
+
+c. Show that $K_{2,3}$ is not outerplanar.
+
+Let $G$ be obtained from $K_{2,3}$ (parts $\{a_1,a_2\}$ and $\{b_1,b_2,b_3\}$) by adding a new vertex $v$ adjacent to all five vertices. Then $G - v = K_{2,3}$. The sets $\{v,a_1,a_2\}$ and $\{b_1,b_2,b_3\}$ show that $G$ contains $K_{3,3}$ as a subgraph (every vertex of the first set is adjacent to every vertex of the second), so $G$ is not planar. By (a), $K_{2,3}$ is not outerplanar.
+
+d. Show that an outerplanar graph $G$ with $n \ge 3$ vertices has at most $2n - 3$ edges.
+
+Let $m = |E(G)|$ and let $G'$ be obtained from $G$ by adding a new vertex $v$ adjacent to all vertices of $G$. By (a), $G'$ is planar. It has $n + 1 \ge 3$ vertices and $m + n$ edges, and a planar graph with $N \ge 3$ vertices has at most $3N - 6$ edges. Hence
+\[
+m + n \le 3(n+1) - 6 = 3n - 3
+\quad\Longrightarrow\quad
+m \le 2n - 3 . \qquad
+\]
+
+e. Show that if $G$ is outerplanar, then $\chi(G) \le 3$.
+
+Add to $G$ a new vertex $v$ adjacent to all vertices of $G$. By (a) the new graph $G'$ is planar, so by the Four Color Theorem $\chi(G') \le 4$. In any proper coloring of $G'$, the vertex $v$ is adjacent to every other vertex, so its color is used on no other vertex; hence the remaining vertices, which form $G$, use at most $\chi(G') - 1 \le 3$ colors. Thus $\chi(G) \le 3$.
+
+(Alternatively: every outerplanar graph has a vertex of degree at most $2$, and the same holds for its induced subgraphs, so Exercise 52.15 with $d = 2$ gives $\chi(G) \le 3$ without the Four Color Theorem.)
+
+\subsection*{53.12}
+A \emph{Platonic graph} is a connected planar graph in which all vertices have the same degree $r$ ($3 \le r \le 5$) and in whose crossing-free embedding all faces have the same degree $s$ ($3 \le s \le 5$). Let $G$ have $v$ vertices, $e$ edges and $f$ faces.
+
+a. Prove that $vr = fs$. How is this related to $e$?
+
+Adding up the degrees of the vertices counts every edge twice, so $vr = 2e$. Adding up the degrees of the faces also counts every edge twice (once for each of its two sides), so $fs = 2e$. Hence
+\[
+vr = fs = 2e .
+\]
+
+b. Prove that if $r = s = 3$ then $v = f = 4$. Conclude that $K_4$ is the only Platonic graph with $r = s = 3$.
+
+From (a), $3v = 2e = 3f$, so $v = f$ and $e = \tfrac32 v$. Euler's formula $v - e + f = 2$ becomes
+\[
+v - \tfrac32 v + v = \tfrac12 v = 2 ,
+\]
+so $v = 4$ and $f = 4$. A simple graph with $4$ vertices in which every vertex has degree $3$ has every vertex adjacent to all the other three, so it is $K_4$. Conversely $K_4$ is a Platonic graph with $r = s = 3$ (it is planar, $3$-regular, and its four faces are triangles).
+
+c. Prove that $e = \dfrac{2}{\frac2r + \frac2s - 1}$.
+
+By (a), $v = \frac{2e}{r}$ and $f = \frac{2e}{s}$. Substituting into Euler's formula $v - e + f = 2$,
+\[
+\frac{2e}{r} - e + \frac{2e}{s} = 2
+\ \Longrightarrow\
+e\left(\frac2r + \frac2s - 1\right) = 2
+\ \Longrightarrow\
+e = \frac{2}{\frac2r + \frac2s - 1}. \qquad 
+\]
+
+d. Rule out Platonic graphs for some of the nine pairs $(r,s)$.
+
+Since $e > 0$, the denominator $\frac2r + \frac2s - 1$ must be positive.
+\begin{center}
+\begin{tabular}{c|c|l}
+$(r,s)$ & $\frac2r + \frac2s - 1$ & conclusion \\ \hline
+$(3,3)$ & $\frac13$ & $e = 6$ \\
+$(3,4)$ & $\frac16$ & $e = 12$ \\
+$(3,5)$ & $\frac1{15}$ & $e = 30$ \\
+$(4,3)$ & $\frac16$ & $e = 12$ \\
+$(4,4)$ & $0$ & impossible ($e$ undefined) \\
+$(4,5)$ & $-\frac1{10}$ & impossible ($e < 0$) \\
+$(5,3)$ & $\frac1{15}$ & $e = 30$ \\
+$(5,4)$ & $-\frac1{10}$ & impossible ($e < 0$) \\
+$(5,5)$ & $-\frac15$ & impossible ($e < 0$)
+\end{tabular}
+\end{center}
+So no Platonic graph exists for $(4,4)$, $(4,5)$, $(5,4)$, $(5,5)$; the five remaining pairs are $(3,3),(3,4),(3,5),(4,3),(5,3)$.
+
+e. Find a Platonic graph for each remaining pair.
+
+\begin{itemize}
+    \item $(3,3)$, $e=6$: the complete graph $K_4$ (tetrahedron), with $v = 4$, $f = 4$.
+    \item $(3,4)$, $e=12$: the cube graph $Q_3$ (two nested squares joined by four edges), with $v = 8$, $f = 6$; all faces are $4$-cycles.
+    \item $(4,3)$, $e=12$: the octahedron $K_{2,2,2}$, i.e.\ $K_6$ with the three edges of a perfect matching removed; $v = 6$, $f = 8$, all vertices have degree $4$ and all faces are triangles. (Concretely: draw an outer triangle $x_1x_2x_3$ and an inner triangle $y_1y_2y_3$, with $y_i$ placed opposite $x_i$, and join $y_i$ to $x_j$ for every $j \ne i$. This has $3 + 3 + 6 = 12$ edges, every vertex has degree $4$, and the only non-adjacent pairs are $\{x_i,y_i\}$.)
+    \item $(3,5)$, $e=30$: the dodecahedron graph, with $v = 20$, $f = 12$. Take a pentagon $T_0\cdots T_4$, a pentagon $B_0\cdots B_4$, and ten more vertices $U_0,L_0,\dots,U_4,L_4$ with the edges
+    \[
+    T_iU_i,\quad U_iL_i,\quad L_iU_{i+1},\quad L_iB_i \qquad (i \bmod 5).
+    \]
+    Every vertex has degree $3$ and the faces are the two pentagons $T$ and $B$, the five $5$-cycles $T_iT_{i+1}U_{i+1}L_iU_i$ and the five $5$-cycles $B_iB_{i+1}L_{i+1}U_{i+1}L_i$; so there are $12$ faces, all of degree $5$.
+    \item $(5,3)$, $e=30$: the icosahedron graph, with $v = 12$, $f = 20$. Take two pentagons $P_0\cdots P_4$ and $Q_0\cdots Q_4$, a vertex $N$ adjacent to all $P_i$, a vertex $S$ adjacent to all $Q_i$, and the edges $P_iQ_i$ and $P_iQ_{i+1}$ ($i \bmod 5$). Every vertex has degree $5$, and the $20$ faces are the triangles $NP_iP_{i+1}$, $P_iP_{i+1}Q_{i+1}$, $P_iQ_iQ_{i+1}$, $SQ_iQ_{i+1}$ (five of each kind).
+\end{itemize}
+These are the graphs of the five Platonic solids (tetrahedron, cube, octahedron, dodecahedron, icosahedron); each is planar, since the solid's surface can be mapped to the plane by projecting from a point inside one face.
+
+\subsection*{53.13}
+A soccer ball is made of regular pentagons and hexagons with equal side lengths, and each corner is the meeting place of exactly three polygons. Prove that there are exactly $12$ pentagons.
+
+Model the ball as a connected planar graph $G$ drawn on the sphere (and hence in the plane): the corners are the vertices, the stitched seams are the edges, and the pentagons and hexagons are the faces. Let $p$ be the number of pentagons, $h$ the number of hexagons, and $v,e,f$ the numbers of vertices, edges and faces, so $f = p + h$.
+\begin{itemize}
+    \item Each corner is the meeting place of exactly three polygons, so every vertex has degree $3$, and $3v = 2e$, i.e.\ $v = \frac23 e$.
+    \item Every edge borders exactly two polygons, so adding up the number of sides of all polygons counts each edge twice: $5p + 6h = 2e$, i.e.\ $e = \frac{5p + 6h}{2}$.
+\end{itemize}
+Euler's formula $v - e + f = 2$ gives
+\[
+\frac23 e - e + p + h = 2
+\ \Longrightarrow\
+p + h - \frac{e}{3} = 2 .
+\]
+Substituting $\frac{e}{3} = \frac{5p + 6h}{6}$,
+\[
+p + h - \frac{5p + 6h}{6} = \frac{6p + 6h - 5p - 6h}{6} = \frac{p}{6} = 2 ,
+\]
+so $p = 12$. (The number of hexagons is not determined by this argument; a standard soccer ball has $20$.)
+
+% \subsection*{Self-test: 1 - 10}
+% \section*{Self Test}
+
+% \subsection*{Chapter 9}
+
+% \subsubsection*{1}
+% Draw a picture of the graph $\big(\{1,2,3,4,5\},\ \{\{1,2\},\{1,3\},\{3,4\}\}\big)$.
+
+% The vertex set is $\{1,2,3,4,5\}$ and the edges are $12$, $13$, $34$. The vertices $2,1,3,4$ form a path, and vertex $5$ is isolated.
+
+% \begin{center}
+% \begin{tikzpicture}[scale=1.2, every node/.style={font=\small}]
+%   \node[circle,fill,inner sep=1.5pt,label=above:{2}] (v2) at (0,0) {};
+%   \node[circle,fill,inner sep=1.5pt,label=above:{1}] (v1) at (2,0) {};
+%   \node[circle,fill,inner sep=1.5pt,label=above:{3}] (v3) at (4,0) {};
+%   \node[circle,fill,inner sep=1.5pt,label=above:{4}] (v4) at (6,0) {};
+%   \node[circle,fill,inner sep=1.5pt,label=above:{5}] (v5) at (8,0) {};
+%   \draw (v2)--(v1)--(v3)--(v4);
+% \end{tikzpicture}
+% \end{center}
+% (This needs \texttt{\textbackslash usepackage\{tikz\}} in the preamble.)
+
+% \subsubsection*{2}
+% Find a graph on ten vertices whose degrees are $6,5,5,5,4,4,4,4,3,3$, or prove that no such graph exists.
+
+% No such graph exists. The sum of the degrees would be
+% \[
+% 6 + 5+5+5 + 4+4+4+4 + 3+3 = 43 ,
+% \]
+% which is odd. But by the handshake lemma the sum of the degrees of any graph is $2|E(G)|$, an even number. Hence no graph has this degree sequence.
+
+% \subsubsection*{3}
+% $G$ has $100$ vertices partitioned into ten sets $W_1,\dots,W_{10}$ of ten vertices each; there are no edges inside a $W_i$ and all possible edges between $W_i$ and $W_j$ ($i \ne j$). How many edges does $G$ have?
+
+% There are $\binom{10}{2} = 45$ pairs $\{W_i,W_j\}$ with $i \ne j$, and for each pair there are $10 \cdot 10 = 100$ edges between $W_i$ and $W_j$. Hence
+% \[
+% |E(G)| = 45 \cdot 100 = 4500 .
+% \]
+% (Check: all pairs of vertices number $\binom{100}{2} = 4950$, and the $10 \binom{10}{2} = 450$ pairs inside the parts are not edges; $4950 - 450 = 4500$.)
+
+% \subsubsection*{4}
+% Let $G$ be a graph with $10$ vertices and $15$ edges.
+
+% a. How many induced subgraphs does $G$ have?
+
+% An induced subgraph is determined by its vertex set, which can be any subset of the $10$ vertices. So $G$ has
+% \[
+% 2^{10} = 1024
+% \]
+% induced subgraphs (this counts the empty subset; if the graph with no vertices is not allowed, the count is $2^{10} - 1 = 1023$).
+
+% b. How many spanning subgraphs does $G$ have?
+
+% A spanning subgraph uses all $10$ vertices and any subset of the $15$ edges, so there are
+% \[
+% 2^{15} = 32768
+% \]
+% spanning subgraphs.
+
+% \subsubsection*{5}
+% Let $a$ and $b$ be distinct vertices of $K_{10}$. How many paths of length $5$ are there from $a$ to $b$?
+
+% A path of length $5$ from $a$ to $b$ has the form $a, x_1, x_2, x_3, x_4, b$ with all six vertices distinct. The four intermediate vertices are chosen, in order, from the $8$ vertices other than $a$ and $b$, and every such choice gives a path because all pairs of vertices are adjacent in $K_{10}$. Hence the number of paths is
+% \[
+% 8 \cdot 7 \cdot 6 \cdot 5 = 1680 .
+% \]
+
+% \subsubsection*{6}
+% Let $a$ and $b$ be distinct vertices of $K_{10}$. How many walks of length $5$ are there from $a$ to $b$?
+
+% Let $f(k)$ be the number of walks of length $k$ between two distinct vertices of $K_{10}$ and $g(k)$ the number of walks of length $k$ from a vertex back to itself. (By symmetry these numbers do not depend on which vertices are chosen.)
+
+% a. Deduce $f(0)$, $g(0)$, $f(1)$, $g(1)$.
+
+% A walk of length $0$ is a single vertex, so it can go from a vertex to itself but not between distinct vertices: $f(0) = 0$ and $g(0) = 1$. A walk of length $1$ is a single edge, and $K_{10}$ has an edge between any two distinct vertices but no loops: $f(1) = 1$ and $g(1) = 0$.
+
+% b. Express $f(k)$ in terms of $f(k-1)$ and $g(k-1)$ for $k > 1$.
+
+% Consider a walk of length $k$ from $a$ to $b$ and let $x$ be the vertex reached after $k-1$ steps, so the last step is $x \to b$ with $x \neq b$.
+% \begin{itemize}
+%     \item If $x = a$: the first $k-1$ steps form a closed walk from $a$ to $a$ ($g(k-1)$ ways), and the last step $a \to b$ is allowed.
+%     \item If $x \ne a, b$: there are $8$ choices for $x$, then $f(k-1)$ walks from $a$ to $x$, and the last step $x \to b$ is allowed.
+% \end{itemize}
+% Hence
+% \[
+% f(k) = g(k-1) + 8\,f(k-1).
+% \]
+
+% c. Express $g(k)$ in terms of $f(k-1)$ and $g(k-1)$ for $k > 1$.
+
+% Consider a closed walk of length $k$ from $a$ to $a$ and let $x$ be the vertex after $k-1$ steps. Since there are no loops, $x \ne a$, so $x$ is one of the $9$ other vertices; there are $f(k-1)$ walks from $a$ to $x$, and the last step $x \to a$ is allowed. Hence
+% \[
+% g(k) = 9\,f(k-1).
+% \]
+% (The quantity $g(k-1)$ does not appear.)
+
+% d. Work out $f(5)$.
+
+% Starting from $f(0)=0$, $g(0)=1$, $f(1)=1$, $g(1)=0$:
+% \begin{center}
+% \begin{tabular}{c|ccccc}
+% $k$ & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
+% $f(k) = g(k-1) + 8f(k-1)$ & $1$ & $0 + 8 = 8$ & $9 + 64 = 73$ & $72 + 584 = 656$ & $657 + 5248 = 5905$ \\
+% $g(k) = 9f(k-1)$ & $0$ & $9$ & $72$ & $657$ & $5904$
+% \end{tabular}
+% \end{center}
+% Therefore the number of walks of length $5$ from $a$ to $b$ is
+% \[
+% f(5) = 5905 .
+% \]
+% (Check: the recurrences give $f(k) = \frac{9^k - (-1)^k}{10}$, and $\frac{9^5 + 1}{10} = \frac{59050}{10} = 5905$.)
+
+% \subsubsection*{7}
+% Let $G$ be a graph with $n$ vertices. Suppose $\delta(G) \ge n/2$. Prove that $G$ is connected.
+
+% Let $u \ne v$ be vertices of $G$. If $uv \in E(G)$, then $(u,v)$ is a path, so assume $u$ and $v$ are not adjacent. Then the neighbor sets $N(u)$ and $N(v)$ are both subsets of $V(G) \setminus \{u,v\}$, which has $n-2$ elements, and
+% \[
+% |N(u)| + |N(v)| \ge \tfrac n2 + \tfrac n2 = n > n - 2 .
+% \]
+% If $N(u) \cap N(v)$ were empty, then $|N(u)| + |N(v)| = |N(u) \cup N(v)| \le n-2$, a contradiction. So there is a vertex $w \in N(u) \cap N(v)$, and $(u,w,v)$ is a path from $u$ to $v$. Hence any two vertices are joined by a path, and $G$ is connected.
+
+% \subsubsection*{8}
+% Among the various subgraphs of $K_5$, how many are cycles?
+
+% A cycle subgraph is determined by its vertex set and the cyclic order of those vertices (ignoring orientation and starting vertex).
+% \begin{itemize}
+%     \item $C_3$: choose $3$ vertices, $1$ cycle each: $\binom53\cdot 1=10$.
+%     \item $C_4$: choose $4$ vertices, $\frac{3!}{2}=3$ cycles each: $\binom54\cdot 3=15$.
+%     \item $C_5$: $\frac{4!}{2}=12$ cycles.
+% \end{itemize}
+% $\Rightarrow$ $10+15+12=37$ cycles.
+
+% \subsubsection*{9}
+% Let $G$ be a connected graph in which the average degree is less than $2$. Prove that $G$ is a tree.
+
+% \begin{itemize}
+%     \item Let $G$ have $n$ vertices and $m$ edges. Average degree $<2$ means $\frac{2m}{n}<2$, so $m<n$, i.e.\ $m\le n-1$.
+%     \item $G$ is connected, so it has a spanning tree, which has $n-1$ edges; hence $m\ge n-1$.
+%     \item Therefore $m=n-1$, and $G$ equals its spanning tree.
+% \end{itemize}
+% $\Rightarrow$ $G$ is a tree.
+
+% \subsubsection*{10}
+% Suppose $T_1$ and $T_2$ are trees on a common vertex set with $d_{T_1}(v)=d_{T_2}(v)$ for every vertex $v$. Must $T_1$ and $T_2$ be isomorphic?
+
+% No. Consider the two trees on $8$ vertices below; both have degree sequence $3,3,2,2,1,1,1,1$.
+
+% \begin{center}
+%     \includegraphics[width=0.7\textwidth]{fig_9_10.png}
+% \end{center}
+
+% \begin{itemize}
+%     \item In $T_1$ the two vertices of degree $3$ ($a,b$) are adjacent.
+%     \item In $T_2$ they are not adjacent (distance $2$, through $c$).
+%     \item An isomorphism preserves degrees and adjacency, so $T_1\not\cong T_2$.
+% \end{itemize}
+% Using the labels in the figure, both trees have vertex set $\{a,b,c,d,l_1,l_2,l_3,l_4\}$ and $\deg a=\deg b=3$, $\deg c=\deg d=2$, $\deg l_i=1$ in each tree.
+
+% $\Rightarrow$ equal degrees at every vertex do not force isomorphism.
+
+% \subsubsection*{11}
+% What is the maximum number of edges of a disconnected graph on ten vertices?
+
+% \begin{itemize}
+%     \item Let one component have $k$ vertices ($1\le k\le 9$). No edges join it to the other $10-k$ vertices, so $|E|\le\binom k2+\binom{10-k}2$.
+%     \item $\binom92-\binom k2-\binom{10-k}2=(k-1)(9-k)\ge0$, so $|E|\le\binom92=36$.
+%     \item Equality holds for $K_9$ together with one isolated vertex.
+% \end{itemize}
+% $\Rightarrow$ the maximum is $36$.
+
+% \subsubsection*{12}
+% Show that the edges of $K_8$ can be partitioned into Hamiltonian paths, but the edges of $K_9$ cannot.
+
+% \textbf{$K_8$.} $K_8$ has $\binom82=28$ edges and a Hamiltonian path has $7$ edges, so we need $4$ paths. Label the vertices $0,\dots,7$ (mod $8$) and for $i=0,1,2,3$ take the zigzag path
+% \[
+% P_i:\ i,\ i+1,\ i-1,\ i+2,\ i-2,\ i+3,\ i-3,\ i+4 .
+% \]
+% \begin{center}
+%     \includegraphics[width=0.95\textwidth]{fig_9_12.png}
+% \end{center}
+% \begin{itemize}
+%     \item Each $P_i$ visits all $8$ vertices once, so it is a Hamiltonian path.
+%     \item The four paths have $4\cdot7=28$ edges, and a direct check shows no edge is repeated (the paths are $0\,1\,7\,2\,6\,3\,5\,4$, $\;1\,2\,0\,3\,7\,4\,6\,5$, $\;2\,3\,1\,4\,0\,5\,7\,6$, $\;3\,4\,2\,5\,1\,6\,0\,7$).
+% \end{itemize}
+% Hence they partition $E(K_8)$.
+
+% \textbf{$K_9$.} $K_9$ has $\binom92=36$ edges, and a Hamiltonian path has $8$ edges. A partition into Hamiltonian paths would need $36/8=4.5$ paths, which is not an integer.
+
+% $\Rightarrow$ $E(K_8)$ can be partitioned into Hamiltonian paths, $E(K_9)$ cannot.
+
+% \subsubsection*{13}
+% Let $T$ be a tree and $a,b,c$ distinct vertices. Let $P$ be the unique $a$--$b$ path, $Q$ the unique $b$--$c$ path and $R$ the unique $a$--$c$ path. Prove that $P,Q,R$ have exactly one vertex in common.
+
+% \textit{Existence.} Walk along $R$ from $a$ to $c$ and let $x$ be the \emph{last} vertex of $R$ that lies on $P$ ($a$ is such a vertex, so $x$ exists).
+% \begin{itemize}
+%     \item The part of $R$ from $x$ to $c$ meets $P$ only at $x$.
+%     \item So ``$P$ from $b$ to $x$'' followed by ``$R$ from $x$ to $c$'' is a path from $b$ to $c$. By uniqueness it is $Q$.
+%     \item Hence $x$ lies on $P$, $Q$ and $R$.
+% \end{itemize}
+% \textit{Uniqueness.} Let $y$ also lie on $P$, $Q$ and $R$.
+% \begin{itemize}
+%     \item $y\in R\cap P$ and $x$ is the last such vertex of $R$, so $y$ is on $R$ before $x$; and $R$ from $a$ to $x$ equals $P$ from $a$ to $x$ (unique paths). So $y\in P[a,x]$.
+%     \item $y\in Q=P[b,x]\cup R[x,c]$. If $y\in R[x,c]$ then $y=x$, because $R[x,c]$ meets $P$ only at $x$. If $y\in P[b,x]$ then $y\in P[a,x]\cap P[x,b]=\{x\}$.
+% \end{itemize}
+% $\Rightarrow$ $y=x$, so there is exactly one common vertex.
+
+% \subsubsection*{14}
+% Prove that $G$ is Eulerian if and only if for every partition $V(G)=A\cup B$ ($A\cap B=\emptyset$, $A,B\ne\emptyset$) the number of edges with one end in $A$ and one end in $B$ is even.
+
+% (As in Euler's theorem, $G$ is connected, and $G$ is Eulerian iff every vertex has even degree.)
+
+% \begin{itemize}
+%     \item ($\Rightarrow$) Let $e(A)$ be the number of edges inside $A$ and $e(A,B)$ the number between $A$ and $B$. Adding the degrees of the vertices of $A$ counts each inside edge twice and each crossing edge once:
+%     \[
+%     \sum_{v\in A}\deg(v)=2e(A)+e(A,B).
+%     \]
+%     The left side is even (all degrees are even) and $2e(A)$ is even, so $e(A,B)$ is even.
+%     \item ($\Leftarrow$) Take $A=\{v\}$ and $B=V(G)\setminus\{v\}$. The edges between $A$ and $B$ are exactly the edges at $v$, so $\deg(v)$ is even. All degrees are even and $G$ is connected, so $G$ is Eulerian.
+% \end{itemize}
+
+% \subsubsection*{15}
+% Let $G$ be bipartite with bipartition $X\cup Y$. Prove or disprove: $\alpha(G)$ equals the larger of $|X|$ and $|Y|$.
+
+% \textbf{False.} Let $X=\{x_1,x_2\}$, $Y=\{y_1,y_2\}$ and let $G$ have the single edge $x_1y_1$.
+% \begin{itemize}
+%     \item $G$ is bipartite with $\max(|X|,|Y|)=2$.
+%     \item $\{x_2,y_1,y_2\}$ is independent, so $\alpha(G)\ge 3>2$.
+% \end{itemize}
+% $\Rightarrow$ in general only $\alpha(G)\ge\max(|X|,|Y|)$ holds (each of $X$, $Y$ is independent), not equality.
+
+% \subsubsection*{16}
+% Find three graphs with the same number $n$ of vertices such that (a) $n>\alpha(G)\omega(G)$, (b) $n=\alpha(G)\omega(G)$, (c) $n<\alpha(G)\omega(G)$.
+
+% \begin{center}
+%     \includegraphics[width=0.85\textwidth]{fig_9_16.png}
+% \end{center}
+
+% Take $n=5$ in all three cases.
+% \begin{itemize}
+%     \item (a) $C_5$: $\alpha=2$, $\omega=2$ (no triangle), so $\alpha\omega=4<5=n$.
+%     \item (b) $K_5$: $\alpha=1$, $\omega=5$, so $\alpha\omega=5=n$.
+%     \item (c) $K_3$ plus two isolated vertices: $\omega=3$; $\alpha=3$ (the two isolated vertices and one triangle vertex), so $\alpha\omega=9>5=n$.
+% \end{itemize}
+% $\Rightarrow$ $n$ and $\alpha(G)\omega(G)$ can be ordered in any way.
+
+% \subsubsection*{17}
+% Find, with proof, $\chi(G)$ for the graph in the figure (the $4\times4$ grid plus one extra edge joining two opposite corners).
+
+% \begin{center}
+%     \includegraphics[width=0.4\textwidth]{fig_9_17.png}
+% \end{center}
+
+% \begin{itemize}
+%     \item \textbf{$\chi(G)\ge 3$.} Label the grid vertices $(i,j)$, $0\le i,j\le3$. Any path from $(0,0)$ to $(3,3)$ in the grid has length at least $6$ (a shortest one has length exactly $6$). Adding the extra edge gives a cycle of length $7$, which is odd, so $G$ cannot be $2$-colored.
+%     \item \textbf{$\chi(G)\le 3$.} Give $(i,j)$ color $1$ if $i+j$ is even and color $2$ if $i+j$ is odd; this is proper on the grid. The extra edge joins $(0,0)$ and $(3,3)$, both of color $1$, so recolor $(0,0)$ with color $3$. Its grid neighbors have color $2$, and $(3,3)$ has color $1$, so the coloring is proper (figure).
+% \end{itemize}
+% $\Rightarrow$ $\chi(G)=3$.
+
+% \subsubsection*{18}
+% The wheel $W_n$ has $n$ vertices: a cycle $C_{n-1}$ plus a new vertex adjacent to all cycle vertices. Find, with proof, $\chi(W_n)$ for $n\ge 3$.
+
+% \begin{center}
+%     \includegraphics[width=0.3\textwidth]{fig_9_18.png}
+% \end{center}
+
+% \begin{itemize}
+%     \item The hub is adjacent to every cycle vertex, so its color is used on no cycle vertex. Hence $\chi(W_n)=\chi(C_{n-1})+1$.
+%     \item $\chi(C_{n-1})=2$ if $n-1$ is even and $3$ if $n-1$ is odd.
+% \end{itemize}
+% $\Rightarrow$ $\chi(W_n)=3$ if $n$ is odd, and $\chi(W_n)=4$ if $n$ is even. (E.g.\ $\chi(W_6)=4$, see the figure; for $n=3$ the ``cycle'' is a single edge and $W_3=K_3$, so $\chi=3$.)
+
+% \subsubsection*{19}
+% Let $n\ge 4$. Find, with proof, $\chi(\overline{C_n})$.
+
+% \textbf{Answer:} $\chi(\overline{C_n})=\lceil n/2\rceil$.
+% \begin{itemize}
+%     \item \textbf{Lower bound.} A color class is an independent set of $\overline{C_n}$, i.e.\ a clique of $C_n$. Since $n\ge4$, $C_n$ has no triangle, so a clique has at most $2$ vertices. Thus every color class has at most $2$ vertices and at least $\lceil n/2\rceil$ colors are needed.
+%     \item \textbf{Upper bound.} Let $C_n=v_1v_2\cdots v_n$. The pairs $\{v_1,v_2\},\{v_3,v_4\},\dots$ are adjacent in $C_n$, hence non-adjacent in $\overline{C_n}$. Give each pair its own color (and the last vertex its own color if $n$ is odd). This is a proper coloring with $\lceil n/2\rceil$ colors.
+% \end{itemize}
+% $\Rightarrow$ $\chi(\overline{C_n})=\lceil n/2\rceil$. $\blacksquare$
+
+% \subsubsection*{20}
+% Let $\chi(G,k)$ be the number of proper $k$-colorings of $G$.
+
+% a. Prove that $\chi(G)\le k$ if and only if $\chi(G,k)>0$.
+% \begin{itemize}
+%     \item $\chi(G,k)>0$ means there is a proper coloring using colors from $\{1,\dots,k\}$ (not all colors must be used).
+%     \item This is exactly the statement that $G$ can be properly colored with at most $k$ colors, i.e.\ $\chi(G)\le k$.
+% \end{itemize}
+% $\blacksquare$
+
+% b. Prove that if $T$ is a tree with $n$ vertices, then $\chi(T,k)=k(k-1)^{n-1}$.
+
+% Induction on $n$.
+% \begin{itemize}
+%     \item $n=1$: there are $k$ colorings.
+%     \item $n\ge2$: let $\ell$ be a leaf with neighbor $w$. $T-\ell$ is a tree with $n-1$ vertices, so it has $k(k-1)^{n-2}$ proper colorings. In each, the leaf $\ell$ may get any color except the color of $w$: $k-1$ choices (it has no other neighbor).
+% \end{itemize}
+% $\Rightarrow$ $\chi(T,k)=k(k-1)^{n-2}(k-1)=k(k-1)^{n-1}$. $\blacksquare$
+
+% \subsubsection*{21}
+% Delete the edges $12$, $34$, $56$ from $K_6$. Show that the resulting graph is planar.
+
+% \begin{center}
+%     \includegraphics[width=0.4\textwidth]{fig_9_21.png}
+% \end{center}
+
+% \begin{itemize}
+%     \item The outer triangle is $1,3,5$ and the inner triangle is $2,4,6$ (all these edges are present).
+%     \item Each inner vertex is joined to the two outer vertices other than its deleted partner: $2$ to $3,5$; $4$ to $1,5$; $6$ to $1,3$.
+% \end{itemize}
+% $\Rightarrow$ this is a drawing with no crossings, so the graph (the octahedron $K_{2,2,2}$) is planar.
+
+% \subsubsection*{22}
+% Prove that $\overline{C_7}$ and $\overline{C_8}$ are nonplanar.
+
+% \textbf{$\overline{C_8}$.} It has $\binom82-8=20$ edges. A planar graph on $8$ vertices has at most $3\cdot8-6=18$ edges, and $20>18$.
+
+% \textbf{$\overline{C_7}$.} It has $\binom72-7=14\le 15=3\cdot 7-6$, so counting edges is not enough; we find a subdivision of $K_{3,3}$. Take the vertices $0,\dots,6$ with $i\sim j$ unless $j\equiv i\pm1 \pmod 7$.
+% \begin{itemize}
+%     \item Let $X=\{1,2,3\}$ and $Y=\{4,5,6\}$.
+%     \item Eight of the nine pairs $x\in X$, $y\in Y$ are edges: $14,15,16,24,25,26,35,36$ (no two of them are consecutive mod $7$).
+%     \item The ninth pair $3,4$ is consecutive, hence not an edge; replace it by the path $3\,0\,4$ (both $30$ and $04$ are edges).
+% \end{itemize}
+% $\Rightarrow$ this is a subdivision of $K_{3,3}$ in $\overline{C_7}$, so $\overline{C_7}$ is nonplanar.
+
+% \subsubsection*{23}
+% A planar graph has vertices only of degree $5$ and $7$. If there are $10$ vertices of degree $7$, prove that there are at least $22$ vertices of degree $5$.
+
+% \begin{itemize}
+%     \item Let $a$ be the number of vertices of degree $5$. Then $n=a+10$ and, by the handshake lemma, $2m=5a+7\cdot10=5a+70$.
+%     \item A planar graph has $m\le 3n-6=3a+24$, i.e.\ $2m\le 6a+48$.
+%     \item So $5a+70\le 6a+48$, which gives $a\ge 22$.
+% \end{itemize}
+% $\Rightarrow$ there are at least $22$ vertices of degree $5$.

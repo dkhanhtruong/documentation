@@ -1,6 +1,819 @@
 \chapter{Foundations}
 \label{Chapter1}
 
+% \section*{Introduction}
+
+% Continuous versus discrete mathematics: continuous mathematics studies concepts that are infinite in scope, in which one object blends smoothly into the next.
+
+% What is mathematics? It is the study of sets, functions, and concepts built on these fundamental notions. Mathematical success is measured by proof. A proof is an essay in which an assertion, such as “There are infinitely many prime numbers,” is incontrovertibly shown to be correct.
+
+% Proof writing: trains you to think clearly and present your case logically.
+% \section{Fundamentals}
+
+% The cornerstones of mathematics are \textbf{definition}, \textbf{theorem}, and \textbf{proof}. \textbf{Definitions} specify precisely the concepts in which we are interested, \textbf{theorems} assert exactly what is true about these concepts, and \textbf{proofs} irrefutably demonstrate the truth of these assertions.
+
+% \textbf{Complete sentences}: the most basic rule of grammar, and it applies to mathematics as much as to any discipline.
+
+% \textbf{Mismatch of categories}: such as BMW is the president of the US.
+
+% $$\mathbb{N} = \{0, 1, 2, 3,...\}$$ is called \textit{natural number}
+
+% $$\mathbb{Z} = \{...-3, -2, -1, 0, 1, 2, 3,...\}$$ is called \textit{integer number}
+
+% $$\mathbb{Q} = \{ \frac{a}{a}| a,b \in \mathbb{Z}, b \ne 0\}$$ is called \textit{rational number}
+
+% $$\mathbb{R} = \{x: -\infty \leq x \leq \infty\}$$ is called \textit{real number}
+% \subsection{Definition}
+% \subsubsection*{Even}
+% An integer is called \textit{even} provided that it is divisible by two.
+% \subsubsection*{Divisible}
+% Let $a$ and $b$ be integers. We say that $a$ is \textit{divisible(chia hết cho)} by  $b$ provided there is an integer $c$ such that $bc = a$. We also say $b$ \textit{divides(chia hết)}  $a$, or $b$ is a \textit{factor(thừa số)} of  $a$, or $b$ is a \textit{divisor(ước số)} of  $a$. The notation for this is $b|a$. $$3c=12, 3|12$$
+% \subsubsection*{Odd}
+% An integer $a$ is called \textit{odd} provided there is an integer $x$ such that $a=2x+1$. $$13=2\times6 +1$$
+% \subsubsection*{Prime}
+% An integer $p$ is called \textit{prime} provided that $p > 1$ and the only positive divisors of $p$ are 1 and $p$ $(1|p, p|p)$.
+% \subsubsection*{Composite}
+% A positive integer $a$ is called \textit{composite} provided there is an integer $b$ such that $1 < b < a$ and $b|a$.
+% \subsubsection*{Perfect square}
+% \subsubsection*{Square root}
+% \subsubsection*{Perimeter}
+% \subsubsection*{Midpoint}
+% \subsubsection*{Perfect number}
+% \subsection{Theorem}
+% A \textit{theorem} is a declarative statement about mathematics for which there is a proof.
+
+% 3 categories:
+
+% \textit{Theorems}: the statement that we know to be true because we can prove that.
+
+% \textit{Conjectures(giả thuyết)}: the statement whose truth we cannot ascertain.
+
+% \textit{Mistakes}: the statement that are false.
+
+% \textit{Nonsense}: the statement don't have remember, "the square root of a triangle is a circle".
+
+% \begin{forest}
+% for tree={
+%   grow=east,              % hướng sang phải
+%   draw,
+%   rounded corners,
+%   align=center,
+%   %l sep=1cm,              % khoảng cách ngang
+%   %s sep=1cm             % khoảng cách dọc
+% }
+% [Conjecture
+%     [Statement
+%         [Proof(Claims)
+%             [False
+%                 [Mistake]
+%             ]
+%             [True
+%                 [Result
+%                     [Lemma]
+%                     [Proposition]
+%                     [Theorem
+%                         [Corollary]
+%                     ]
+%                 ]
+%             ]
+%         ]
+%         [Nonsense]
+%         ]
+% ]
+% \end{forest}
+% \paragraph{Pythagoras} If $a$ and $b$ are the lengths of the legs of $a$ right triangle and $c$ is the length of the hypotenuse, then
+% $$a^2+b^2=c^2$$
+% \subsubsection*{If-Then}
+% $A\rightarrow{}B$ or $A\Rightarrow{}B$
+
+% $A$ implies $B$ or $B$ is implied by $A$.
+
+% Whenever $A$, we have $B$ or $B$, whenever $A$.
+
+% $A$ is sufficient for $B$ or A is a sufficient condition for $B$.
+
+% In order for $B$ to hold, it is enough that we have $A$.
+
+% $B$ is necessary for $A$. \\
+% Once $A$ is true, then $B$ must be true as well.
+
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{|l|l||l|} 
+%     \hline
+%     Condition $A$ & Condition $B$ & \\ \hline
+%     TRUE & TRUE & POSSIBLE \\ \hline
+%     TRUE & FALSE & IMPOSSIBLE \\ \hline
+%     FALSE & TRUE & POSSIBLE \\ \hline
+%     FALSE & FALSE & POSSIBLE \\ \hline
+%     \end{tabular}
+%     \caption{Truth table for "if $A$, then $B$" is true}
+%     %\label{tab:placeholder}
+% \end{table}
+% \subsubsection*{If and Only If}
+% $A\leftrightarrow{}B$ or $A\Leftrightarrow{}B$
+
+% $A$ iff $B$.
+
+% $A$ is necessary and sufficient for $B$.
+
+% $A$ is equivalent to $B$.
+
+% $A$ is true exactly when $B$ is true. \\
+% If $A$ is true, then $B$ must be true, and if $A$ is false, then $B$ must be false.
+
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{|l|l||l|} 
+%     \hline
+%     Condition $A$ & Condition $B$ & \\ \hline
+%     TRUE & TRUE & POSSIBLE \\ \hline
+%     TRUE & FALSE & IMPOSSIBLE \\ \hline
+%     FALSE & TRUE & IMPOSSIBLE \\ \hline
+%     FALSE & FALSE & POSSIBLE \\ \hline
+%     \end{tabular}
+%     \caption{Truth table for "$A$ if and only if $B$" is true}
+% \end{table}
+% \subsubsection*{And, Or, and Not}
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{|l|l||l|} 
+%     \hline
+%     $A$ & $B$ & $A \land B$ \\ \hline
+%     TRUE & TRUE & TRUE \\ \hline
+%     TRUE & FALSE & FALSE  \\ \hline
+%     FALSE & TRUE & FALSE \\ \hline
+%     FALSE & FALSE & FALSE \\ \hline
+%     \end{tabular}
+%     \caption{Truth table for "$A$ and $B$ ( $A$ \& $B$)"}
+% \end{table}
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{|l|l||l|} 
+%     \hline
+%     $A$ & $B$ & $A \lor B$ \\ \hline
+%     TRUE & TRUE & TRUE \\ \hline
+%     TRUE & FALSE & TRUE  \\ \hline
+%     FALSE & TRUE & TRUE \\ \hline
+%     FALSE & FALSE & FALSE \\ \hline
+%     \end{tabular}
+%     \caption{Truth table for "$A$ or $B$ ( $A$ | $B$)"}
+% \end{table}
+% \begin{table}[H]
+%     \centering
+%     \begin{tabular}{|l||l|} 
+%     \hline
+%     $A$ & $\neg A$ \\ \hline
+%     TRUE & FALSE \\ \hline
+%     FALSE & TRUE \\ \hline 
+%     \end{tabular}
+%     \caption{Truth table for "$A$ and not $A$ ($\sim A$)"}
+% \end{table}
+% \subsubsection*{Vacuous Truth}
+% \subsection{Proof}
+% A \textit{proof} is often called an \textit{argument} or \textit{beautiful argument}.
+
+% \paragraph{Conjecture: Goldbach} Every even integer greater than two is the sum of two primes.
+
+% \paragraph{Proof template 1} Direct proof of an if-then theorem.
+
+% \begin{itemize}
+%     \item Write the first sentence(s) of the proof by restating the hypothesis of the result. Invent suitable notation (e.g., assign letters to stand for variables).
+%     \item Write the last sentence(s) of the proof by restating the conclusion of the result.
+%     \item Unravel the definitions, working forward from the beginning of the proof and backward from the end of the proof.
+%     \item Figure out what you know and what you need. Try to forge a link between the two halves of your argument.
+% \end{itemize}
+% \paragraph{Proposition} The sum of two even integers is even.
+
+% We show that if $x$ and $y$ are even integers, then $x+y$ is an even integer.
+
+% Suppose $x$, $y$ are even integers.
+
+% By the definition of \textit{even}, we know that $2|x$ and $2|y$.
+
+% By the definition of \textit{divisibility}, we know there are integers $a$ and $b$ such that $x=2a$ and $y=2b$.
+
+% We can observe that $x+y = 2a+2b = 2(a+b)$.
+
+% Therefore, there is an integer $c = a+b$, such that $x+y = 2c$.
+
+% By the definition of \textit{divisibility}, we know $2|(x+y)$.
+
+% Therefore, $x + y$ is even.
+
+% \paragraph{Proof template 2} Direct proof of an if-and-only-if theorem. \\
+% To prove a statement of the form “A iff B”:
+
+% ($\Rightarrow{}$) Prove "If $A$, then $B$."
+
+% ($\Leftarrow{}$) Prove "If $B$, then $A$." 
+
+% \paragraph{Proposition} Let $x$ be an integer. Then $x$ is even if and only if $x+1$ is odd.
+
+% Let $x$ be an integer.
+
+% Suppose $x$, $y$ are even integers.
+
+% ($\Rightarrow{}$) Suppose $x$ is even. This means that $2|x$. Hence there is an integer a such that $x=2a$. Adding 1 to both sides gives $x+1=2a+1$. By the definition of odd, $x+1$ is odd.
+
+% ($\Leftarrow{}$) Suppose $x+1$ is odd. So there is an integer $b$ such that $x+1=2b+1$. Subtracting 1 from both sides gives $x=2b$. This shows that $2|x$ and therefore $x$ is even.
+% \subsection{Counterexample}
+% \paragraph{Proof Template 3} Refuting a false if-then statement via a counterexample. \\
+% To disprove a statement of the form “If A, then B”:
+
+% Find an instance where A is true but B is false.
+
+% \paragraph{Proposition} Let $x$ be an integer. Then $x$ is even if and only if $x+1$ is odd.
+
+% \paragraph{Proof Template 4} Truth table proof of logical equivalence: \\
+% To show that two Boolean expressions are logically equivalent:
+
+% Construct a truth table showing the values of the two expressions for all possible values of the variables. \\
+% Check to see that the two Boolean expressions always have the same value.
+% \section{Collections}
+% \subsection{List}
+% \subsection{Factorial}
+\subsection{Sets I: Introduction, Subsets}
+A set is a repetition-free, unordered collection of objects.
+
+An object that belongs to a set is called an \textit{element} of the set.
+
+Membership in a set is denoted with the symbol $\in$. In contrast, that $\notin$.
+
+Pronounced:
+
+“is a member of”
+
+“is an element of”
+
+“is in”
+
+“be a member of”
+
+"be in." \\
+The number of the elements in the set, or called \textit{cardinality} or \textit{size} of the set. Denoted $\lvert A \rvert$ or $\#A$.\\
+The \textit{empty set}, denoted $\emptyset$ is the set with no members. $\lvert \emptyset \rvert = 0$. \\
+There are two principal ways of specifying a set.
+
+List the elements of the set between curly braces, as $\{ Anh, Tam, Truong, Van \}$.
+
+Set-builder notation, with form $\{$dummy variable $\in$  : conditions$\}$, as
+$$\{ x: x\in\mathbb{Z}, x\geq0 \}$$
+\paragraph{Proof template 5} Proving two sets are equal.
+
+Let $A$ and $B$ be the sets. To show $A$ = $B$, we have the following template:
+
+\begin{itemize}
+    \item Suppose $x \in A$. . . . Therefore $x \in B$.
+    \item Suppose $x \in B$. . . . Therefore $x \in A$.
+\end{itemize}
+
+Therefore $A=B$.
+\subsubsection*{Equality of Sets}
+Two sets have exactly the same
+elements.
+\paragraph{Proposition} The following two sets are equal:
+
+$E=\{ x \in \mathbb{Z}:x$ is even $\}$, and
+
+$F=\{z \in \mathbb{Z}:z=a+b$ where $a$ and $b$ are both odd$\}$.
+\begin{center}
+    \item Proof
+\end{center} 
+Let $E=\{ x \in \mathbb{Z}:x$ is even $\}$, and $F=\{z \in \mathbb{Z}:z=a+b$ where $a$ and $b$ are both odd$\}$. We seek to prove that $E=F$.
+
+Suppose $x \in E$. Therefore $2|x$, so exist integer y such that $x=2y$. The expression $x=2y$ can rewrite $x=(2y-1) + (-1)$, with $2y-1$ and $-1$ are both odd.
+
+Therefore $x \in F$.
+
+Suppose $x \in F$, exist integer $c$ and $d$ such that $a=2c+1$ and $b=2d+1$, we can obverse that:
+
+$$a+b=(2c+1+2d+1)$$
+$$a+b=2c+2d+2$$
+$$a+b=2(c+d+1)$$
+
+Equivalent $2|(a+b)$.
+
+Therefore $x \in E$. \\
+Therefore $E=F$.
+
+\subsubsection*{Subset}
+$A\subseteq B \Leftrightarrow{A\subset B \land A = B}$, $A$ is a subset of $B$.\\
+$A\subset B \Leftrightarrow{A\subseteq B \land A \ne B}$ , $A$ is a \textit{strict} or \textit{proper} subset of $B$. \\
+$\supset$, $\supseteq$, $\nsubseteq$, $\nsupseteq$
+\paragraph{Proof Template 6} Proving one set is a subset of another.\\
+To show $A \subseteq B$:
+
+Let $x \in A$ . . . .Therefore $x \in B$. Therefore $A \subseteq B$.
+\paragraph{Pythagorean Triple} A list of three integers ($a, b, c$) is called a \textit{Pythagorean triple} provided $a^2+b^2=c^2$.
+\paragraph{Proposition} Let P be the set of Pythagorean triples; that is,
+
+$P=\{ (a, b, c) : a, b, c \in \mathbb{Z}$ and $a^2+b^2=c^2\}$ and let $T$ be the set
+
+$T=\{ (p, q, r) : p=x^2-y^2, q=2xy,$ and $r=x^2+y^2$ where $x,y \in \mathbb{Z} \}$
+
+Then $T \subseteq P$
+\begin{center}
+    \item Proof
+\end{center}
+Let $P=\{ (a, b, c) : a, b, c \in \mathbb{Z}$ and $a^2+b^2=c^2\}$ and $T=\{ (p, q, r) : p=x^2-y^2, q=2xy,$ and $r=x^2+y^2$ where $x,y \in \mathbb{Z} \}$
+
+Let ($p, q, r$) $\in T$. Therefore there are integers $x$ and $y$ such that $p=x^2-y^2, q=2xy,$ and $r=x^2+y^2$. We calculate:
+
+$$p^2+q^2=(x^2-y^2)^2+(2xy)^2$$
+$$p^2+q^2=(x^4-2x^2y^2+y^4)+4x^2y^2$$
+$$p^2+q^2=x^4+2x^2y^2+y^4$$
+$$p^2+q^2=(x^2+y^2)^2=r^2$$
+Therefore ($p, q, r$) is a Pythagorean triples and so ($p, q, r$) $\in P$. \\
+Therefore $T \subseteq P$
+\paragraph{10.1.} Write out the following sets by listing their elements between curly braces.
+\begin{enumerate}
+    \item[a.] $\{x\in\mathbb{N}: x\leq 10$ and $3|x\}$.
+    
+    $\{3,6,9\}$.
+    \item[b.] $\{x\in\mathbb{N}: x$ is prime and $2|x\}$.
+
+    $\{2\}$.
+    \item[c.] $\{x \in \mathbb{Z}:x^2=4$.
+    
+    $\{-2,2\}$.
+    \item[d.] $\{x \in \mathbb{Z}:x^2=5$. 
+    
+    $\emptyset$.
+    \item[e.] $2^\emptyset$ .
+    
+    $\{\emptyset\}$.
+    \item[f.] $\{x\in\mathbb{Z}: 10|x$ and $x|100\}$.
+    
+    $\{-100,-50,-20,-10,10,20,50,100\}$.
+    \item[g.] $\{x:x \subseteq \{1,2,3,4,5\}$ and $|x| \leq 1\}$.
+    
+    $\{\emptyset,\{1\},\{2\},\{3\},\{4\},\{5\}\}$.
+\end{enumerate}
+\paragraph{10.2.} For each of the following sets, find a way to rewrite the set using set-builder notation (rather than listing the elements).
+\begin{enumerate}
+    \item[a.] $\{1,2,3,4,5,6,7,8,9,10\}$.
+    
+    $\{x\in\mathbb{N}:1\leq x \leq10\}$.
+    \item[b.] $\{-8,-6,-4,-2,0,2,4,6,8\}$.
+    
+    $\{x\in\mathbb{Z}: 2|x$ and $-8\leq x \leq 8\}$.
+    \item[c.] $\{1,3,5,7,9,11,13,...\}$.
+    
+    $\{x\in\mathbb{N}:x$ is odd$\}$.
+    \item[d.] $\{1,4,9,16,25,36,64,81,100\}$.
+    
+    $\{x^2:x\in\mathbb{N},0<x \leq 10$ and $x \neq 7 \}$.
+\end{enumerate}
+\paragraph{10.3.} Find the cardinality of the following sets.
+\begin{enumerate}
+    \item[a.] $\{x\in \mathbb{Z}:|x| \leq 10\}$.
+    
+    Cardinality = 21.
+    \item[b.] $\{x\in \mathbb{Z}:1 \leq x^2 \leq 2\}$.
+    
+    Cardinality = 2.
+    \item[c.] $\{x\in \mathbb{Z}:x \in\emptyset\}$.
+    
+    Cardinality = 0.
+    \item[d.] $\{x\in \mathbb{Z}: \emptyset \in x\}$.
+    
+    Cardinality = 0.
+    \item[e.] $\{x\in \mathbb{Z}: \emptyset \subseteq \{x\}\}$.
+    
+    Cardinality = $\infty$.
+    \item[f.] $\{x\in 2^{\{1,2,3,4\}} : |x|=1 \}$.
+    
+    Cardinality = 4.
+    \item[g.] $\{\{1,2\},\{3,4,5\}\}$.
+    
+    Cardinality = 2.
+\end{enumerate}
+\paragraph{10.4.} Complete each of the following by writing either $\in$ or $\subseteq$
+\begin{enumerate}
+    \item[a.] $2\in \{1,2,3\}$.
+    \item[b.] $\{2\}\subseteq \{1,2,3\}$.
+    \item[c.] $\{2\} \in \{\{1\},\{2\},\{3\}\}$.
+    \item[d.] $\emptyset \subseteq \{1,2,3\}$.
+    \item[e.] $\mathbb{N} \subseteq \mathbb{Z}$.
+    \item[f.] $\{2\} \subseteq \mathbb{Z}$.
+    \item[g.] $\{2\} \in 2^\mathbb{Z}$.
+\end{enumerate}
+% \subsubsection*{Counting Subsets}
+% \subsubsection*{Power Set}
+% \subsection{Quantifier}
+% \subsubsection*{There Is}
+% \subsubsection*{For All}
+% \subsubsection*{Negating Quantified Statements}
+% \subsubsection*{Combining Quantifiers}
+\subsection{Sets II: Operations}
+\subsubsection*{Union and Intersection}
+\paragraph{Union} $A\cup B = \{x:x \in A \lor x\in B \}$ 
+\paragraph{Intersection} $A\cap B = \{x:x \in A \land x\in B \}$
+
+\textbf{\textit{Venn diagram}}
+\paragraph{Theorem}
+\begin{itemize}
+    \item $A\cup B = B\cup A$ and $A\cap B=B\cap A$. (Commutative properties)
+    \item $A\cup (B\cup C) = (A\cup B)\cup C$ and $A\cap (B\cap C) = (A\cap B)\cap C$. (Associative properties)
+    \item $A \cup\emptyset =A$ and $A \cap\emptyset =\emptyset$.
+    \item $A\cup (B\cap C)=(A\cup B)\cap (A\cup C)$ and $A\cap (B\cup C)=(A\cap B)\cup (A\cap C)$. (Distributive properties)
+\end{itemize}
+% \subsubsection*{The Size of a Union}
+\subsubsection*{Difference and Symmetric Difference}
+\textbf{Set difference}
+$$A-B=\{x:x \in A \land x\notin B\}$$
+\textbf{Symmetric difference}
+$$A\Delta B= (A-B)\cup (B-A)$$
+\paragraph{Proposition}Let $A$ and $B$ be sets. Then
+$$A\Delta B= (A\cup B)-(A\cap B)$$
+\begin{center}
+    \item Proof
+\end{center}
+Let $A$ and $B$ be sets.\\
+(1) Suppose  $x\in A\Delta B$. Thus $x\in (A-B)\cup (B-A)$. This means either $x\in A-B$ or $x\in B-A$. We consider both cases.
+
+\begin{itemize}
+    \item Suppose $x\in A-B$. So $x\in A$ and $x\notin B$. Since $x\in A$, we have $x\in A\cup B$. Since $x\notin B$, we have $x\notin A\cap B$.
+\end{itemize}
+
+Therefore $x\in (A\cup B)-(A\cap B)$.
+\begin{itemize}
+    \item Suppose $x\in B-A$. So $x\in B$ and $x\notin A$. Since $x\in B$, we have $x\in B\cup A$. Since $x\notin A$, we have $x\notin B\cap A$.
+\end{itemize}
+
+Therefore $x\in (A\cup B)-(A\cap B)$. \\
+(2) Suppose $x\in (A\cup B)-(A\cap B)$. Thus $x\in A\cup B$ and $x\notin A\cap B$.
+
+\begin{itemize}
+    \item This means that $x$ is in $A$ or $B$ but not both. Thus either $x$ is in $A$ but not $B$ or $x$ is in $B$ but not $A$. That is, $x\in (A-B)$ or $x\in(B-A)$.
+\end{itemize}
+
+So $x\in (A-B)\cup (B-A)$. Therefore $x\in A\Delta B$.\\
+Therefore $A\Delta B=(A\cup B)-(A\cap B)$.
+\subsubsection*{Cartesian Product}
+$$A \times B =\{(a,b):a \in A, b \in B\}$$.
+$$A \times B \ne B \times A$$
+$$|A \times B| = |A| \times |B|$$
+\paragraph{12.30.} Let $A, B,$ and $C$ denote sets. Prove the following:
+\begin{enumerate}
+\item[a.] $A\times (B\cup C)=(A\times B)\cup (A\times C)$
+    \begin{center}
+        \item Proof
+    \end{center}
+    ($\rightarrow$) Suppose  $z\in A\times (B\cup C)$. This means that exist $z=(x,y)$ where $x\in A$ and $y \in (B\cup C)$. We consider 2 cases:
+    \begin{itemize}
+        \item Suppose $y\in B$, then $(x,y) \in A\times B$. Thus, $z\in (A\times B)\cup (A\times C)$.
+        \item Suppose $y\in C$, then $(x,y) \in A\times C$. Thus, $z\in (A\times B)\cup (A\times C)$.
+    \end{itemize}
+    
+    \quad \quad Thus $z\in (A\times B)\cup (A\times C)$.(1) \\
+    ($\leftarrow$) Suppose $z\in (A\times B)\cup (A\times C)$. This means $z\in A\times B$ or $z=A\times C$. We consider 2 cases:
+    \begin{itemize}
+        \item  Suppose $z\in A\times B$, then $z=(x,y)$ such that $x\in A$ and $y\in B$. Since $y\in B \subseteq B\cup C$, we have $x\in A\times (B\cup C)$.
+        \item  Suppose $z\in A\times C$, then $z=(x,y)$ such that $x\in A$ and $y\in C$. Since $y\in C \subseteq B\cup C$, we have $x\in A\times (B\cup C)$.
+    \end{itemize}
+    \quad \quad Thus $z\in A\times (B\cup C)$.(2) \\
+            (1)(2) $\rightarrow$ Therefore $A\times (B\cup C)=(A\times B)\cup (A\times C)$.
+\item[b.] $A\times (B\cap C)=(A\times B)\cap (A\times C)$
+    \begin{center}
+        \item Proof
+    \end{center}
+    ($\rightarrow$) Suppose  $z\in A\times (B\cap C)$. This means that exist $z=(x,y)$ where $x\in A$ and $y \in (B\cap C)$.
+    \begin{itemize}
+        \item Since $z\in B\cap C$, we have $z\in B$ and $z\in C$. 
+    \end{itemize}
+    \quad \quad Thus, $z\in (A\times B)\cap (A\times C)$.(1) \\
+    ($\leftarrow$) Suppose $z\in (A\times B)\cap (A\times C)$. Thus both $z_1\in (A\times B)$ and $z_2\in (A\times C)$. This means:
+    \begin{itemize}
+        \item $z_1=(a,b)$ such that $a\in A$ and $b\in B$.
+        \item $z_2=(a,c)$ such that $a\in A$ and $c\in C$.
+    \end{itemize}
+    \quad \quad $z=z_1\cup z_2$ mean $z$ have all element include $A$, both $B$ and $C$. Thus $z\in A\times (B\cap C)$.(2) \\
+    (1)(2) $\rightarrow$ Therefore $A\times (B\cap C)=(A\times B)\cap (A\times C)$.
+\item[c.] $A\times (B-C)=(A\times B)-(A\times C)$ 
+    \begin{center}
+        \item Proof
+    \end{center}
+    ($\rightarrow$) Suppose  $z\in A\times (B\cup C)$. This means that exist $z=(x,y)$ where $x\in A$ and $y \in (B-C)$.        \begin{itemize}
+        \item Since $z\in (B-C)$, then $z\in B$ and $z\notin C$. Thus:
+        \begin{itemize}
+            \item $x,y\in (A,B)$
+            \item $x,y\notin (A,C)$
+        \end{itemize}
+        $z\in (A\times B)\cup (A\times C)$.
+        \item Suppose $y\in C$, then $(x,y) \in A\times C$. Thus, $z\in (A\times B)\cup (A\times C)$.
+    \end{itemize}            
+    \quad \quad Thus $z\in(A\times B)-(A\times C)$.(1) \\
+    ($\leftarrow$) Suppose $z\in(A\times B)-(A\times C)$. This means $z\in A\times B$ and $z\notin A\times C$, such that $z=(x,y)$ where $x\in A$, $y\in B$, and we must have $y\notin C$. That equivalently $B-C$.
+            
+    \quad \quad Thus $z\in A\times (B-C)$ \\
+            (1)(2) $\rightarrow$ Therefore $A\times (B-C)=(A\times B)-(A\times C)$
+\item[d.] $A\times (B\Delta C)=(A\times B)\Delta (A\times C)$
+    \begin{center}
+        \item Proof
+    \end{center}
+    ($\rightarrow$) Suppose  $z\in A\times (B\Delta C)$. This means that exist $z=(x,y)$ where $x\in A$ and $y \in (B\Delta C)$. We consider 2 cases:
+        \begin{itemize}
+            \item Suppose $y\in B-C$, then $(x,y) \in A\times B$ and $(x,y) \notin A\times C$. Equivalently, $z\in (A\times B)\Delta (A\times C)$.
+            \item Suppose $y\in C-B$, then $(x,y) \in A\times C$ and $(x,y) \notin A\times B$. Equivalently, $z\in (A\times B)\Delta (A\times C)$.
+        \end{itemize}
+        \quad \quad Thus, $z\in (A\times B)\Delta (A\times C)$.(1) \\
+        ($\leftarrow$) Suppose $z\in (A\times B)\Delta (A\times C)$. Thus either $z\in (A\times B)-(A\times C)$ or $z\in (A\times C)-(A\times B)$. This means:
+        \begin{itemize}
+            \item If $z\in (A\times B)-(A\times C)$, then $z=(x,y)$ such that $x\in A$, $y\in B$, and $y\notin C$. Equivalently $b\in B-C$. Thus, $x\in A \times (B\Delta C)$.
+            \item If $z\in (A\times C)-(A\times B)$, then $z=(x,y)$ such that $x\in A$, $y\in C$, and $y\notin B$. Equivalently $b\in C-B$. Thus, $x\in A \times (B\Delta C)$.
+        \end{itemize}
+        \quad \quad Thus $z\in A \times (B\Delta C)$.(2) \\
+        (1)(2) $\rightarrow$ Therefore $A\times (B\Delta C)=(A\times B)\Delta (A\times C)$.
+\end{enumerate}
+\subsection{Combinatorial Proof: Two Examples}
+\section{Counting and Relations}
+\subsection{Relations}
+$R$ is the subset of \textbf{Cartesian Product} with specific condition.
+$$R \subseteq A \times B =\{(a,b):a \in A, b \in B\}$$.
+$$R^{-1}=\{(x,y) : (y,x) \in R\}$$
+\paragraph{14.1.} Write the following relations on the set $\{1,2,3,4,5\}$ as sets of ordered pairs.
+\begin{enumerate}
+    \item [a.] The is-less-than relation.
+    
+    $R=\{(1,2),(1,3),(1,4),(1,5),(2,3),(2,4),(2,5),(3,4),(3,5),(4,5)\}$
+    \item [b.] The is-divisible-by relation.
+
+    $R=\{(1,1),(1,2),(1,3),(1,4),(1,5),(2,2),(2,4),(3,3),(4,4),(5,5)\}$
+    \item [c.] The is-equal-to relation.
+    
+    $R=\{(1,1),(2,2),(3,3),(4,4),(5,5)\}$
+    \item [d.] The has-the-same-parity-as relation.
+
+    $R=\{(1,1),(1,3),(1,5),(3,1),(3,3),(3,5),(5,1),(5,3),(5,5),(2,2),(2,4),(4,2),(4,4)\}$
+\end{enumerate}
+\paragraph{14.2.} Each of the following is a relation on the set $\{1,2,3,4,5\}$. Express these relations in words.
+\begin{enumerate}
+    \item [a.] $\{(1,2),(2,3),(3,4),(4,5)\}$
+
+    The is-only-less-than relation.
+    \item [b.] $\{(1,1),(2,1),(2,2),(3,1),(3,2),(3,3),(4,1),(4,2),(4,3),(4,4),(5,1),(5,2),(5,3),(5,4),(5,5)\}$
+
+    The are-greater-or-equal relation.
+    \item [c.] $\{(1,5),(2,4),(3,3),(4,2),(5,1)\}$
+
+    The has-the-same-parity relation and sum of relation is 6.
+    \item [d.] $\{(1,1),(1,2),(1,3),(1,4),(1,5),(2,2),(2,4),(3,3),(4,4),(5,5)\}$
+
+    The first number in relation is divides the second number.
+\end{enumerate}
+\paragraph{14.3.} For each of the following relations defined on the set $\{1,2,3,4,5\}$, determine whether the relation is reflexive, irreflexive, symmetric, antisymmetric, and/or transitive.
+\begin{enumerate}
+    \item [a.] $R=\{(1,1),(2,2),(3,3),(4,4),(5,5)\}$.
+    
+    Reflexive: Yes! $\forall x\in A,(x,x)\in R$.
+    
+    Irreflexive: No! $(1,1) \in R$.
+    
+    Symmetric: Yes! $\forall x,y \in A, (x,y) \Rightarrow (y,x) \in R$.
+    
+    Antisymmetric: Yes! $\forall x,y \in A, (x,y) \land (y,x) \Rightarrow x=y \in R$.
+    
+    Transitive: Yes! $\forall x,y,z \in A, (x,y) \land (y,z) \Rightarrow (x,z) \in R$.
+    \item [b.] $\{(1,2),(2,3),(3,4),(4,5)\}$.
+
+    Reflexive: No! It missing $(1,1),(2,2),...,(5,5)$.
+    
+    Irreflexive: Yes! $\forall x \in A$. Don't have $(x,x) \in R$.
+    
+    Symmetric: No! It contains $(1,2)$ but not $(2,1)$ in $R$.
+    
+    Antisymmetric: Yes! Don't exist pairs as $(x,y)$ and $(y,x)$ in $R$.
+    
+    Transitive: No! It contains $(1,2)$ and $(2,3)$ but not $(1,3)$ in $R$.
+    \item [c.] $\{(1,1),(1,2),(1,3),(1,4),(1,5)\}$.
+
+    Reflexive: No! It missing $(2,2),(3,3),...,(5,5)$.
+    
+    Irreflexive: No! $(1,1) \in R$.
+    
+    Symmetric: No! It contains $(1,2)$ but not $(2,1)$ in $R$.
+    
+    Antisymmetric: Yes! Don't exist pairs as $(x,y)$ and $(y,x)$ in $R$.
+    
+    Transitive: No! It contains $(1,1)$ and $(1,2)$ but not $(2,1)$ in $R$.
+    \item [d.] $\{(1,1),(1,2),(2,1),(3,4),(4,3)\}$.
+
+    Reflexive: No! It missing $(2,2),...,(5,5)$.
+    
+    Irreflexive: No! $(1,1) \in R$.
+    
+    Symmetric: Yes! $\forall x,y \in A, (x,y) \Rightarrow (y,x) \in R$.
+    
+    Antisymmetric: No! It contains $(1,2)$ and $(2,1)$ but $1\ne 2$ in $R$.
+    
+    Transitive: It missing $(2,2),(3,3),(4,4)$.
+    \item [e.] $R=\{1,2,3,4,5\}\times \{1,2,3,4,5\}$.
+    
+    Reflexive: Yes! $\forall x\in A,(x,x)\in R$.
+    
+    Irreflexive: No! $(1,1) \in R$.
+    
+    Symmetric: Yes! Cartesian product created all pair  $\forall x,y \in A, (x,y) \Rightarrow (y,x) \in R$.
+    
+    Antisymmetric: No! It contains $(1,2)$ and $(2,1)$ but $1\ne 2$ in $R$.
+    
+    Transitive: Yes! $\forall x,y,z \in A, (x,y) \land (y,z) \Rightarrow (x,z) \in R$.
+\end{enumerate}
+\paragraph{14.5.} Prove that the equality relation on the set of integers is antisymmetric.
+\begin{center}
+    \item Proof
+\end{center}
+
+Let $E$ denote equality relation on $\mathbb{Z}$ as:
+
+$$E=\{(x,y)\in \mathbb{Z} \times \mathbb{Z}:x=y\}$$
+
+By the definition, a relation is antisymmetric if and only if:
+
+$$\forall x,y \in \mathbb{Z}, ((x,y)\in E \land (y,x) \in E) \Rightarrow x=y$$
+
+Assume $x,y$ such that $x=y$. In contrast, it's always true with $y=x$.
+
+Therefore, the equality relation on the set of integers is antisymmetric.
+\paragraph{14.6.}
+\begin{enumerate}
+    \item [a.] $R=\{(x,y) \in \mathbb{Z} \times \mathbb{Z}: |x-y| \leq 2 \}.$
+    \item [b.] Let $x \in \mathbb{Z}$, then:
+    
+    $|x-x|=0$
+
+    Since $0 \leq 2,$ we have:
+    
+    $|x-x| \leq 2$
+
+    By the definition of $R$ is the subset of Cartesian product, this means $(x,x) \in R$.
+
+    Therefore, $R$ is reflexive.
+    \item [c.] A relation is irreflexive with $\forall x \in \mathbb{Z}, (x,x) \notin R$.
+
+    Since from part b., we have $\forall x \in \mathbb{Z}, (x,x) \in R$.
+
+    Therefore, $R$ is not irreflexive.
+    \item [d.] Let $x,y \in \mathbb{Z}$.
+
+    By the definition of b., $|x-y| \leq 2$.
+
+    By the definition of absolute value, this means $|x-y|=|y-x|$.
+
+    Thus, $|x-y|=|y-x| \leq 2$.
+
+    Therefore, $R$ is symmetric.
+    \item [e.] A relation is antisymmetric if whenever $(xRy \land yRx) \Rightarrow x=y$.
+
+    Suppose $x=1$ and $y=2$, since both $(1,2) \in R$, $(2,1) \in R$ but $1 \neq 2$.
+
+    Therefore $R$ is not antisymmetric.
+    \item [f.] A relation is transitive if whenever $(xRy \land yRz) \Rightarrow xRz$.
+
+    Suppose $x=1$, $y=3$ and $z=5$, since both $(1,3) \in R$, $(3,5) \in R$ but $(1,5) \notin R$.
+
+    Therefore $R$ is not transitive.
+\end{enumerate}
+\paragraph{14.7.} For each of the following relations, find $R^{-1}$.
+\begin{enumerate}
+    \item [a.] $R=\{(1,2),(2,3),(3,4)\}$.
+
+    $R=\{(2,1),(3,2),(4,3)\}$.
+    \item [b.] $R=\{(1,1),(2,2),(3,3)\}$.
+
+    $R=\{(1,1),(2,2),(3,3)\}$.
+    \item [c.] $R = \{ (x,y) : x,y \in \mathbb{Z}, x-y = 1 \}$.
+
+    $R = \{ (x,y) : x,y \in \mathbb{Z}, y-x = 1 \}$.
+    \item [d.] $R = \{ (x,y) : x,y \in \mathbb{N}, x|y \}$.
+
+    $R = \{ (x,y) : x,y \in \mathbb{N}, x|y \}$.
+    \item [e.] $R = \{ (x,y) : x,y \in \mathbb{Z}, xy > 0 \}$.
+
+    $R = \{ (x,y) : x,y \in \mathbb{Z}, xy > 0 \}$.
+\end{enumerate}
+\paragraph{14.8.} Suppose that $R$ and $S$ are relations and $R = S^{-1}$. Prove that $S = R^{-1}$.
+\begin{center}
+    \item Proof
+\end{center}
+
+Let $R,S$ are relations, $R = S^{-1}$.
+
+Suppose $(x,y)$ such that $(x,y) \in R = S^{-1}$. Thus, $(y,x) \in S$.
+
+Assume $(y,x)$ such that $(y,x) \in S $. Thus, $(x,y) \in S^{-1}$.
+
+And $S^{-1} = R$.
+
+Therefore, $S = R^{-1}$.
+\paragraph{14.9.} Let $R$ be a relation on a set $A$. Prove or disprove: If $R$ is antisymmetric, then $R$ is irreflexive.
+\begin{center}
+    \item Proof
+\end{center}
+
+Assume $R$ be a relation on a set $A$ as:
+$$R=\{(1,1),(1,2),(1,3),(2,2),(2,3),(3,3)$$.
+
+Antisymmetric: Yes! It contains $(1,2),(1,3),(2,3)$ but not $(2,1),(3,1),(3,2)$.
+
+Irreflexive: No! It contains $(1,1),(2,2),(3,3)$.
+
+Therefore,  this statement is false.
+\paragraph{14.13.} The property irreflexive is not the same as being not reflexive. To illustrate this, please do the following:
+\begin{center}
+    \item Proof
+\end{center}
+\begin{itemize}
+    \item [a.] Give an example of a relation on a set that is neither reflexive nor irreflexive.
+
+    $A=\{1,2,3\}$ and $R=\{(1,1),(2,2)\}$.
+    \item [b.] Give an example of a relation on a set that is both reflexive and irreflexive.
+
+    $A=\emptyset$ and $R =\emptyset$.
+\end{itemize}
+\paragraph{14.14.} Prove: A fancy way to say $R$ is symmetric is $R=R^{-1}$. Prove this (i.e., prove that a relation $R$ is symmetric if and only if $R=R^{-1}$).
+\begin{center}
+    \item Proof
+\end{center}
+
+$(\Rightarrow)$ Suppose $R$ is symmetric. To show that $R=R^{-1}$, we need to prove that the two sets, $R$ and $R^{-1}$ are the same.
+
+\quad \quad Suppose $(x,y)\in R$. By definition of symmetric: $(y,x) \in R$. That equivalence $(x,y)\in R^{-1}$.
+
+\quad \quad Suppose $(x,y)\in R^{-1}$. By definition of symmetric: $(y,x) \in R^{-1}$. That equivalence $(x,y)\in R$.
+
+\quad \quad Thus, $R=R^{-1}$ when $R$ is symmetric.
+
+$(\Leftarrow)$ Suppose $R=R^{-1}$. We must prove that $R$ is symmetric.
+
+\quad \quad Suppose $(x,y) \in  R$ it is also true that $(x,y) \in  R^{-1}$.
+
+\quad \quad That equivalently $(x,y) \in  R^{-1} \rightarrow (y,x) \in  R^{-1}$.
+
+\quad \quad Thus, $R$ is symmetric when $R=R^{-1}$.
+
+$(\Leftrightarrow)$ This statement is true.
+\paragraph{14.15.} A relation $R$ on a set $A$ is antisymmetric if and only if
+$$R\cap R^{-1} \subseteq \{(a,a):a \in A\}.$$
+\begin{center}
+    \item Proof
+\end{center}
+
+$(\Rightarrow)$ $R$ is antisymmetric $\Rightarrow R\cap R^{-1} \subseteq \{(a,a):a \in A\}$.
+
+$(\Leftarrow)$ $R\cap R^{-1} \subseteq \{(a,a):a \in A\} \Rightarrow R$ is antisymmetric.
+
+$(\Leftrightarrow)$ This statement is true.
+\paragraph{14.16.}
+\subsection{Equivalence Relations}
+\subsection{Partitions}
+\subsection{Binomial Coefficients}
+\subsection{Counting Multisets}
+\subsection{Inclusion-Exclusion}
+\section{More Proof}
+\subsection{Contradiction}
+\subsection{Smallest Counterexample}
+\subsection{Induction}
+\paragraph{Proposition} Let $n$ be a natural number.Then
+$$0^2+1^2+2^2+...n^2=\frac{(2n+1)(n+1)(n)}{6}(1)$$ \\
+Check (1) with $n=0$
+
+LHS $=0^2=0$
+
+RHS $=\frac{(2\times0+1)(0+1)(0)}{6}=0$
+
+$\rightarrow$(1) is true as $n=0$ \\
+Inductive hypothesis
+
+Assume that (1) is true for $n=k$, it mean:
+
+$$0^2+1^2+2^2+...k^2=\frac{(2k+1)(k+1)(k)}{6}$$
+
+We'll prove that (1) is true for $n=k+1$. Equivalently:
+
+$$0^2+1^2+2^2+...+k^2+(k+1)^2=\frac{[2(k+1)+1][(k+1)+1](k+1)}{6}$$
+
+$$\Leftrightarrow 0^2+1^2+2^2+...+k^2+(k+1)^2=\frac{(2k+3)(k+2)(k+1)}{6}(2)$$
+
+LHS $=0^2+1^2+2^2+...+k^2+(k+1)^2$
+
+$$\Leftrightarrow 0^2+1^2+2^2+...k^2+(k+1)^2=\frac{(2k+1)(k+1)(k)}{6}+(k+1)^2(3)$$ \\
+We need to show that the RHS(2) equals the LHS(3):
+
+$$\frac{(2k+1)(k+1)(k)}{6}+(k+1)^2=\frac{(2k+3)(k+2)(k+1)}{6}$$
+\subsection{Recurrence Relations}
+\section{Functions}
+\subsection{Functions}
+\subsection{The Pigeonhole Principle}
+\section{Probability}
+\section{Number Theory}
+\section{Algebra}
+\section{Graphs}
+\subsection{Fundamentals of Graph Theory}
+\section{Partially Ordered Sets}
+
 % https://www.quantamagazine.org/mathematicians-harness-randomness-to-crack-a-55-year-old-conjecture-20260928/?fbclid=IwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFYTjlLWmxwdjNtcTVBRUd1c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHoGWFFuh-Yy3HBRYIU7IJgqDPaL3jLYGqaO_RHnGSQ_En0whe9jFabCI0lGE_aem_xzoLFCi731u5VhD6WD-DAg
 
 Terence Tao
