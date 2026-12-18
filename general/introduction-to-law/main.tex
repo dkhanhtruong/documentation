@@ -113,20 +113,20 @@
     {\normalfont\bfseries\normalsize}{\thesubsection}{1em}{}
 
 % new vl
-% \titleformat{\paragraph}
-%     {\normalfont\bfseries\normalsize}{\theparagraph}{1em}{}
+\titleformat{\paragraph}
+    {\normalfont\bfseries\normalsize}{\theparagraph}{1em}{}
 
-% \titleformat{\subparagraph}
-%     {\normalfont\bfseries\normalsize}{\thesubparagraph}{1em}{}
+\titleformat{\subparagraph}
+    {\normalfont\bfseries\normalsize}{\thesubparagraph}{1em}{}
 
-% \renewcommand{\thesection}{\arabic{section}}
-% \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-% \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
-% \renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
-% \renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
+\renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
 
-% \setcounter{secnumdepth}{5}
-% \setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
 
 % Dãn dòng 1.5
 \usepackage{setspace}
@@ -183,18 +183,18 @@
 }
 
 
-\renewcommand{\chaptername}{Chapter}
-\renewcommand{\figurename}{Figure}
-\renewcommand{\tablename}{Table}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\figurename}{Hình ảnh}
+\renewcommand{\tablename}{Bảng}
 \begin{document}
 
 \vspace{0.5 cm} % Adjust the space before the lines as needed    
 \newpage
 
 
-% \renewcommand{\contentsname}{Contents}
-\renewcommand{\listfigurename}{List of Figures}
-\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình ảnh}
+\renewcommand{\listtablename}{Danh sách bảng}
 
 \thispagestyle{empty}
 \tableofcontents
@@ -214,14 +214,14 @@
 \setlength{\nomlabelwidth}{3cm}  % Tùy chỉnh độ rộng của cột chứa chữ viết tắt
 \renewcommand{\nomlabel}[1]{#1\hfil}  
 
-\chapter*{Appendix}
+\chapter*{Phụ lục giải thích}
 \begin{longtable}{|c|p{12cm}|}
 	\hline
-	\textbf{Abbreviation} & \textbf{Meaning} \\ \hline
+	\textbf{Từ} & \textbf{Giải thích} \\ \hline
 	\endfirsthead
 	
 	\hline
-	\textbf{Abbreviation} & \textbf{Meaning} \\ \hline
+	\textbf{Từ} & \textbf{Giải thích} \\ \hline
 	\endhead
 	
 	\hline \multicolumn{2}{r}{{Tiếp tục ở trang tiếp theo}} \\ \hline
@@ -229,7 +229,9 @@
 	
 	\hline
 	\endlastfoot
-	AI & Artificial Intelligence \\ \hline
+	Bản chất & Khái niệm diễn đạt những tính chất cơ bản bên trong của sự vật, cái cốt lõi của sự vật gắn liền với quá trình hình thành và phát triển của sự vật đó \\ \hline
+	Đặc điểm & Dấu hiệu đặc trưng cơ bản riêng vốn có của sự vật, hiện tượng \\ \hline
+	Hình thức & Cách thức thể hiện sự tồn tại nhất định của sự vật, hiện tượng \\ \hline
 	
 \end{longtable}
 
@@ -242,9 +244,9 @@
 \include{Chapter5/Chapter05}
 \include{Chapter6/Chapter06}
 \include{Chapter7/Chapter07}
-% \include{Chapter8/Chapter08}
-% \include{Chapter9/Chapter09}
-% \include{Chapter10/Chapter10}
+\include{Chapter8/Chapter08}
+\include{Chapter9/Chapter09}
+\include{Chapter10/Chapter10}
 
 % \renewcommand{\bibname}{Tài liệu tham khảo}
 % \printbibliography
