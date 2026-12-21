@@ -1,0 +1,25 @@
+% # function TREE-SEACH (problem, strategy) returns a solution, or failure
+% #     initialize the search tree using the initial state of problem
+% #     loop do
+% #         if there are no candidates for expansion then return failure
+% #         choose a leaf node for expansion according to strategy
+% #         if the node contains a goal state return the corresponding solution
+% #         else expand the node and add the resulting nodes to the search tree
+% #     end
+
+\begin{algorithmic}[1]
+    \Function{TREE-SEARCH}{$problem, strategy$} \Return a solution, or failure
+        \State Initialize the search tree using the initial state of $problem$
+        \Loop
+            \If{there are no candidates for expansion}
+                \State \Return failure
+            \EndIf
+            \State Choose a leaf node for expansion according to $strategy$
+            \If{the node contains a goal state}
+                \State \Return the corresponding solution
+            \Else
+                \State Expand the node and add the resulting nodes to the search tree
+            \EndIf
+        \EndLoop
+    \EndFunction
+\end{algorithmic}
