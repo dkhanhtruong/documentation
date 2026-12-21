@@ -155,9 +155,11 @@ Space complexity, leftmost path, rightmost path, based on counting the number of
 
 \textbf{Depth-limited search}.
 
-Cost-sensitive search: BFS finds the shortest path in terms of number of actions.
+\subsubsection{Cost-sensitive search}
 
-\subsubsection{Uniform-Cost Search}
+BFS finds the shortest path in terms of number of actions.
+
+\paragraph{Uniform-Cost Search}
 
 UCS finds the cheapest path in terms of total action cost.
 
@@ -165,10 +167,10 @@ BFS is a special case of UCS where all actions have the same cost.
 
 DFS is a special case of UCS where all actions have the same cost and the search tree is finite.
 
-\paragraph{Strategy} Expand a cheapest node first.
+\subparagraph{Strategy} Expand a cheapest node first.
 
-\paragraph{Implementation} Fringe is a priority queue (priority: cumulative cost).
+\subparagraph{Implementation} Fringe is a priority queue (priority: cumulative cost).
 
-\subsection{The One Queue}
+\subsubsection{The One Queue}
 
 All these search algorithms are the same except for fringe strategies.
