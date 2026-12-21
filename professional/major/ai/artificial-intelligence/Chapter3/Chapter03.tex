@@ -82,7 +82,7 @@ Expand a cheapest node first.
 
 Fringe is a priority queue (priority: cumulative cost).
 
-\subsubsection{Heuristics}
+\subsection{Heuristics}
 
 A heuristic is a function that estimates how close a state is to a goal.
 
@@ -100,7 +100,7 @@ Expands the node that seems closest to the goal.
 
 A* search with heuristic equal 0, a special case that uniformed cost search.
 
-\paragraph{Combining ucs and greedy search}
+\paragraph{Combining UCS and Greedy}
 
 Uniform cost search orders by path cost, or backward cost $g(n)$.
 
@@ -119,9 +119,54 @@ Actual bad goal cost less than estimated good goal cost.
 
 The problem is we need estimates to be less than actual costs.
 
-\paragraph{Admissibility heuristic}
+\subparagraph{Admissibility Heuristic (Optimistic Heuristic)}
 
-\section{Graph search}
+A heuristic \textit{h} is \textit{admissible} (optimistic) if:
+
+\begin{equation}
+    \label{admiss_heu}
+    0 \leq h(n) \leq h*(n)
+\end{equation}
+
+Where $h*(n)$ is the true cost to a nearest goal.
+
+\paragraph{Application}
+
+Video games.
+
+Pathing / routing problems.
+
+Resource planning problems.
+
+Robot motion planning.
+
+Language analysis.
+
+Machine translation.
+
+Speech recognition.
+
+\paragraph{Creating Admissibility Heuristic}
+
+Relaxed problems, where new actions are available.
+
+8 Puzzle (number of tiles misplaced, Manhattan distance)
+
+\subparagraph{Semi-Lattice of Heuristics (Mathematical Standpoint)}
+
+\begin{algorithm}[htbp]
+    \caption{Tree Search Pseudo}
+    \label{alg:tree-search-pseudo}
+    \input{SourceCode/tree_search_pseudo.tex}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+    \caption{Graph Search Pseudocode}
+    \label{alg:graph-search-pseudo}
+    \input{SourceCode/graph_search_pseudo.tex}
+\end{algorithm}
+
+
 
 
 
