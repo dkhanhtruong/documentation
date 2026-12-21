@@ -3,9 +3,27 @@
 
 Original slide: \footnote{\url{https://inst.eecs.berkeley.edu/~cs188/fa26/assets/lectures/cs188-fa26-lec03.pdf}}
 
-
 Recording: \footnote{\url{https://www.youtube.com/watch?v=bJE_UfXyKa8}}
 
+% \subsubsection{Cost-sensitive search}
+
+% BFS finds the shortest path in terms of number of actions.
+
+% \paragraph{Uniform-Cost Search}
+
+% UCS finds the cheapest path in terms of total action cost.
+
+% BFS is a special case of UCS where all actions have the same cost.
+
+% DFS is a special case of UCS where all actions have the same cost and the search tree is finite.
+
+% \subparagraph{Strategy} Expand a cheapest node first.
+
+% \subparagraph{Implementation} Fringe is a priority queue (priority: cumulative cost).
+
+% \subsubsection{The One Queue}
+
+% All these search algorithms are the same except for fringe strategies.
 \section{Recap}
 
 \subsection{Search problem}
@@ -42,7 +60,29 @@ The heuristic is the number of pancakes that are not in the right position.
 
 E-B: Emergency positioning indicating radio Beacon.
 
-\section{Heuristics}
+\section{Cost-sensitive search}
+
+BFS finds the shortest path in terms of number of actions.
+
+\subsection{Non-heuristics}
+
+\subsubsection{Uniform-Cost Search}
+
+UCS finds the cheapest path in terms of total action cost.
+
+BFS is a special case of UCS where all actions have the same cost.
+
+DFS is a special case of UCS where all actions have the same cost and the search tree is finite.
+
+\paragraph{Strategy} 
+
+Expand a cheapest node first.
+
+\paragraph{Implementation}
+
+Fringe is a priority queue (priority: cumulative cost).
+
+\subsubsection{Heuristics}
 
 A heuristic is a function that estimates how close a state is to a goal.
 
@@ -52,15 +92,15 @@ Designed, customized for a particular search problem.
 
 Heurisrics are always tailored to the particular world in which they operate.
 
-\section{Greedy search}
+\subsubsection{Greedy search}
 
 Expands the node that seems closest to the goal.
 
-\section{A* search}
+\subsubsection{A* search}
 
 A* search with heuristic equal 0, a special case that uniformed cost search.
 
-\subsection{Combining ucs and greedy search}
+\paragraph{Combining ucs and greedy search}
 
 Uniform cost search orders by path cost, or backward cost $g(n)$.
 
@@ -79,7 +119,7 @@ Actual bad goal cost less than estimated good goal cost.
 
 The problem is we need estimates to be less than actual costs.
 
-\subsubsection{Admissibility heuristic}
+\paragraph{Admissibility heuristic}
 
 \section{Graph search}
 
