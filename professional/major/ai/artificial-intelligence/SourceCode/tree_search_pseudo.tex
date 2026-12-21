@@ -1,0 +1,17 @@
+\begin{algorithmic}[1]
+    \Function{TREE-SEARCH}{$problem, fringe$} \Return a solution, or failure
+        \State $fringe \gets \textproc{Insert}(\textproc{Make-Node}(\textproc{Initial-State}[problem]), fringe)$
+        \Loop
+            \If{$fringe$ is empty}
+                \State \Return failure
+            \EndIf
+            \State $node \gets \textproc{Remove-Front}(fringe)$
+            \If{$\textproc{Goal-Test}(problem, \textproc{State}[node])$}
+                \State \Return $node$
+            \EndIf
+            \For{$child\text{-}node \in \textproc{Expand}(\textproc{State}[node], problem)$}
+                \State $fringe \gets \textproc{Insert}(child\text{-}node, fringe)$
+            \EndFor
+        \EndLoop
+    \EndFunction
+\end{algorithmic}

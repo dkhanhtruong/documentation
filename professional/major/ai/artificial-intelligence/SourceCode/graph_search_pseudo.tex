@@ -1,0 +1,21 @@
+\begin{algorithmic}[1]
+    \Function{GRAPH-SEARCH}{$problem, fringe$} \Return a solution, or failure 
+        \State $closed \gets \emptyset$
+        \State $fringe \gets \textproc{Insert}(\textproc{Make-Node}(\textproc{Initial-State}[problem]), fringe)$
+        \Loop
+            \If{$fringe$ is empty}
+                \State \Return failure
+            \EndIf
+            \State $node \gets \textproc{Remove-Front}(fringe)$
+            \If{$\textproc{Goal-Test}(problem, \textproc{State}[node])$}
+                \State \Return $node$
+            \EndIf
+            \If{$\textproc{State}[node] \notin closed$}
+                \State add $\textproc{State}[node]$ to $closed$
+                \For{$child\text{-}node \in \textproc{Expand}(\textproc{State}[node], problem)$}
+                    \State $fringe \gets \textproc{Insert}(child\text{-}node, fringe)$
+                \EndFor
+            \EndIf
+        \EndLoop
+    \EndFunction
+\end{algorithmic}
