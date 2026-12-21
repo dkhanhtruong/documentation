@@ -14,7 +14,9 @@ A ubiquitous problem in everyday life?
     \item Which classes should you take, in which order, to achieve your life goals?
 \end{itemize}
 
-Lost \& Found of Kathryn Schulz.
+\begin{quotation}
+    Lost \& Found of Kathryn Schulz.
+\end{quotation}
 
 Pathing / routing problems (both for people + robots).
 
@@ -59,11 +61,11 @@ Must have a model of how the world evolves in response to actions.
 
 Must formulate a goal (test).
 
-Consider how the world WOULD BE.
+\textbf{Consider how the world WOULD BE}.
 
-\subsection{Optimal vs. complete planning}
+\subsection{Optimal vs. Complete planning}
 
-\subsection{Planning vs. replanning}
+\subsection{Planning vs. Replanning}
 
 \section{Search Problems}
 
@@ -78,24 +80,23 @@ Consists of:
 
 A solution is a sequence of actions (a plan) which transforms the start state to a goal state.
 
-\subsection{Search Problems Are Models}
+% \subsection{Search Problems Are Models}
 
 \subsection{State Space}
 
-The world state includes every last detail of the environment
+The \textbf{world state} includes every last detail of the environment
 
-A search state keeps only the details needed for planning (abstraction).
+A \textbf{search state} keeps only the details needed for planning (abstraction).
 
 Search state unnecessary is the world state.
 
 Eat all dots while keeping the ghosts perma-scared: Agent position, dot booleans, power pellet booleans, remaining scared time.
 
-\subsection{State Space Graphs and Search Trees}
+\subsubsection{State Space Graphs and Search Trees}
 
-\subsubsection{State Space Graphs}
+\paragraph{State Space Graphs}
 
-State space graph: A mathematical 
-representation of a search problem
+State space graph: A mathematical representation of a search problem,
 
 \begin{itemize}
     \item Nodes are (abstracted) world configurations.
@@ -105,7 +106,7 @@ representation of a search problem
 
 In a state space graph, each state occurs only once!
 
-\subsubsection{Search Trees}
+\paragraph{Search Trees}
 
 Represent a search problem as a tree of plans and their outcomes.
 
@@ -119,9 +120,23 @@ Nodes show states, but correspond to PLANS that achieve those states.
 
 \textbf{For most problems, we can never actually build the whole tree} (On demand, optimize that programming).
 
-\subsection{General Tree Search}
+\subparagraph{Tree Search}
 
-\lstinputlisting[language=Python]{SourceCode/general_tree_search.py}
+Expand out potential plans (tree nodes).
+
+Maintain a fringe of partial plans under consideration.
+
+Try to expand as few tree nodes as possible.
+
+\subparagraph{General Tree Search}
+
+% \lstinputlisting[language=Python]{SourceCode/general_tree_search.py}
+
+% \begin{algorithm}[htbp]
+%     \caption{General Tree Search}
+%     \label{alg:general-tree-search}
+    \input{SourceCode/general_tree_search.tex}
+% \end{algorithm}
 
 No check visited when it have cycle.
 
@@ -131,21 +146,21 @@ Which fringe nodes to explore?
 
 Strategy is how define a specific search algorithm.
 
-\subsection{Uninformed Search Method}
+\section{Uninformed Search Method}
 
 Uninformed search method is the tree search (general tree search) have a specific strategy provided only the \textbf{problem formulation} (search problem definition).
 
-\subsubsection{Depth-First Search}
+\subsection{Depth-First Search}
 
-\paragraph{Strategy} Expand a deepest node first.
+\subsubsection{Strategy} Expand a deepest node first.
 
-\paragraph{Implementation} Fringe is a LIFO stack.
+\subsubsection{Implementation} Fringe is a LIFO stack.
 
-\subsubsection{Breadth-First Search}
+\subsection{Breadth-First Search}
 
-\paragraph{Strategy} Expand a shallowest node first.
+\subsubsection{Strategy} Expand a shallowest node first.
 
-\paragraph{Implementation} Fringe is a FIFO queue.
+\subsubsection{Implementation} Fringe is a FIFO queue.
 
 When does DFS outperform BFS, and vice versa?
 
@@ -157,7 +172,7 @@ Space complexity, leftmost path, rightmost path, based on counting the number of
 
 Cost-sensitive search: BFS finds the shortest path in terms of number of actions.
 
-\subsubsection{Uniform-Cost Search}
+\subsection{Uniform-Cost Search}
 
 UCS finds the cheapest path in terms of total action cost.
 
@@ -165,10 +180,10 @@ BFS is a special case of UCS where all actions have the same cost.
 
 DFS is a special case of UCS where all actions have the same cost and the search tree is finite.
 
-\paragraph{Strategy} Expand a cheapest node first.
+\subsubsection{Strategy} Expand a cheapest node first.
 
-\paragraph{Implementation} Fringe is a priority queue (priority: cumulative cost).
+\subsubsection{Implementation} Fringe is a priority queue (priority: cumulative cost).
 
-\subsection{The One Queue}
+\section{The One Queue}
 
 All these search algorithms are the same except for fringe strategies.
