@@ -81,7 +81,6 @@
 
 % Chèn và định dạng mã giả
 \usepackage{algorithm}
-\usepackage{algpseudocode}
 \usepackage{amsmath, amssymb}
 
 \makeatletter
@@ -122,8 +121,8 @@
 \renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
 
 % Bật đánh số và hiển thị Mục lục cho đến cấp subsubsection (1.1.1)
-\setcounter{secnumdepth}{5}
-\setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{5} % Đánh số 
+\setcounter{tocdepth}{5} % Hiển thị
 
 % Dãn dòng 1.5
 \usepackage{setspace}
@@ -244,8 +243,8 @@
 % \include{Chapter9/Chapter09}
 % \include{Chapter10/Chapter10}
 
-\renewcommand{\bibname}{Tài liệu tham khảo}
-\printbibliography
+% \renewcommand{\bibname}{Tài liệu tham khảo}
+% \printbibliography
 \end{document}
 
 
