@@ -35,14 +35,25 @@
     \end{tabular}
 \end{table}
 
-Generic products: Stand-alone systems that are marketed and sold to any customer who wishes
-to buy them.
+There are two kinds of software products:
 
-Customized (or bespoke) products: Software that is commissioned by a specific customer to meet their own needs.
+\begin{itemize}
+    \item The specification of what the software should do is owned by the software
+developer and decisions on software change are made by the developer.
+
+    \item Customized (or bespoke) products: The specification of what the software should do is owned by the customer for
+the software and they make decisions on software changes that are required.
+\end{itemize}
 
 \subsubsection{Software engineering}
 
-Software engineering is an engineering discipline that is concerned with all aspects of software production.
+Software engineering is an engineering discipline that is concerned with all aspects of software production from the early stages of system specification through to maintaining the system after it has gone into use.
+
+\paragraph{Engineering discipline} Using appropriate theories and methods to solve problems bearing in mind
+organizational and financial constraints.
+
+\paragraph{All aspects of software production} Not just technical process of development. Also project management and the
+development of tools, methods etc. to support software production.
 
 \begin{table}[ht]
     \caption{Essential attributes of good software
@@ -64,13 +75,38 @@ Software engineering is an engineering discipline that is concerned with all asp
     \end{tabular}
 \end{table}
 
-General issues that affect most software
+Software engineering is important for two reasons:
 
-\paragraph{Heterogeneity}
+\begin{itemize}
+    \item More and more, individuals and society rely on advanced software systems. We
+need to be able to produce reliable and trustworthy systems economically and
+quickly.
 
-\paragraph{Business and social change}
+    \item It is usually cheaper, in the long run, to use software engineering methods and
+techniques for software systems rather than just write the programs as if it was a
+personal programming project. For most types of systems, the majority of costs
+are the costs of changing the software after it has gone into use.
+\end{itemize}
 
-\paragraph{Security and trust}
+Four fundamental activities that are common to all software processes. These activities are:
+
+\begin{itemize}
+    \item Software specification, where customers and engineers define the software that
+is to be produced and the constraints on its operation.
+    \item Software development, where the software is designed and programmed.
+    \item Software validation, where the software is checked to ensure that it is what the
+customer requires.
+    \item Software evolution, where the software is modified to reflect changing customer
+and market requirements.
+\end{itemize}
+
+\paragraph{General issues that affect many different types of software}
+
+\subparagraph{Heterogeneity} Increasingly, systems are required to operate as distributed systems across networks that include different types of computer and mobile devices.
+
+\subparagraph{Business and social change} Business and society are changing incredibly quickly as emerging economies develop and new technologies become available. They need to be able to change their existing software and to rapidly develop new software.
+
+\subparagraph{Security and trust} As software is intertwined with all aspects of our lives, it is essential that we can trust that software.
 
 \subsubsection{Software engineering diversity}
 
@@ -96,22 +132,26 @@ objects.
 
 \paragraph{Software engineering fundamentals}
 
-Develop system using a managed and understood development process.
-
-Maintainability, dependability and
-security, efficiency and acceptability.
-
-Understanding and managing the software specification and requirements.
-
-Should reuse software that has already been developed rather than write new software.
+\begin{itemize}
+    \item Develop system using a managed and understood development process.
+    \item Maintainability, dependability and security, efficiency and acceptability are important for all types of system.
+    \item Understanding and managing the software specification and requirements.
+    \item Should reuse software that has already been developed rather than write new software.
+\end{itemize}
 
 \subsubsection{Software engineering and the Web}
 
-Software reuse is the dominant approach for constructing web-based systems.
-
-It is now generally recognized that it is impractical to specify all the requirements for such systems in advance.
+\begin{itemize}
+    \item Software reuse has become the dominant approach for constructing web-based systems. When building these systems, you think about how you can assemble them from pre-existing software components and systems.
+    \item Web-based systems should be developed and delivered incrementally.
+    \item User interfaces are constrained by the capabilities of web browsers.
+\end{itemize}
 
 \subsection{Software engineering ethics}
+
+Software engineering involves wider responsibilities than simply the application of technical skills. You must also behave in an ethical and morally responsible way if you are to be respected as a professional engineer. Ethical behaviour is more than simply upholding the law but involves following a set of principles that are morally correct.
+
+\subsubsection{Standards of acceptable behavior are not bound by laws}
 
 \paragraph{Confidentiality} Engineers should normally respect the confidentiality of their employers or clients irrespective of whether or not a formal confidentiality agreement has been signed.
 
@@ -159,52 +199,31 @@ It is now generally recognized that it is impractical to specify all the require
     \end{tabular}
 \end{table}
 
+\paragraph{Gotterbarn et al., 1999}
+
+Computers have a central and growing role in commerce, industry, government, medicine, education, entertainment and society at large. Software engineers are those who contribute by direct participation or by teaching, to the analysis, specification, design, development, certification, maintenance and testing of software systems. Because of their roles in developing software systems, software engineers have significant opportunities to do good or cause harm, to enable others to do good or cause harm, or to influence others to do good or cause harm. To ensure, as much as possible, that their efforts will be used for good, software engineers must commit themselves to making software engineering a beneficial and respected profession. 
+
+\paragraph{Ethical dilemmas}
+
+Disagreement in principle with the policies of senior management.
+
+Your employer acts in an unethical way and releases a safety-critical system without finishing the testing of the system.
+
+Participation in the development of military weapons systems or nuclear systems.
+
 \subsection{Case studies}
-y
 
 \subsubsection{An insulin pump control system}
-y
 
 \subsubsection{A patient information system for mental health care}
-y
 
 \subsubsection{A wilderness weather station}
-y
-
-% Software costs often dominate computer system costs.
-
-% Software costs more to maintain than it does to develop.
-
-% \subsection{Software products}
-
-
-
-% \subsection{Product specification}
-
-% Generic products: The specification of what the software should do is owned by the software developer and decisions on software change are made by the developer.
-
-% Customized products: The specification of what the software should do is owned by the customer for the software and they make decisions on software changes that are required.
-
-
-
-
 
 \section{Software process}
 
-A software process is a set of related activities that leads to the production of a software product.
+A software process is a related set of activities and processes that is involved in developing and evolving a software system.
 
-\paragraph{Software specification
-}  The functionality of the software and constraints on its
-operation must be defined.
-
-\paragraph{Software design and implementation} The software to meet the specification must be produced.
-
-\paragraph{Software validation} The software must be validated to ensure that it does what
-the customer wants.
-
-\paragraph{Software evolution} The software must evolve to meet changing customer needs.
-
-Software process descriptions:
+Process descriptions:
 
 \begin{itemize}
     \item Products, which are the outcomes of a process activity.
@@ -216,70 +235,157 @@ Plan-driven and agile processes:
 
 \begin{itemize}
     \item Plan-driven processes are processes where all of the process activities are planned in advance and progress is measured against this plan.
-    \item 
+    \item In agile processes, planning is incremental and it is easier to change the process to reflect changing customer requirements.
 \end{itemize}
 
+In practice, most practical processes include elements of both plan-driven and agile approaches.
+
+There are no right or wrong software processes.
+
 \subsection{Software process models}
-y
 
 \subsubsection{The waterfall model}
-y
 
-\paragraph{Waterfall model phases}
+Plan-driven model. Separate and distinct phases of specification and development.
 
-\paragraph{Waterfall model problems}
+\paragraph{The principal stages}
+
+\subparagraph{Requirements analysis and definition}
+
+\subparagraph{System and software design}
+
+\subparagraph{Implementation and unit testing}
+
+\subparagraph{Integration and system testing}
+
+\subparagraph{Operation and maintenance}
 
 \subsubsection{Incremental development}
-y
 
-\paragraph{Incremental development benefits}
-
-\paragraph{Incremental 
-development problems}
+Specification, development and validation are interleaved. May be plan-driven or agile.
 
 \subsubsection{Reuse-oriented software engineering}
-y
 
-Types of software component:
+The system is assembled from existing components. May be plan-driven or agile.
 
-y
+\paragraph{Process stages}
+
+\subparagraph{Component analysis}
+
+\subparagraph{Requirements modification}
+
+\subparagraph{System design with reuse}
+
+\subparagraph{Development and integration}
+
+\paragraph{Types of software component}
+
+\begin{itemize}
+    \item Web services that are developed according to service standards and which are available for remote invocation.
+    \item Collections of objects that are developed as a package to be integrated with a component framework such as .NET or J2EE.
+    \item Stand-alone software systems that are configured for use in a particular environment.
+\end{itemize}
+
+\paragraph{Software specification
+}  The functionality of the software and constraints on its
+operation must be defined.
 
 \subsection{Process activities}
-y
+
+Real software processes are inter-leaved sequences of technical, collaborative and managerial activities with the overall goal of specifying, designing, implementing and testing a software system.
+
+The four basic process activities of specification, development, validation, and evolution are organized differently in different development processes. In the waterfall model, they are organized in sequence, whereas in incremental development they are interleaved.
 
 \subsubsection{Software specification}
 
-\paragraph{The requirements engineering process}
+The process of establishing what services are required and the constraints on the system’s operation and development.
+
+\paragraph{Main activities}
+
+\subparagraph{Feasibility study} Is it technically and financially feasible to build the system?
+
+\subparagraph{Requirements elicitation and analysis} What do the system stakeholders require or expect from the system?
+
+\subparagraph{Requirements specification} Defining the requirements in detail.
+
+\subparagraph{Requirements validation} Checking the validity of the requirements.
 
 \subsubsection{Software design and implementation}
 
+\paragraph{Design activities}
 
-A general model of the design process 
+\subparagraph{Architectural design} Where you identify the overall structure of the system, the principal components (sometimes called sub-systems or modules), their relationships, and how they are distributed.
 
-y
+\subparagraph{Interface design} Where you define the interfaces between system components.
 
-Design activities
+\subparagraph{Component design} Where you take each system component and design how it will operate.
+
+\subparagraph{Database design} Where you design the system data structures and how these are to be represented in a database.
 
 \subsubsection{Software validation}
 
-Stages of testing
+Verification and validation (V\&V) is intended to show that a system conforms to its specification and meets the requirements of the system customer.
 
-Testing stages
+Involves checking and review processes and system testing.
 
-Testing phases in a plan-driven software process
+System testing involves executing the system with test cases that are derived from the specification of the real data to be processed by the system.
+
+Testing is the most commonly used V\&V activity.
+
+\paragraph{Stages of testing}
+
+\subparagraph{Development or component testing} Individual components are tested independently. Components may be functions or objects or coherent groupings of these entities.
+
+\subparagraph{System testing} Testing of the system as a whole. Testing of emergent properties is particularly important.
+
+\subparagraph{Acceptance testing} Testing with customer data to check that the system meets the customer’s needs.
 
 \subsubsection{Software evolution}
 
-System evolution
+Software is inherently flexible and can change.
 
-all y
+As requirements change through changing business circumstances, the software that supports the business must also evolve and change.
+
+Although there has been a demarcation between development and evolution (maintenance) this is increasingly irrelevant as fewer and fewer systemsare completely new. 
 
 \subsection{Coping with change}
 
-\subsubsection{Software prototyping}
+Change is inevitable in all large software projects.
+
+\begin{itemize}
+    \item Business changes lead to new and changed system requirements.
+    \item New technologies open up new possibilities for improving implementations.
+    \item Changing platforms require application changes.
+\end{itemize}
+
+There are two related approaches that may be used to reduce the costs of rework:
+
+\begin{itemize}
+    \item Change avoidance, where the software process includes activities that can anticipate possible changes before significant rework is required.
+    \item Change tolerance, where the process is designed so that changes can be accommodated at relatively low cost.
+\end{itemize}
+
+Two ways of coping with change and changing system requirements:
+
+\begin{itemize}
+    \item System prototyping, where a version of the system or part of the system is developed quickly to check the customer’s requirements and the feasibility of some design decisions.
+    \item Incremental delivery, where system increments are delivered to the customer for comment and experimentation.
+\end{itemize}
+
+\subsubsection{Prototyping}
+
+A prototype is an initial version of a software system that is used to demonstrate concepts, try out design options, and find out more about the problem and its possible solutions.
+
+A software prototype can be used in a software development process to help anticipate changes that may be required:
+
+\begin{itemize}
+    \item In the requirements engineering process, a prototype can help with the elicitation and validation of system requirements.
+    \item In the system design process, a prototype can be used to explore particular software solutions and to support user interface design.
+\end{itemize}
 
 \subsubsection{Incremental delivery}
 
+Incremental delivery is an approach to software development where some of the developed increments are delivered to the customer and deployed for use in an operational environment.
 
 \subsubsection{Boehm's spiral model}
 
@@ -301,107 +407,149 @@ all y
 
 \subsection{Scaling agile methods}
 
-both y
-
 \section{Requirements engineering}
 
-\subsection{Functional and non-functional requirements}
+\subsection{Functionalon-functional requirements}
+
+\subsubsection{Functional requirements}
+
+\subsubsection{Non-functional requirements}
 
 \subsection{The software requirements document}
 
 \subsection{Requirements specification}
 
+\subsubsection{Natural language specification}
+
+\subsubsection{Structured specifications}
+
 \subsection{Requirements engineering processes}
 
 \subsection{Requirements elicitation and analysis}
+
+\subsubsection{Requirements discovery}
+
+\subsubsection{Interviewing}
+
+\subsubsection{Scenarios}
+
+\subsubsection{Use cases}
+
+\subsubsection{Ethnography}
 
 \subsection{Requirements validation}
 
 \subsection{Requirements management}
 
+\subsubsection{Requirements management planning}
+
+\subsubsection{Requirements change management}
+
 \section{System modeling}
 
 \subsection{Context models}
 
+\subsection{Interaction models}
+
+\subsubsection{Use case modeling}
+
+\subsubsection{Sequence diagrams}
+
+\subsection{Structural models}
+
+\subsubsection{Class diagrams}
+
+\subsubsection{Generalization}
+
+\subsubsection{Aggregation}
+
+\subsection{Behavioral models}
+
+\subsubsection{Data-driven modeling}
+
+\subsubsection{Event-driven modeling}
+
+\subsection{Model-driven engineering}
+
+\subsubsection{Model-driven architecture}
+
+\subsubsection{Executable UML}
+
 \section{Architectural design}
+
+\subsection{Architectural design decisions}
+
+\subsection{Architectural views}
+
+\subsection{Architectural patterns}
+
+\subsubsection{Layered architecture}
+
+\subsubsection{Repository architecture}
+
+\subsubsection{Client–server architecture}
+
+\subsubsection{Pipe and filter architecture}
+
+\subsection{Application architectures}
+
+\subsubsection{Transaction processing systems}
+
+\subsubsection{Information systems}
+
+\subsubsection{Language processing systems}
 
 \section{Design and implementation}
 
+\subsection{Object-oriented design using the UML}
+
+\subsubsection{Architectural design}
+
+\subsubsection{Object class identification}
+
+\subsubsection{Design models}
+
+\subsubsection{Interface specification}
+
+\subsection{Design patterns}
+
+\subsection{Implementation issues}
+
+\subsubsection{Reuse}
+
+\subsubsection{Configuration management}
+
+\subsubsection{Host-target development}
+
+\subsection{Open source development}
+
+\subsubsection{Open source licensing}
+
 \section{Software testing}
 
+\subsection{Development testing}
+\subsubsection{Unit testing}
+\subsubsection{Choosing unit test cases}
+\subsubsection{Component testing}
+\subsubsection{System testing}
+
+\subsection{Test-driven development}
+
+\subsection{Release testing}
+\subsubsection{Requirements-based testing}
+\subsubsection{Scenario testing}
+\subsubsection{Performance testing}
+
+\subsection{User testing}
+
 \section{Software evolution}
+\subsection{Evolution processes}
 
+\subsection{Program evolution dynamics}
 
+\subsection{Software maintenance}
+\subsubsection{Maintenance prediction}
+\subsubsection{Software reengineering}
+\subsubsection{Preventative maintenance by refactoring}
 
-
-% \subsection{Software engineering ethics}
-
-% Software engineering involves wider responsibilities than simply the application of technical skills.
-
-% Software engineers must behave in an honest and ethically responsible way if they are to be respected as professionals.
-
-% Ethical behaviour is more than simply upholding the law but involves following a set of principles that are morally correct.
-
-
-
-% \section{Software Quality}
-
-% \section{Software process}
-% \subsection{The software process}
-
-
-
-
-
-
-
-
-% % \subsection{Software process descriptions}
-
-
-
-
-
-
-
-
-% % \subsubsection{Reducing the costs of rework}
-
-
-
-% % \subsubsection{RUP phases}
-% % \subsubsection{RUP iteration}
-% % \subsubsection{Static workflows in the Rational Unified Process}
-% % \subsubsection{RUP good practice}
-
-
-% % \subsubsection{Rapid software development}
-% % \subsubsection{Agile manifesto}
-% % \subsubsection{The principles of agile methods}
-% % \subsubsection{Agile method applicability}
-% % \subsubsection{Problems with agile methods}
-% % \subsubsection{Agile methods and software maintenance}
-
-
-% % \subsubsection{Plan-driven and agile specification}
-% % \subsubsection{Technical, human, organizational issues}
-
-
-% % \subsubsection{XP and agile principles}
-% % \subsubsection{Extreme programming practices}
-% % \subsubsection{Requirements scenarios}
-% % \subsubsection{XP and change}
-% % \subsubsection{Refactoring}
-
-
-
-% % \subsubsection{Scrum}
-% % \subsubsection{The Sprint cycle}
-% % \subsubsection{Teamwork in Scrum}
-% % \subsubsection{Scrum benefits}
-
-
-% % \subsubsection{Large systems development}
-% % \subsubsection{Scaling out and scaling up}
-% % \subsubsection{Scaling up to large systems}
-% % \subsubsection{Scaling out to large companies}
+\subsection{Legacy system management}
