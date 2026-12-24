@@ -389,23 +389,427 @@ Incremental delivery is an approach to software development where some of the de
 
 \subsubsection{Boehm's spiral model}
 
+Process is represented as a spiral rather than as a sequence of activities with backtracking.
+
+Each loop in the spiral represents a phase in the process.
+
+No fixed phases such as specification or design - loops in the spiral are chosen depending on what is required.
+
+Risks are explicitly assessed and resolved throughout the process.
+
+\paragraph{Spiral model sectors}
+
+\subparagraph{Objective setting} Specific objectives for the phase are identified.
+
+\subparagraph{Risk assessment and reduction} Risks are assessed and activities put in place to reduce the key risks.
+
+\subparagraph{Development and validation} A development model for the system is chosen which can be any of the generic models.
+
+\subparagraph{Planning} The project is reviewed and the next phase of the spiral is planned.
+
 \subsection{The Rational Unified Process}
+
+A modern generic process derived from the work on the UML and associated process.
+
+Brings together aspects of the 3 generic process models discussed previously.
+
+\subsubsection{Three perspectives}
+
+\paragraph{A dynamic perspective} Shows phases over time.
+
+\paragraph{A static perspective} Shows process activities.
+
+\paragraph{A practice perspective} Suggests good practice.
+
+\subsubsection{RUP phases}
+
+\paragraph{Inception} Establish the business case for the system.
+
+\paragraph{Elaboration} Develop an understanding of the problem domain and the system architecture.
+
+\paragraph{Construction} System design, programming and testing.
+
+\paragraph{Transition} Deploy the system in its operating environment.
+
+\subsubsection{RUP iteration}
+
+Iteration within the RUP is supported in two ways.
+
+\paragraph{In-phase iteration}
+
+Each phase is iterative with results developed incrementally.
+
+\paragraph{Cross-phase iteration}
+
+As shown by the loop in the RUP model, the whole set of phases may be enacted incrementally.
+
+\begin{table}[ht]
+    \caption{Static workflows in the Rational Unified Process
+    \label{static_workflow}}
+    \centering
+    \begin{tabular}{|p{4.5cm}|p{10.13cm}|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Workflow} & \textbf{Description} \\ \hline
+    Business modelling & The business processes are modelled using business use cases. \\ \hline
+    
+    Requirements & Actors who interact with the system are identified and use cases are developed to model the system requirements. \\ \hline
+    
+    Analysis and design & A design model is created and documented using architectural models, component models, object models, and sequence models. \\ \hline
+    
+    Implementation & The components in the system are implemented and structured into implementation sub-systems. Automatic code generation from design models helps accelerate this process. \\ \hline
+    
+    Testing & Testing is an iterative process that is carried out in conjunction with implementation. System testing follows the completion of the implementation. \\ \hline
+
+    Deployment & A product release is created, distributed to users, and installed in their workplace. \\ \hline
+
+    Configuration and change management & This supporting workflow manages changes to the system \\ \hline
+
+    Project management & This supporting workflow manages the system development. \\ \hline
+
+    Environment & This workflow is concerned with making appropriate software tools available to the software development team. \\ \hline
+    
+    \end{tabular}
+\end{table}
+
+\subsubsection{RUP good practice}
+
+\paragraph{Develop software iteratively} Plan increments based on customer priorities and deliver highest priority increments first.
+
+\paragraph{Manage requirements} Explicitly document customer requirements and keep track of changes to these requirements.
+
+\paragraph{Use component-based architectures} Organize the system architecture as a set of reusable components.
+
+\paragraph{Visually model software} Use graphical UML models to present static and dynamic views of the software.
+
+\paragraph{Verify software quality} Ensure that the software meet’s organizational quality standards.
+
+\paragraph{Control changes to software} Manage software changes using a change management system and configuration management tools.
 
 \section{Agile software development}
 
+Rapid development and delivery is now often the most important requirement for software systems.
+
 \subsection{Agile methods}
+
+Dissatisfaction with the overheads involved in software design methods of the 1980s and 1990s led to the creation of agile methods. These methods:
+
+\begin{itemize}
+    \item Focus on the code rather than the design.
+    \item Are based on an iterative approach to software development.
+    \item Are intended to deliver working software quickly and evolve this quickly to meet changing requirements.
+\end{itemize}
+
+\subsubsection{Agile manifesto stages}
+
+\paragraph{Individuals and interactions over processes and tools}
+
+\paragraph{Working software over comprehensive documentation}
+
+\paragraph{Customer collaboration over contract negotiation}
+
+\paragraph{Responding to change over following a plan}
+
+\begin{table}[ht]
+    \caption{The principles of agile methods
+    \label{principle_agile}}
+    \centering
+    \begin{tabular}{|p{3.5cm}|p{11.13cm}|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Principle} & \textbf{Description} \\ \hline
+
+    Customer involvement & Customers should be closely involved throughout the development process. Their role is provide and prioritize new system requirements and to evaluate the iterations of the system. \\ \hline
+    
+    Incremental delivery & The software is developed in increments with the customer specifying the requirements to be included in each increment. \\ \hline
+    
+    People not process & The skills of the development team should be recognized and exploited. Team members should be left to develop their own ways of working without prescriptive processes. \\ \hline
+    
+    Embrace change & Expect the system requirements to change and so design the system to accommodate these changes. \\ \hline
+    
+    Maintain simplicity & Focus on simplicity in both the software being developed and in the development process. Wherever possible, actively work to eliminate complexity from the system. \\ \hline
+    
+    \end{tabular}
+\end{table}
+
+\subsubsection{Agile method applicability}
+
+\begin{itemize}
+    \item Product development where a software company is developing a small or medium-sized product for sale.
+    \item Custom system development within an organization, where there is a clear commitment from the customer to become involved in the development process and where there are not a lot of external rules and regulations that affect the software.
+\end{itemize}
+
+Because of their focus on small, tightly-integrated teams, there are problems in scaling agile methods to large systems.
 
 \subsection{Plan-driven and agile development}
 
+A plan-driven approach to software engineering is based around separate development stages with the outputs to be produced at each of these stages planned in advance.
+
+\subsubsection{Answer a range of technical, human, and organizational questions}
+
+\begin{itemize}
+    \item Is it important to have a very detailed specification and design before moving to implementation? If so, you probably need to use a plan-driven approach.
+    \item Is an incremental delivery strategy, where you deliver the software to customers and get rapid feedback from them, realistic? If so, consider using agile methods.
+    \item How large is the system that is being developed? Agile methods are most effective when the system can be developed with a small co-located team who can communicate informally. This may not be possible for large systems that require larger development teams so a plan-driven approach may have to be used.
+    \item What type of system is being developed? Systems that require a lot of analysis before implementation (e.g., real-time system with complex timing requirements) usually need a fairly detailed design to carry out this analysis. A plan-driven approach may be best in those circumstances.
+    \item What is the expected system lifetime? Long-lifetime systems may require more design documentation to communicate the original intentions of the system developers to the support team. However, supporters of agile methods rightly argue that documentation is frequently not kept up to date and it is not of much use for long-term system maintenance.
+    \item What technologies are available to support system development? Agile methods often rely on good tools to keep track of an evolving design. If you are developing a system using an IDE that does not have good tools for program visualization and analysis, then more design documentation may be required.
+    \item How is the development team organized? If the development team is distributed or if part of the development is being outsourced, then you may need to develop design documents to communicate across the development teams. You may need to plan in advance what these are.
+    \item Are there cultural issues that may affect the system development? Traditional engineering organizations have a culture of plan-based development, as this is the norm in engineering. This usually requires extensive design documentation, rather than the informal knowledge used in agile processes.
+    \item How good are the designers and programmers in the development team? It is sometimes argued that agile methods require higher skill levels than plan-based approaches in which programmers simply translate a detailed design into code. If you have a team with relatively low skill levels, you may need to use the best people to develop the design, with others responsible for programming.
+    \item Is the system subject to external regulation? If a system has to be approved by an external regulator (e.g., the Federal Aviation Authority [FAA] approve software that is critical to the operation of an aircraft) then you will probably be required to produce detailed documentation as part of the system safety case.
+\end{itemize}
+
 \subsection{Extreme programming}
+
+Extreme programming (XP) is perhaps the best known and most widely used of the agile methods.
+
+Extreme Programming (XP) takes an ‘extreme’ approach to iterative development. For example, in XP, several new versions of a system may be developed by different programmers, integrated and tested in a day.
+
+Practice principles:
+
+\begin{itemize}
+    \item Incremental development is supported through small, frequent system releases.
+    \item Customer involvement means full-time customer engagement with the team.
+    \item People not process through pair programming, collective ownership and a process that avoids long working hours.
+    \item Change supported through regular system releases.
+    \item Maintaining simplicity through constant refactoring of code.
+\end{itemize}
+
+\begin{table}[ht]
+    \caption{Extreme programming practices
+    \label{pratice_ep}}
+    \centering
+    \begin{tabular}{|p{3.5cm}|p{11.13cm}|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Principle or practice} & \textbf{Description} \\ \hline
+
+    Incremental planning & Requirements are recorded on Story Cards and the Stories to be included in a release are determined by the time available and their relative priority. The developers break these Stories into development ‘Tasks’. \\ \hline
+    
+    Small releases & The minimal useful set of functionality that provides business value is developed first. Releases of the system are frequent and incrementally add functionality to the first release. \\ \hline
+    
+    Simple design & Enough design is carried out to meet the current requirements and no more. \\ \hline
+    
+    Test-first development & An automated unit test framework is used to write tests for a new piece of functionality before that functionality itself is implemented. \\ \hline
+    
+    Refactoring & All developers are expected to refactor the code continuously as soon as possible code improvements are found. This keeps the code simple and maintainable. \\ \hline
+
+    Pair programming & Developers work in pairs, checking each other’s work and providing the support to always do a good job. \\ \hline
+
+    Collective ownership & The pairs of developers work on all areas of the system, so that no islands of expertise develop and all the developers take responsibility for all of the code. Anyone can change anything. \\ \hline
+
+    Continuous integration & As soon as the work on a task is complete, it is integrated into the whole system. After any such integration, all the unit tests in the system must pass. \\ \hline
+
+    Sustainable pace & Large amounts of overtime are not considered acceptable as the net effect is often to reduce code quality and medium term productivity. \\ \hline
+
+    On-site customer & A representative of the end-user of the system (the Customer) should be available full time for the use of the XP team. In an extreme programming process, the customer is a member of the development team and is responsible for bringing system requirements to the team for implementation. \\ \hline
+    
+    \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+    \caption{A ‘prescribing medication’ story.
+    \label{prescribing_medication}}
+    \centering
+    \begin{tabular}{|p{14.9cm}|}
+
+    % 15.5 cm
+    \hline
+    
+    \textbf{Prescribing Medication} \\
+    
+    Kate is a doctor who wishes to prescribe medication for a patient attending a clinic. The patient record is already displayed on her computer so she clicks on the medication field and can select current medication’, ‘new medication’ or ‘formulary’. \\
+    
+    If she selects ‘current medication’, the system asks her to check the dose. If she wants to change the dose, she enters the dose and then confirms the prescription. \\
+
+    If she chooses ‘new medication’, the system assumes that she knows which medication to prescribe. She types the first few letters of the drug name. The system displays a list of possible drugs starting with these letters. She chooses the required medication and the system responds by asking her to check that the medication selected is correct. She enters the dose and then confirms the prescription. \\
+
+    If she chooses ‘formulary’, the system displays a search box for the approved formulary. She can then search for the drug required. She selects a drug and is asked to check that the medication is correct. She enters the dose and then confirms the prescription. \\
+
+    The system always checks that the dose is within the approved range. If it isn’t, Kate is asked to change the dose. \\
+    
+    After Kate has confirmed the prescription, it will be displayed for checking. She either clicks ‘OK’ or ‘Change’. If she clicks ‘OK’, the prescription is recorded on the audit database. If she clicks on ‘Change’, she reenters the ‘Prescribing medication’ process. \\ 
+    
+    \hline
+
+    \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+    \caption{Examples of task cards for prescribing medication.
+    \label{example_prescribing_medication}}
+    \centering
+    \begin{tabular}{|p{14.9cm}|}
+
+    % 15.5 cm
+    \hline
+    
+    \textbf{Task 1: Change Dose of Prescribed Drug} \\ \hline
+
+    \textbf{Task 2: Formulary Selection} \\ \hline
+
+    \textbf{Task 3: Dose Checking} \\ \hline
+    
+    Dose checking is a safety precaution to check that the doctor has not prescribed a dangerously small or large dose. \\
+
+    Using the formulary ID for the generic drug name, look up the formulary and retrieve the recommended maximum and minimum dose. \\
+
+    Check the prescribed dose against the minimum and maximum. If outside the range, issue an error message saying that the dose is too high or too low. \\
+
+    If within the range, enable the ‘Confirm’ button. \\
+    
+    \hline
+
+    \end{tabular}
+\end{table}
 
 \subsubsection{Testing in XP}
 
+Testing is central to XP and XP has developed an approach where the program is tested after every change has been made.
+
+\paragraph{XP testing features} 
+
+\subparagraph{Test-first development}
+
+Writing tests before code clarifies the requirements to be implemented.
+
+Tests are written as programs rather than data so that they can be executed automatically. The test includes a check that it has executed correctly.
+
+All previous and new tests are run automatically when new functionality is added, thus checking that the new functionality has not introduced errors.
+
+\subparagraph{Incremental test development from scenarios}
+
+\subparagraph{User involvement in the test development and validation}
+
+\subparagraph{Use of automated testing frameworks}
+
+\begin{table}[ht]
+    \caption{Test case description for dose checking.
+    \label{test_dose}}
+    \centering
+    \begin{tabular}{|p{14.9cm}|}
+
+    % 15.5 cm
+    \hline
+    
+    \textbf{Test 4: Dose Checking} \\ \hline
+    
+    \textbf{Input:} \\
+
+    1. A number in mg representing a single dose of the drug. \\
+
+    2. A number representing the number of single doses per day. \\
+
+    \textbf{Tests:}
+
+    1. Test for inputs where the single dose is correct but the frequency is too high. \\
+    2. Test for inputs where the single dose is too high and too low. \\
+    3. Test for inputs where the single dose × frequency is too high and too low. \\
+    4. Test for inputs where single dose × frequency is in the permitted range. \\
+
+    \textbf{Output:}
+    OK or error message indicating that the dose is outside the safe range. \\
+    
+    \hline
+
+    \end{tabular}
+\end{table}
+
+\paragraph{Test automation}
+
+Test automation means that tests are written as executable components before the task is implemented.
+
 \subsubsection{Pair programming}
+
+In XP, programmers work in pairs, sitting together to develop code.
+
+This helps develop common ownership of code and spreads knowledge across the team.
+
+It serves as an informal review process as each line of code is looked at by more than 1 person.
+
+It encourages refactoring as the whole team can benefit from this.
+
+Measurements suggest that development productivity with pair programming is similar to that of two people working independently.
 
 \subsection{Agile project management}
 
+The principal responsibility of software project managers is to manage the project so that the software is delivered on time and within the planned budget for the project.
+
+The standard approach to project management is plan-driven. Managers draw up a plan for the project showing what should be delivered, when it should be delivered and who will work on the development of the project deliverables.
+
+Agile project management requires a different approach, which is adapted to incremental development and the particular strengths of agile methods.
+
+The Scrum approach (Schwaber, 2004; Schwaber and Beedle, 2001) is a general agile method but its focus is on managing iterative development rather than specific technical approaches to agile software engineering.
+
+\subsubsection{Scrum phase}
+
+\begin{itemize}
+    \item The initial phase is an outline planning phase where you establish the general objectives for the project and design the software architecture.
+    \item This is followed by a series of sprint cycles, where each cycle develops an increment of the system.
+    \item The project closure phase wraps up the project, completes required documentation such as system help frames and user manuals and assesses the lessons learned from the project.
+\end{itemize}
+
+\subsubsection{Key characteristics of Scrum process}
+
+\begin{itemize}
+    \item Sprints are fixed length, normally 2–4 weeks. They correspond to the development of a release of the system in XP.
+    \item The starting point for planning is the product backlog, which is the list of work to be done on the project.
+    \item The selection phase involves all of the project team who work with the customer to select the features and functionality to be developed during the sprint.
+    \item Once these are agreed, the team organize themselves to develop the software. During this stage the team is isolated from the customer and the organization, with all communications channelled through the so-called ‘Scrum master’. The role of the Scrum master is to protect the development team from external distractions.
+    \item At the end of the sprint, the work done is reviewed and presented to stakeholders. The next sprint cycle then begins.
+\end{itemize}
+
+\subsubsection{Scrum benefits}
+
+\begin{itemize}
+    \item The product is broken down into a set of manageable and understandable chunks.
+    \item Unstable requirements do not hold up progress.
+    \item The whole team has visibility of everything and consequently team communication is improved.
+    \item Customers see on-time delivery of increments and gain feedback on how the product works.
+    \item Trust between customers and developers is established and a positive culture is created in which everyone expects the project to succeed.
+\end{itemize}
+
 \subsection{Scaling agile methods}
+
+Agile methods have proved to be successful for small and medium sized projects that can be developed by a small co-located team.
+
+It is sometimes argued that the success of these methods comes because of improved communications which is possible when everyone is working together.
+
+Scaling up agile methods involves changing these to cope with larger, longer projects where there are multiple development teams, perhaps working in different locations.
+
+\subsubsection{Large systems development}
+
+\begin{itemize}
+    \item Large systems are usually collections of separate, communicating systems, where separate teams develop each system. Frequently, these teams are working in different places, sometimes in different time zones.
+    \item Large systems are ‘brownfield systems’, that is they include and interact with a number of existing systems. Many of the system requirements are concerned with this interaction and so don’t really lend themselves to flexibility and incremental development.
+    \item Where several systems are integrated to create a system, a significant fraction of the development is concerned with system configuration rather than original code development.
+    \item Large systems and their development processes are often constrained by external rules and regulations limiting the way that they can be developed.
+    \item Large systems have a long procurement and development time. It is difficult to maintain coherent teams who know about the system over that period as, inevitably, people move on to other jobs and projects.
+    \item Large systems usually have a diverse set of stakeholders. It is practically impossible to involve all of these different stakeholders in the development process.
+\end{itemize}
+
+\subsubsection{Scaling of agile methods}
+
+\begin{itemize}
+    \item A ‘scaling up’ perspective, which is concerned with using these methods for developing large software systems that cannot be developed by a small team.
+    \item A ‘scaling out’ perspective, which is concerned with how agile methods can be introduced across a large organization with many years of software development experience.
+\end{itemize}
+
+\subsubsection{Scaling out to large companies}
+
+\begin{itemize}
+    \item Project managers who do not have experience of agile methods may be reluctant to accept the risk of a new approach.
+    \item Large organizations often have quality procedures and standards that all projects are expected to follow and, because of their bureaucratic nature, these are likely to be incompatible with agile methods.
+    \item Agile methods seem to work best when team members have a relatively high skill level. However, within large organizations, there are likely to be a wide range of skills and abilities.
+    \item There may be cultural resistance to agile methods, especially in those organizations that have a long history of using conventional systems engineering processes.
+\end{itemize}
 
 \section{Requirements engineering}
 
