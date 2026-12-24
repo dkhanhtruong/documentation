@@ -4,7 +4,7 @@
 
 \subsection{Professional software development}
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{Frequently asked questions about software
     \label{frequently_asked}}
     \centering
@@ -28,7 +28,7 @@
 
     What are the costs of software engineering? & Roughly 60\% of software costs are development costs; 40\% are testing costs. For custom software, evolution costs often exceed development costs. \\ \hline
 
-    What are the best software engineering techniques and methods? & While all software projects have to be professionally managed and developed, different techniques are appropriate for different types of system. For example, games should always be developed using a series of prototypes whereas safety critical control systems require a complete and analyzable specification to be developed. You can’t, therefore, say that one method is better than another. \\ \hline
+    What are the best software engineering techniques and methods? & While all software projects have to be professionally managed and developed, different techniques are appropriate for different types of system. For example, games should always be developed using a series of prototypes whereas safety critical control systems require a complete and analyzable specification to be developed. You can't, therefore, say that one method is better than another. \\ \hline
 
     What differences has the Web made to software engineering? & The Web has led to the availability of software services and the possibility of developing highly distributed service-based systems. Web-based systems development has led to important advances in programming languages and software reuse. \\ \hline
     
@@ -51,11 +51,11 @@ Software engineering is an engineering discipline that is concerned with all asp
 
 \paragraph{All aspects of software production} Not just technical process of development. Also project management and the development of tools, methods etc. to support software production.
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{Essential attributes of good software
     \label{essential_attribute}}
     \centering
-    \begin{tabular}{|p{4cm}|p{10.63cm}|}
+    \begin{tabularx}{\textwidth}{|l|X|}
     \hline
 
     % 15.5 cm
@@ -68,7 +68,7 @@ Software engineering is an engineering discipline that is concerned with all asp
     Efficiency & Software should not make wasteful use of system resources such as memory and processor cycles. Efficiency therefore includes responsiveness, processing time, memory utilization, etc. \\ \hline
     
     Acceptability & Software must be acceptable to the type of users for which it is designed. This means that it must be understandable, usable, and compatible with other systems that they use. \\ \hline
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 Software engineering is important for two reasons:
@@ -79,14 +79,15 @@ Software engineering is important for two reasons:
     \item It is usually cheaper, in the long run, to use software engineering methods and techniques for software systems rather than just write the programs as if it was a personal programming project. For most types of systems, the majority of costs are the costs of changing the software after it has gone into use.
 \end{itemize}
 
-Four fundamental activities that are common to all software processes. These activities are:
+\paragraph{Fundamental activities}
 
-\begin{itemize}
-    \item Software specification, where customers and engineers define the software that is to be produced and the constraints on its operation.
-    \item Software development, where the software is designed and programmed.
-    \item Software validation, where the software is checked to ensure that it is what the customer requires.
-    \item Software evolution, where the software is modified to reflect changing customer and market requirements.
-\end{itemize}
+\subparagraph{Software specification} Where customers and engineers define the software that is to be produced and the constraints on its operation.
+
+\subparagraph{Software development} Where the software is designed and programmed.
+
+\subparagraph{Software validation} Where the software is checked to ensure that it is what the customer requires.
+
+\subparagraph{Software evolution} Where the software is modified to reflect changing customer and market requirements.
 
 \paragraph{General issues that affect many different types of software}
 
@@ -145,13 +146,13 @@ Software engineering involves wider responsibilities than simply the application
 
 \paragraph{Intellectual property rights} Engineers should be aware of local laws governing the use of intellectual property such as patents, copyright, etc. They should be careful to ensure that tthe intellectual property of employers and clients is protected.
 
-\paragraph{Computer misuse} Software engineers should not use their technical skills to misuse other people’s computers. Computer misuse ranges from relatively trivial (game playing on an employer’s machine, say) to extremely serious (dissemination of viruses).
+\paragraph{Computer misuse} Software engineers should not use their technical skills to misuse other people's computers. Computer misuse ranges from relatively trivial (game playing on an employer's machine, say) to extremely serious (dissemination of viruses).
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{The ACM/IEEE Code of Ethics (© IEEE/ACM 1999)
     \label{acm_ieee_ethics}}
     \centering
-    \begin{tabular}{|p{14.9cm}|}
+    \begin{tabularx}{\textwidth}{|X|}
 
     % 15.5 cm
     \hline
@@ -182,7 +183,7 @@ Software engineering involves wider responsibilities than simply the application
     
     8. SELF - Software engineers shall participate in lifelong learning regarding the practice of their profession and shall promote an ethical approach to the practice of the profession. \\ \hline
 
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \paragraph{Gotterbarn et al., 1999}
@@ -284,7 +285,7 @@ The four basic process activities of specification, development, validation, and
 
 \subsubsection{Software specification}
 
-The process of establishing what services are required and the constraints on the system’s operation and development.
+The process of establishing what services are required and the constraints on the system's operation and development.
 
 \paragraph{Main activities}
 
@@ -324,7 +325,7 @@ Testing is the most commonly used V\&V activity.
 
 \subparagraph{System testing} Testing of the system as a whole. Testing of emergent properties is particularly important.
 
-\subparagraph{Acceptance testing} Testing with customer data to check that the system meets the customer’s needs.
+\subparagraph{Acceptance testing} Testing with customer data to check that the system meets the customer's needs.
 
 \subsubsection{Software evolution}
 
@@ -354,7 +355,7 @@ There are two related approaches that may be used to reduce the costs of rework:
 Two ways of coping with change and changing system requirements:
 
 \begin{itemize}
-    \item System prototyping, where a version of the system or part of the system is developed quickly to check the customer’s requirements and the feasibility of some design decisions.
+    \item System prototyping, where a version of the system or part of the system is developed quickly to check the customer's requirements and the feasibility of some design decisions.
     \item Incremental delivery, where system increments are delivered to the customer for comment and experimentation.
 \end{itemize}
 
@@ -429,11 +430,11 @@ Each phase is iterative with results developed incrementally.
 
 As shown by the loop in the RUP model, the whole set of phases may be enacted incrementally.
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{Static workflows in the Rational Unified Process
     \label{static_workflow}}
     \centering
-    \begin{tabular}{|p{4.5cm}|p{10.13cm}|}
+    \begin{tabularx}{\textwidth}{|l|X|}
     \hline
 
     % 15.5 cm
@@ -457,7 +458,7 @@ As shown by the loop in the RUP model, the whole set of phases may be enacted in
 
     Environment & This workflow is concerned with making appropriate software tools available to the software development team. \\ \hline
     
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \subsubsection{RUP good practice}
@@ -470,7 +471,7 @@ As shown by the loop in the RUP model, the whole set of phases may be enacted in
 
 \paragraph{Visually model software} Use graphical UML models to present static and dynamic views of the software.
 
-\paragraph{Verify software quality} Ensure that the software meet’s organizational quality standards.
+\paragraph{Verify software quality} Ensure that the software meet's organizational quality standards.
 
 \paragraph{Control changes to software} Manage software changes using a change management system and configuration management tools.
 
@@ -498,11 +499,11 @@ Dissatisfaction with the overheads involved in software design methods of the 19
 
 \paragraph{Responding to change over following a plan}
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{The principles of agile methods
     \label{principle_agile}}
     \centering
-    \begin{tabular}{|p{3.5cm}|p{11.13cm}|}
+    \begin{tabularx}{\textwidth}{|l|X|}
     \hline
 
     % 15.5 cm
@@ -519,7 +520,7 @@ Dissatisfaction with the overheads involved in software design methods of the 19
     
     Maintain simplicity & Focus on simplicity in both the software being developed and in the development process. Wherever possible, actively work to eliminate complexity from the system. \\ \hline
     
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \subsubsection{Agile method applicability}
@@ -554,7 +555,7 @@ A plan-driven approach to software engineering is based around separate developm
 
 Extreme programming (XP) is perhaps the best known and most widely used of the agile methods.
 
-Extreme Programming (XP) takes an ‘extreme’ approach to iterative development. For example, in XP, several new versions of a system may be developed by different programmers, integrated and tested in a day.
+Extreme Programming (XP) takes an 'extreme' approach to iterative development. For example, in XP, several new versions of a system may be developed by different programmers, integrated and tested in a day.
 
 Practice principles:
 
@@ -566,18 +567,18 @@ Practice principles:
     \item Maintaining simplicity through constant refactoring of code.
 \end{itemize}
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{Extreme programming practices
     \label{pratice_ep}}
     \centering
-    \begin{tabular}{|p{3.5cm}|p{11.13cm}|}
+    \begin{tabularx}{\textwidth}{|l|X|}
     \hline
 
     % 15.5 cm
 
     \textbf{Principle or practice} & \textbf{Description} \\ \hline
 
-    Incremental planning & Requirements are recorded on Story Cards and the Stories to be included in a release are determined by the time available and their relative priority. The developers break these Stories into development ‘Tasks’. \\ \hline
+    Incremental planning & Requirements are recorded on Story Cards and the Stories to be included in a release are determined by the time available and their relative priority. The developers break these Stories into development 'Tasks'. \\ \hline
     
     Small releases & The minimal useful set of functionality that provides business value is developed first. Releases of the system are frequent and incrementally add functionality to the first release. \\ \hline
     
@@ -587,7 +588,7 @@ Practice principles:
     
     Refactoring & All developers are expected to refactor the code continuously as soon as possible code improvements are found. This keeps the code simple and maintainable. \\ \hline
 
-    Pair programming & Developers work in pairs, checking each other’s work and providing the support to always do a good job. \\ \hline
+    Pair programming & Developers work in pairs, checking each other's work and providing the support to always do a good job. \\ \hline
 
     Collective ownership & The pairs of developers work on all areas of the system, so that no islands of expertise develop and all the developers take responsibility for all of the code. Anyone can change anything. \\ \hline
 
@@ -597,42 +598,42 @@ Practice principles:
 
     On-site customer & A representative of the end-user of the system (the Customer) should be available full time for the use of the XP team. In an extreme programming process, the customer is a member of the development team and is responsible for bringing system requirements to the team for implementation. \\ \hline
     
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
-\begin{table}[ht]
-    \caption{A ‘prescribing medication’ story
+\begin{table}[H]
+    \caption{A 'prescribing medication' story
     \label{prescribing_medication}}
     \centering
-    \begin{tabular}{|p{14.9cm}|}
+    \begin{tabularx}{\textwidth}{|X|}
 
     % 15.5 cm
     \hline
     
     \textbf{Prescribing Medication} \\
     
-    Kate is a doctor who wishes to prescribe medication for a patient attending a clinic. The patient record is already displayed on her computer so she clicks on the medication field and can select current medication’, ‘new medication’ or ‘formulary’. \\
+    Kate is a doctor who wishes to prescribe medication for a patient attending a clinic. The patient record is already displayed on her computer so she clicks on the medication field and can select current medication', 'new medication' or 'formulary'. \\
     
-    If she selects ‘current medication’, the system asks her to check the dose. If she wants to change the dose, she enters the dose and then confirms the prescription. \\
+    If she selects 'current medication', the system asks her to check the dose. If she wants to change the dose, she enters the dose and then confirms the prescription. \\
 
-    If she chooses ‘new medication’, the system assumes that she knows which medication to prescribe. She types the first few letters of the drug name. The system displays a list of possible drugs starting with these letters. She chooses the required medication and the system responds by asking her to check that the medication selected is correct. She enters the dose and then confirms the prescription. \\
+    If she chooses 'new medication', the system assumes that she knows which medication to prescribe. She types the first few letters of the drug name. The system displays a list of possible drugs starting with these letters. She chooses the required medication and the system responds by asking her to check that the medication selected is correct. She enters the dose and then confirms the prescription. \\
 
-    If she chooses ‘formulary’, the system displays a search box for the approved formulary. She can then search for the drug required. She selects a drug and is asked to check that the medication is correct. She enters the dose and then confirms the prescription. \\
+    If she chooses 'formulary', the system displays a search box for the approved formulary. She can then search for the drug required. She selects a drug and is asked to check that the medication is correct. She enters the dose and then confirms the prescription. \\
 
-    The system always checks that the dose is within the approved range. If it isn’t, Kate is asked to change the dose. \\
+    The system always checks that the dose is within the approved range. If it isn't, Kate is asked to change the dose. \\
     
-    After Kate has confirmed the prescription, it will be displayed for checking. She either clicks ‘OK’ or ‘Change’. If she clicks ‘OK’, the prescription is recorded on the audit database. If she clicks on ‘Change’, she reenters the ‘Prescribing medication’ process. \\ 
+    After Kate has confirmed the prescription, it will be displayed for checking. She either clicks 'OK' or 'Change'. If she clicks 'OK', the prescription is recorded on the audit database. If she clicks on 'Change', she reenters the 'Prescribing medication' process. \\ 
     
     \hline
 
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{Examples of task cards for prescribing medication
     \label{example_prescribing_medication}}
     \centering
-    \begin{tabular}{|p{14.9cm}|}
+    \begin{tabularx}{\textwidth}{|X|}
 
     % 15.5 cm
     \hline
@@ -649,11 +650,11 @@ Practice principles:
 
     Check the prescribed dose against the minimum and maximum. If outside the range, issue an error message saying that the dose is too high or too low. \\
 
-    If within the range, enable the ‘Confirm’ button. \\
+    If within the range, enable the 'Confirm' button. \\
     
     \hline
 
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \subsubsection{Testing in XP}
@@ -676,11 +677,11 @@ All previous and new tests are run automatically when new functionality is added
 
 \subparagraph{Use of automated testing frameworks}
 
-\begin{table}[ht]
+\begin{table}[H]
     \caption{Test case description for dose checking
     \label{test_dose}}
     \centering
-    \begin{tabular}{|p{14.9cm}|}
+    \begin{tabularx}{\textwidth}{|X|}
 
     % 15.5 cm
     \hline
@@ -705,7 +706,7 @@ All previous and new tests are run automatically when new functionality is added
     
     \hline
 
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \paragraph{Test automation}
@@ -748,7 +749,7 @@ The Scrum approach (Schwaber, 2004; Schwaber and Beedle, 2001) is a general agil
     \item Sprints are fixed length, normally 2–4 weeks. They correspond to the development of a release of the system in XP.
     \item The starting point for planning is the product backlog, which is the list of work to be done on the project.
     \item The selection phase involves all of the project team who work with the customer to select the features and functionality to be developed during the sprint.
-    \item Once these are agreed, the team organize themselves to develop the software. During this stage the team is isolated from the customer and the organization, with all communications channelled through the so-called ‘Scrum master’. The role of the Scrum master is to protect the development team from external distractions.
+    \item Once these are agreed, the team organize themselves to develop the software. During this stage the team is isolated from the customer and the organization, with all communications channelled through the so-called 'Scrum master'. The role of the Scrum master is to protect the development team from external distractions.
     \item At the end of the sprint, the work done is reviewed and presented to stakeholders. The next sprint cycle then begins.
 \end{itemize}
 
@@ -774,7 +775,7 @@ Scaling up agile methods involves changing these to cope with larger, longer pro
 
 \begin{itemize}
     \item Large systems are usually collections of separate, communicating systems, where separate teams develop each system. Frequently, these teams are working in different places, sometimes in different time zones.
-    \item Large systems are ‘brownfield systems’, that is they include and interact with a number of existing systems. Many of the system requirements are concerned with this interaction and so don’t really lend themselves to flexibility and incremental development.
+    \item Large systems are 'brownfield systems', that is they include and interact with a number of existing systems. Many of the system requirements are concerned with this interaction and so don't really lend themselves to flexibility and incremental development.
     \item Where several systems are integrated to create a system, a significant fraction of the development is concerned with system configuration rather than original code development.
     \item Large systems and their development processes are often constrained by external rules and regulations limiting the way that they can be developed.
     \item Large systems have a long procurement and development time. It is difficult to maintain coherent teams who know about the system over that period as, inevitably, people move on to other jobs and projects.
@@ -784,8 +785,8 @@ Scaling up agile methods involves changing these to cope with larger, longer pro
 \subsubsection{Scaling of agile methods}
 
 \begin{itemize}
-    \item A ‘scaling up’ perspective, which is concerned with using these methods for developing large software systems that cannot be developed by a small team.
-    \item A ‘scaling out’ perspective, which is concerned with how agile methods can be introduced across a large organization with many years of software development experience.
+    \item A 'scaling up' perspective, which is concerned with using these methods for developing large software systems that cannot be developed by a small team.
+    \item A 'scaling out' perspective, which is concerned with how agile methods can be introduced across a large organization with many years of software development experience.
 \end{itemize}
 
 \subsubsection{Scaling out to large companies}
@@ -799,147 +800,1533 @@ Scaling up agile methods involves changing these to cope with larger, longer pro
 
 \section{Requirements engineering}
 
-\subsection{Functionalon-functional requirements}
+The process of establishing the services that the customer requires from a system and the constraints under which it operates and is developed.
+
+The requirements themselves are the descriptions of the system services and constraints that are generated during the requirements engineering process.
+
+Requirements abstraction by Davis, 1993:
+
+If a company wishes to let a contract for a large software development project, it must define its needs in a sufficiently abstract way that a solution is not predefined. The requirements must be written so that several contractors can bid for the contract, offering, perhaps, different ways of meeting the client organization's needs. Once a contract has been awarded, the contractor must write a system definition for the client in more detail so that the client understands and can validate what the software will do. Both of these documents may be called the requirements document for the system.
+
+Types of requirement:
+
+\begin{itemize}
+    \item User requirements: Statements in natural language plus diagrams of the services the system provides and its operational constraints. Written for customers.
+    \item System requirements: A structured document setting out detailed descriptions of the system's functions, services and operational constraints. Defines what should be implemented so may be part of a contract between client and contractor.
+\end{itemize}
+
+\begin{table}[H]
+    \caption{User and system requirements
+    \label{requirement}}
+    \centering
+    \begin{tabularx}{\textwidth}{|X|}
+
+    % 15.5 cm
+    \hline
+    
+    \textbf{User Requirement Definition} \\
+    
+    1. The MHC-PMS shall generate monthly management reports showing the cost of drugs prescribed by each clinic during that month. \\
+
+    \hline
+
+    \textbf{System Requirements Specification} \\
+
+    1.1 On the last working day of each month, a summary of the drugs prescribed, their cost, and the prescribing clinics shall be generated. \\    1.2 The system shall automatically generate the report for printing after 17.30 on the last working day of the month. \\
+    1.3 A report shall be created for each clinic and shall list the individual drug names, the total number of prescriptions, the number of doses prescribed, and the total cost of the prescribed drugs. \\
+    1.4 If drugs are available in different dose units (e.g., 10 mg, 20 mg) separate reports shall be created for each dose unit. \\
+    1.5 Access to all cost reports shall be restricted to authorized users listed on a management access control list.\\
+
+    \hline
+    
+    \end{tabularx}
+\end{table}
+
+\subsection{Functional and non-functional requirements}
 
 \subsubsection{Functional requirements}
 
+Statements of services the system should provide, how the system should react to particular inputs and how the system should behave in particular situations.
+
+May state what the system should not do.
+
+Describe functionality or system services.
+
+Depend on the type of software, expected users and the type of system where the software is used.
+
+Functional user requirements may be high-level statements of what the system should do.
+
+Functional system requirements should describe the system services in detail.
+
 \subsubsection{Non-functional requirements}
+
+Careful!
+
+Constraints on the services or functions offered by the system such as timing constraints, constraints on the development process, standards, etc.
+
+Often apply to the system as a whole rather than individual features or services.
+
+These define system properties and constraints e.g. reliability, response time and storage requirements. Constraints are I/O device capability, system representations, etc.
+
+Process requirements may also be specified mandating a particular IDE, programming language or development method.
+
+Non-functional requirements may be more critical than functional requirements. If these are not met, the system may be useless.
+
+\paragraph{Non-functional classifications}
+
+\subparagraph{Product requirements} Requirements which specify that the delivered product must behave in a particular way e.g. execution speed, reliability, etc.
+
+\subparagraph{Organisational requirements} Requirements which are a consequence of organisational policies and procedures e.g. process standards used, implementation requirements, etc.
+
+\subparagraph{External requirements} Requirements which arise from factors which are external to the system and its development process e.g. interoperability requirements, legislative requirements, etc.
+
+\begin{table}[H]
+    \caption{Metrics for specifying nonfunctional requirements
+    \label{metric_nonfunctional}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Property} & \textbf{Measure} \\ \hline
+
+    Speed & Processed transactions/second, user/event response time, screen refresh time. \\ \hline
+    
+    Size & Mbytes, number of ROM chips. \\ \hline
+    
+    Ease of use & Training time, number of help frames. \\ \hline
+    
+    Reliability & Mean time to failure, probability of unavailability, rate of failure occurrence, availability. \\ \hline
+    
+    Robustness & Time to restart after failure, percentage of events causing failure, probability of data corruption on failure. \\ \hline
+
+    Portability & Percentage of target dependent statements, number of target systems. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
+\paragraph{Domain requirements} Constraints on the system from the domain of operation.
 
 \subsection{The software requirements document}
 
+The software requirements document is the official statement of what is required of the system developers.
+
+Should include both a definition of user requirements and a specification of the system requirements.
+
+It is NOT a design document. As far as possible, it should set of WHAT the system should do rather than HOW it should do it.
+
+\begin{table}[H]
+    \caption{The structure of a requirements document
+    \label{structure_requirement}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Chapter} & \textbf{Description} \\ \hline
+
+    Preface & This should define the expected readership of the document and describe its version history, including a rationale for the creation of a new version and a summary of the changes made in each version. \\ \hline
+    
+    Introduction & This should describe the need for the system. It should briefly describe the system's functions and explain how it will work with other systems. It should also describe how the system fits into the overall business or strategic objectives of the organization commissioning the software. \\ \hline
+    
+    Glossary & This should define the technical terms used in the document. You should not make assumptions about the experience or expertise of the reader. \\ \hline
+    
+    User requirements definition & Here, you describe the services provided for the user. The non-functional system requirements should also be described in this section. This description may use natural language, diagrams, or other notations that are understandable to customers. Product and process standards that must be followed should be specified. \\ \hline
+    
+    System architecture & This chapter should present a high-level overview of the anticipated system architecture, showing the distribution of functions across system modules. Architectural components that are reused should be highlighted. \\ \hline
+
+    System requirements specification & This should describe the functional and non-functional requirements in more detail. If necessary, further detail may also be added to the non-functional requirements. Interfaces to other systems may be defined. \\ \hline
+
+    System models & This might include graphical system models showing the relationships between the system components, the system, and its environment. Examples of possible models are object models, data-flow models, or semantic data models. \\ \hline
+
+    System evolution & This should describe the fundamental assumptions on which the system is based, and any anticipated changes due to hardware evolution, changing user needs, and so on. This section is useful for system designers as it may help them avoid design decisions that would constrain likely future changes to the system. \\ \hline
+
+    Appendices & These should provide detailed, specific information that is related to the application being developed; for example, hardware and database descriptions. Hardware requirements define the minimal and optimal configurations for the system. Database requirements define the logical organization of the data used by the system and the relationships between data. \\ \hline
+
+    Index & Several indexes to the document may be included. As well as a normal alphabetic index, there may be an index of diagrams, an index of functions, and so on. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
 \subsection{Requirements specification}
+
+The process of writing don the user and system requirements in a requirements document.
+
+User requirements have to be understandable by end-users and customers who do not have a technical background.
+
+System requirements are more detailed requirements and may include more technical information.
+
+\begin{table}[H]
+    \caption{The structure of a requirements document
+    \label{system_requirement}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Notation} & \textbf{Description} \\ \hline
+
+    Natural language sentences & The requirements are written using numbered sentences in natural language. Each sentence should express one requirement. \\ \hline
+    
+    Structured natural language & The requirements are written in natural language on a standard form or template. Each field provides information about an aspect of the requirement. \\ \hline
+    
+    Design description languages & This approach uses a language like a programming language, but with more abstract features to specify the requirements by defining an operational model of the system. This approach is now rarely used although it can be useful for interface specifications. \\ \hline
+    
+    Graphical notations & Graphical models, supplemented by text annotations, are used to define the functional requirements for the system; UML use case and sequence diagrams are commonly used. \\ \hline
+    
+    Mathematical specifications & These notations are based on mathematical concepts such as finite-state machines or sets. Although these unambiguous specifications can reduce the ambiguity in a requirements document, most customers don't understand a formal specification. They cannot check that it represents what they want and are reluctant to accept it as a system contract. \\ \hline
+    
+    \end{tabularx}
+\end{table}
 
 \subsubsection{Natural language specification}
 
+Requirements are written as natural language sentences supplemented by diagrams and tables.
+
+Used for writing requirements because it is expressive, intuitive and universal. This means that the requirements can be understood by users and customers.
+
 \subsubsection{Structured specifications}
+
+An approach to writing requirements where the freedom of the requirements writer is limited and requirements are written in a standard way.
+
+This works well for some types of requirements e.g. requirements for embedded control system but is sometimes too rigid for writing business system requirements.
+
+\paragraph{Form-based specifications}
+
+\subparagraph{A description of the function or entity being specified}
+
+\subparagraph{A description of its inputs and where these come from}
+
+\subparagraph{A description of its outputs and where these go to}
+
+\subparagraph{Information about the information that is needed for the computation or other entities in the system that are used (the 'requires' part)}
+
+\subparagraph{A description of the action to be taken}
+
+\subparagraph{If a functional approach is used, a pre-condition setting out what must be true before the function is called, and a post-condition specifying what is true after the function is called}
+
+\subparagraph{A description of the side effects (if any) of the operation}
+
+\begin{table}[H]
+    \caption{Tabular specification of computation for an insulin pump
+    \label{specific_computation_insulinpump}}
+    \centering
+    \begin{tabular}{|p{8.1cm}|p{6.53cm}|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Condition} & \textbf{Action} \\ \hline
+
+    Sugar level falling (r2 $\leq$ r1) & CompDose = 0 \\ \hline
+    
+    Sugar level stable (r2 = r1) & CompDose = 0 \\ \hline
+    
+    Sugar level increasing and rate of increase decreasing ((r2 - r1) < (r1 - r0)) & CompDose = 0 \\ \hline
+    
+    Sugar level increasing and rate of increase stable or increasing ((r2 - r1) $\leq$ (r1 - r0)) & CompDose  round ((r2 - r1)/4). If rounded result = 0 then. CompDose = MinimumDose \\ \hline
+    
+    \end{tabular}
+\end{table}
 
 \subsection{Requirements engineering processes}
 
+The processes used for RE vary widely depending on the application domain, the people involved and the organisation developing the requirements.
+
+In practice, RE is an iterative activity in which these processes are interleaved.
+
 \subsection{Requirements elicitation and analysis}
+
+Sometimes called requirements elicitation or requirements discovery.
+
+Involves technical staff working with customers to find out about the application domain, the services that the system should provide and the system's operational constraints.
+
+May involve end-users, managers, engineers involved in maintenance, domain experts, trade unions, etc. These are called stakeholders.
+
+Software engineers work with a range of system stakeholders to find out about the application domain, the services that the system should provide, the required system performance, hardware constraints, other systems, etc.
 
 \subsubsection{Requirements discovery}
 
+Interacting with stakeholders to discover their requirements. Domain requirements are also discovered at this stage.
+
+\paragraph{Requirements classification and organisation} Groups related requirements and organises them into coherent clusters.
+
+\paragraph{Prioritisation and negotiation} Prioritising requirements and resolving requirements conflicts.
+
+\paragraph{Requirements specification} 
+
 \subsubsection{Interviewing}
+
+Formal or informal interviews with stakeholders are part of most RE processes.
 
 \subsubsection{Scenarios}
 
+Scenarios are real-life examples of how a system can be used.
+
+\paragraph{At its most general, a scenario may include}
+
+\begin{itemize}
+    \item A description of what the system and users expects when the scenario starts.
+    \item A description of the normal flow of events in the scenario.
+    \item A description of what can go wrong and how this is handled.
+    \item Information about other activities that might be going on at the same time.
+    \item A description of the system state when the scenario finishes.
+\end{itemize}
+
 \subsubsection{Use cases}
+
+Use-cases are a scenario based technique in the UML which identify the actors in an interaction and which describe the interaction itself.
+
+A set of use cases should describe all possible interactions with the system.
+
+High-level graphical model supplemented by more detailed tabular description.
+
+Sequence diagrams may be used to add detail to use-cases by showing the sequence of event processing in the system.
 
 \subsubsection{Ethnography}
 
+A social scientist spends a considerable time observing and analysing how people actually work.
+
+People do not have to explain or articulate their work.
+
+Social and organisational factors of importance may be observed.
+
+Ethnographic studies have shown that work is usually richer and more complex than suggested by simple system models.
+
+\paragraph{Type of requirements}
+
+\begin{itemize}
+    \item Requirements that are derived from the way that people actually work rather than the way I which process definitions suggest that they ought to work.
+    \item Requirements that are derived from cooperation and awareness of other people's activities.
+\end{itemize}
+
 \subsection{Requirements validation}
+
+Concerned with demonstrating that the requirements define the system that the customer really wants.
+
+Requirements error costs are high so validation is very important.
+
+\subsubsection{Requirements checking}
+
+\paragraph{Validity checks} Does the system provide the functions which best support the customer's needs?
+
+\paragraph{Consistency checks} Are there any requirements conflicts?
+
+\paragraph{Completeness checks} Are all functions required by the customer included?
+
+\paragraph{Realism checks}Can the requirements be implemented given available budget and technology.
+
+\paragraph{Verifiability} Can the requirements be checked?
+
+\subsubsection{Requirements validation techniques}
+
+\paragraph{Requirements reviews} Systematic manual analysis of the requirements.
+
+\paragraph{Prototyping} Using an executable model of the system to check requirements.
+
+\paragraph{Test-case generation} Developing tests for requirements to check testability.
 
 \subsection{Requirements management}
 
+Requirements management is the process of managing changing requirements during the requirements engineering process and system development.
+
+New requirements emerge as a system is being developed and after it has gone into use.
+
+You need to keep track of individual requirements and maintain links between dependent requirements so that you can assess the impact of requirements changes. You need to establish a formal process for making change proposals and linking these to system requirements.
+
 \subsubsection{Requirements management planning}
+
+Establishes the level of requirements management detail that is required.
+
+\paragraph{Requirements management decisions}
+
+\subparagraph{Requirements identification} Each requirement must be uniquely identified so that it can be cross-referenced with other requirements.
+
+\subparagraph{A change management process} This is the set of activities that assess the impact and cost of changes. I discuss this process in more detail in the following section.
+
+\subparagraph{Traceability policies} These policies define the relationships between each requirement and between the requirements and the system design that should be recorded.
+
+\subparagraph{Tool support} Tools that may be used range from specialist requirements management systems to spreadsheets and simple database systems.
 
 \subsubsection{Requirements change management}
 
+Deciding if a requirements change should be accepted.
+
+\paragraph{Three principal stages}
+
+\subparagraph{Problem analysis and change specification} During this stage, the problem or the change proposal is analyzed to check that it is valid. This analysis is fed back to the change requestor who may respond with a more specific requirements change proposal, or decide to withdraw the request.
+
+\subparagraph{Change analysis and costing} The effect of the proposed change is assessed using traceability information and general knowledge of the system requirements. Once this analysis is completed, a decision is made whether or not to proceed with the requirements change.
+
+\subparagraph{Change implementation} The requirements document and, where necessary, the system design and implementation, are modified. Ideally, the document should be organized so that changes can be easily implemented.
+
 \section{System modeling}
+
+System modeling is the process of developing abstract models of a system, with each model presenting a different view or perspective of that system.
+
+System modeling has now come to mean representing a system using some kind of graphical notation, which is now almost always based on notations in the Unified Modeling Language (UML).
+
+System modelling helps the analyst to understand the functionality of the system and models are used to communicate with customers.
+
+Existing and planned system models: 
+
+\begin{itemize}
+    \item  Models of the existing system are used during requirements engineering. They help clarify what the existing system does and can be used as a basis for discussing its strengths and weaknesses. These then lead to requirements for the new system.
+    \item  Models of the new system are used during requirements engineering to help explain the proposed requirements to other system stakeholders. Engineers usethese models to discuss design proposals and to document the system for implementation. In a model-driven engineering process, it is possible to generate acomplete or partial system implementation from the system model.
+\end{itemize}
+
+System perspectives:
+
+\begin{itemize}
+    \item An external perspective, where you model the context or environment of the system.
+    \item An interaction perspective where you model the interactions between a system and its environment or between the components of a system.
+    \item A structural perspective, where you model the organization of a system or thestructure of the data that is processed by the system.
+    \item A behavioral perspective, where you model the dynamic behavior of the system and how it responds to events.
+\end{itemize}
+
+UML diagram types:
+
+\begin{itemize}
+    \item Activity diagrams, which show the activities involved in a process or in data processing.
+    \item Use case diagrams, which show the interactions between a system and its environment.
+    \item Sequence diagrams, which show interactions between actors and the system and between system components.
+    \item Class diagrams, which show the object classes in the system and the associations between these classes.
+    \item State diagrams, which show how the system reacts to internal and external events.
+\end{itemize}
+
+Use of graphical models:
+
+\begin{itemize}
+    \item As a means of facilitating discussion about an existing or proposed system.
+    \item As a way of documenting an existing system.
+    \item As a detailed system description that can be used to generate a system implementation.
+\end{itemize}
 
 \subsection{Context models}
 
+Context models are used to illustrate the operational context of a system they show what lies outside the system boundaries.
+
+Social and organisational concerns may affect the decision on where to position system boundaries.
+
+Architectural models show the system and its relationship with other systems.
+
+\subsubsection{System boundaries}
+
+System boundaries are established to define what is inside and what is outside the system.
+
+The position of the system boundary has a profound effect on the system requirements.
+
+Defining a system boundary is a political judgment.
+
+\subsubsection{Process perspective}
+
+Context models simply show the other systems in the environment, not how the system being developed is used in that environment.
+
+Process models reveal how the system being developed is used in broader business processes.
+
+UML activity diagrams may be used to define business process models.
+
 \subsection{Interaction models}
+
+Modeling user interaction is important as it helps to identify user requirements.
+
+Modeling system-to-system interaction highlights the communication problems that may arise.
+
+Modeling component interaction helps us understand if a proposed system structure is likely to deliver the required system performance and dependability.
+
+Use case diagrams and sequence diagrams may be used for interaction modeling.
 
 \subsubsection{Use case modeling}
 
+Use cases were developed originally to support requirements elicitation and now incorporated into the UML.
+
+Each use case represents a discrete task that involves external interaction with a system.
+
+Actors in a use case may be people or other systems.
+
+Represented diagramatically to provide an overview of the use case and in a more detailed textual form.
+
+\begin{table}[H]
+    \caption{Tabular description of the 'Transfer data' use case
+    \label{description_transfer_data}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \multicolumn{2}{|c|}{\textbf{MHC-PMS: Transfer data}} \\ \hline
+
+    Actors  & Medical receptionist, patient records system (PRS). \\ \hline
+    
+    Description & A receptionist may transfer data from the MHC-PMS to a general patient record database that is maintained by a health authority. The information transferred may either be updatedpersonal information (address, phone number, etc.) or a summary of the patient's diagnosis and treatment. \\ \hline
+    
+    Data & Patient's personal information, treatment summary. \\ \hline
+    
+    Stimulus & User command issued by medical receptionist. \\ \hline
+
+    Response & Confirmation that PRS has been updated. \\ \hline
+    
+    Comments & The receptionist must have appropriate security permissions to access the patient information and the PRS. \\ \hline
+
+    
+    \end{tabularx}
+\end{table}
+
 \subsubsection{Sequence diagrams}
+
+Sequence diagrams are part of the UML and are used to model the interactions between the actors and the objects within a system.
+
+A sequence diagram shows the sequence of interactions that take place during a particular use case or use case instance.
+
+The objects and actors involved are listed along the top of the diagram, with a dotted line drawn vertically from these.
+
+Interactions between objects are indicated by annotated arrows.
 
 \subsection{Structural models}
 
+Structural models of software display the organization of a system in terms of the components that make up that system and their relationships.
+
+Structural models may be static models, which show the structure of the system design, or dynamic models, which show the organization of the system when it is executing.
+
+You create structural models of a system when you are discussing and designing the system architecture.
+
 \subsubsection{Class diagrams}
+
+Class diagrams are used when developing an object-oriented system model to show the classes in a system and the associations between these classes.
+
+An object class can be thought of as a general definition of one kind of system object.
+
+An association is a link between classes that indicates that there is some relationship between these classes.
+
+When you are developing models during the early stages of the software engineering process, objects represent something in the real world, such as a patient, a prescription, doctor, etc.
 
 \subsubsection{Generalization}
 
+Generalization is an everyday technique that we use to manage complexity.
+
+Rather than learn the detailed characteristics of every entity that we experience, we place these entities in more general classes (animals, cars, houses, etc.) and learn the characteristics of these classes.
+
+This allows us to infer that different members of these classes have some common characteristics e.g. squirrels and rats are rodents.
+
+In modeling systems, it is often useful to examine the classes in a system to see if there is scope for generalization. If changes are proposed, then you do not have to look at all classes in the system to see if they are affected by the change.
+
+In object-oriented languages, such as Java, generalization is implemented using the class inheritance mechanisms built into the language.
+
+In a generalization, the attributes and operations associated with higher-level classes are also associated with the lower-level classes.
+
+The lower-level classes are subclasses inherit the attributes and operations from their superclasses. These lower-level classes then add more specific attributes and operations.
+
 \subsubsection{Aggregation}
+
+An aggregation model shows how classes that are collections are composed of other classes.
+
+Aggregation models are similar to the part-of relationship in semantic data models.
 
 \subsection{Behavioral models}
 
+Behavioral models are models of the dynamic behavior of a system as it is executing. They show what happens or what is supposed to happen when a system responds to a stimulus from its environment.
+
 \subsubsection{Data-driven modeling}
+
+Many business systems are data-processing systems that are primarily driven by data. They are controlled by the data input to the system, with relatively little external event processing.
+
+Data-driven models show the sequence of actions involved in processing input data and generating an associated output.
+
+They are particularly useful during the analysis of requirements as they can be used to show end-to-end processing in a system.
 
 \subsubsection{Event-driven modeling}
 
+Real-time systems are often event-driven, with minimal data processing. For example, a landline phone switching system responds to events such as 'receiver off hook' by generating a dial tone.
+
+Event-driven modeling shows how a system responds to external and internal events.
+
+It is based on the assumption that a system has a finite number of states and that events (stimuli) may cause a transition from one state to another.
+
+\begin{table}[H]
+    \caption{States and stimuli for the microwave oven
+    \label{state_microwave}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \multicolumn{2}{|c|}{\textbf{MHC-PMS: Transfer data}} \\ \hline
+
+    Actors & Medical receptionist, patient records system (PRS). \\ \hline
+    
+    \textbf{State} &  \textbf{Description} \\ \hline
+    
+    Waiting & The oven is waiting for input. The display shows the current time. \\ \hline
+    Half power & The oven power is set to 300 watts. The display shows 'Half power'. \\ \hline
+    Full power & The oven power is set to 600 watts. The display shows 'Full power'. \\ \hline
+    Set time & The cooking time is set to the user's input value. The display shows the cooking time selected and is updated as the time is set. \\ \hline
+    Disabled & Oven operation is disabled for safety. Interior oven light is on. Display shows 'Not ready'. \\ \hline
+    Enabled & Oven operation is enabled. Interior oven light is off. Display shows 'Ready to cook'. \\ \hline
+    Operation & Oven in operation. Interior oven light is on. Display shows the timer countdown. On completion of cooking, the buzzer is sounded for five seconds. Oven light is on. Display shows 'Cooking complete' while buzzer is sounding. \\ \hline
+
+    \textbf{Stimulus} & \textbf{Description} \\ \hline
+    Half power & The user has pressed the half-power button. \\ \hline
+    Full power & The user has pressed the full-power button. \\ \hline
+    Timer & The user has pressed one of the timer buttons. \\ \hline
+    Number & The user has pressed a numeric key. \\ \hline
+    Door open & The oven door switch is not closed. \\ \hline
+    Door closed & The oven door switch is closed. \\ \hline
+    Start & The user has pressed the Start button. \\ \hline
+    Cancel & The user has pressed the Cancel button. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
 \subsection{Model-driven engineering}
+
+Model-driven engineering (MDE) is an approach to software development where models rather than programs are the principal outputs of the development process.
+
+The programs that execute on a hardware/software platform are then generated automatically from the models.
+
+Proponents of MDE argue that this raises the level of abstraction in software engineering so that engineers no longer have to be concerned with programming language details or the specifics of execution platforms.
+
+Model-driven engineering is still at an early stage of development, and it is unclear whether or not it will have a significant effect on software engineering practice.
+Pros
+
+Allows systems to be considered at higher levels of abstraction
+
+Generating code automatically means that it is cheaper to adapt systems to new platforms.
+
+Cons
+
+Models for abstraction and not necessarily right for implementation.
+
+Savings from generating code may be outweighed by the costs of developing translators for new platforms.
 
 \subsubsection{Model-driven architecture}
 
+Model-driven architecture (MDA) was the precursor of more general model-driven engineering.
+
+MDA is a model-focused approach to software design and implementation that uses a subset of UML models to describe a system.
+
+Models at different levels of abstraction are created. From a high-level, platform independent model, it is possible, in principle, to generate a working program without manual intervention.
+
+\paragraph{Types of model}
+
+\subparagraph{A computation independent model (CIM)} These model the important domain abstractions used in a system. CIMs are sometimes called domain models.
+
+\subparagraph{A platform independent model (PIM)} These model the operation of the system without reference to its implementation. The PIM is usually described using UML models that show the static system structure and how it responds to external and internal events.
+
+\subparagraph{Platform specific models (PSM)} These are transformations of the platform-independent model with a separate PSM for each application platform. In principle, there may be layers of PSM, with each layer adding some platform-specific detail.
+
 \subsubsection{Executable UML}
+
+The fundamental notion behind model-driven engineering is that completely automated transformation of models to code should be possible.
+
+This is possible using a subset of UML 2, called Executable UML or xUML.
 
 \section{Architectural design}
 
+Software architecture:
+
+\begin{itemize}
+    \item The design process for identifying the sub-systems making up a system and the framework for sub-system control and communication is architectural design.
+    \item The output of this design process is a description of the software architecture.
+\end{itemize}
+
+Architectural design:
+
+An early stage of the system design process.
+
+Represents the link between specification and design processes.
+
+Often carried out in parallel with some specification activities.
+
+It involves identifying major system components and their communications.
+
+Architectural abstraction:
+
+Architecture in the small is concerned with the architecture of individual programs. At this level, we are concerned with the way that an individual program is decomposed into components.
+
+Architecture in the large is concerned with the architecture of complex enterprise systems that include other systems, programs, and program components. These enterprise systems are distributed over different computers, which may be owned and managed by different companies.
+
 \subsection{Architectural design decisions}
+
+Architectural design is a creative process so the process differs depending on the type of system being developed.
+
+However, a number of common decisions span all design processes and these decisions affect the non-functional characteristics of the system.
+
+\subsubsection{Following fundamental questions}
+
+\begin{itemize}
+    \item Is there a generic application architecture that can act as a template for the system that is being designed?
+    \item How will the system be distributed across a number of cores or processors?
+    \item What architectural patterns or styles might be used?
+    \item What will be the fundamental approach used to structure the system?
+    \item How will the structural components in the system be decomposed into subcomponents?
+    \item What strategy will be used to control the operation of the components in the system?
+    \item What architectural organization is best for delivering the non-functional requirements of the system?
+    \item How will the architectural design be evaluated?
+    \item How should the architecture of the system be documented?
+\end{itemize}
+
+\subsubsection{Architecture reuse}
+
+Systems in the same domain often have similar architectures that reflect domain concepts.
+
+Application product lines are built around a core architecture with variants that satisfy particular customer requirements.
+
+The architecture of a system may be designed around one of more architectural patterns or 'styles'.
+
+\subsubsection{Particular architectural style and structure}
+
+\paragraph{Performance} Localise critical operations and minimise communications. Use large rather than fine-grain components.
+
+\paragraph{Security} Use a layered architecture with critical assets in the inner layers.
+
+\paragraph{Safety} Localise safety-critical features in a small number of sub-systems.
+
+\paragraph{Availability} Include redundant components and mechanisms for fault tolerance.
+
+\paragraph{Maintainability} Use fine-grain, replaceable components.
 
 \subsection{Architectural views}
 
+\subsubsection{Two issue}
+
+\begin{itemize}
+    \item What views or perspectives are useful when designing and documenting a system's architecture?
+    \item What notations should be used for describing architectural models?
+\end{itemize}
+
+\subsubsection{4 + 1 view model of software architecture}
+
+\paragraph{A logical view} Which shows the key abstractions in the system as objects or object classes.
+
+\paragraph{A process view} Which shows how, at run-time, the system is composed of
+interacting processes.
+
+\paragraph{A development view} Which shows how the software is decomposed for development.
+
+\paragraph{A physical view} Which shows the system hardware and how software components are distributed across the processors in the system.
+
+\paragraph{Related using use cases or scenarios (+1).}
+
+\begin{table}[H]
+    \caption{The modelview-controller (MVC) pattern
+    \label{mvc}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Name} & \textbf{MVC (Model-View-Controller)} \\ \hline
+
+    Description & Separates presentation and interaction from the system data. The system is structured into three logical components that interact with each other. The Model component manages the system data and associated operations on that data. The View component defines and manages how the data is presented to the user. The Controller component manages user interaction (e.g., key presses, mouse clicks, etc.) and passes these interactions to the View and the Model. \\ \hline
+    
+    Example & Figure 6.4 shows the architecture of a web-based application system organized using the MVC pattern. \\ \hline
+    
+    When used & Used when there are multiple ways to view and interact with data. Also used when the future requirements for interaction and presentation of data are unknown. \\ \hline
+
+    Advantages & Allows the data to change independently of its representation and vice versa. Supports presentation of the same data in different ways with changes made in one representation shown in all of them. \\ \hline
+
+    Disadvantages & Can involve additional code and code complexity when the data model and interactions are simple. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
 \subsection{Architectural patterns}
+
+Patterns are a means of representing, sharing and reusing knowledge.
+
+An architectural pattern is a stylized description of good design practice, which has been tried and tested in different environments.
+
+Patterns should include information about when they are and when the are not useful.
+
+Patterns may be represented using tabular and graphical descriptions.
 
 \subsubsection{Layered architecture}
 
+Used to model the interfacing of sub-systems.
+
+Organises the system into a set of layers (or abstract machines) each of which provide a set of services.
+
+Supports the incremental development of sub-systems in different layers. When a layer interface changes, only the adjacent layer is affected.
+
+However, often artificial to structure systems in this way.
+
+\begin{table}[H]
+    \caption{ The layered architecture pattern
+    \label{layered_architecture}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Name} & \textbf{Layered architecture} \\ \hline
+
+    Description & Organizes the system into layers with related functionality associated with each layer. A layer provides services to the layer above it so the lowest-level layers represent core services that are likely to be used throughout the system. See Figure 6.6. \\ \hline
+
+    Example & A layered model of a system for sharing copyright documents held in different libraries, as shown in Figure 6.7. \\ \hline
+
+    When used & Used when building new facilities on top of existing systems; when the development is spread across several teams with each team responsibility for a layer of functionality; when there is a requirement for multi-level security. \\ \hline
+
+    Advantages & Allows replacement of entire layers so long as the interface is maintained. Redundant facilities (e.g., authentication) can be provided in each layer to increase the dependability of the system. \\ \hline
+
+    Disadvantages & In practice, providing a clean separation between layers is often difficult and a high-level layer may have to interact directly with lower-level layers rather than through the layer immediately below it. Performance can be a problem because of multiple levels of interpretation of a service request as it is processed at each layer. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{ A generic layered architecture
+    \label{generic_layered_architecture}}
+    \centering
+    \begin{tabularx}{\textwidth}{|X|}
+    \hline
+
+    % 15.5 cm
+
+    User Interface \\ \hline
+
+    User Interface Management Authentication and Authorization \\ \hline
+
+    Core Business Logic/Application Functionality System Utilities \\ \hline
+
+    System Support (OS, Database etc.) \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
 \subsubsection{Repository architecture}
 
-\subsubsection{Client–server architecture}
+Sub-systems must exchange data. This may be done in two ways:
+
+Shared data is held in a central database or repository and may be accessed by all subsystems;
+
+Each sub-system maintains its own database and passes data explicitly to other subsystems.
+
+When large amounts of data are to be shared, the repository model of sharing is most commonly used a this is an efficient data sharing mechanism.
+
+\begin{table}[H]
+    \caption{The repository pattern
+    \label{repo_pattern}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Name} & \textbf{Repository} \\ \hline
+
+    Description & All data in a system is managed in a central repository that is accessible to all system components. Components do not interact directly, only through the repository. \\ \hline
+    
+    Example & Figure 6.9 is an example of an IDE where the components use a repository of system design information. Each software tool generates information which is then available for use by other tools. \\ \hline
+
+    When & used You should use this pattern when you have a system in which large volumes of information are generated that has to be stored for a long time. You may also use it in data-driven systems where the inclusion of data in the repository triggers an action or tool. \\ \hline
+
+    Advantages & Components can be independent—they do not need to know of the existence of other components. Changes made by one component can be propagated to all components. All data can be managed consistently (e.g., backups done at the same time) as it is all in one place. \\ \hline
+
+    Disadvantages & The repository is a single point of failure so problems in the repository affect the whole system. May be inefficiencies in organizing all communication through the repository. \\ \hline
+    
+    Distributing & the repository across several computers may be difficult. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Client-server architecture}
+
+Distributed system model which shows how data and processing is distributed across a range of components. Can be implemented on a single computer.
+
+Set of stand-alone servers which provide specific services such as printing, data management, etc.
+
+Set of clients which call on these services.
+
+Network which allows clients to access servers.
+
+\begin{table}[H]
+    \caption{The client–server pattern
+    \label{client_server_pattern}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Name} & \textbf{Client-server} \\ \hline
+
+    Description & In a client-server architecture, the functionality of the system is organized into services, with each service delivered from a separate server. Clients are users of these services and access servers to make use of them. \\ \hline
+
+    Example & Figure 6.11 is an example of a film and video/DVD library organized as a client-server system. \\ \hline
+
+    When used & Used when data in a shared database has to be accessed from a range of locations. Because servers can be replicated, may also be used when the load on a system is variable. \\ \hline
+
+    Advantages & The principal advantage of this model is that servers can be distributed across a network. General functionality (e.g., a printing service) can be available to all clients and does not need to be implemented by all services. \\ \hline
+
+    Disadvantages & Each service is a single point of failure so susceptible to denial of service attacks or server failure. Performance may be unpredictable because it depends on the network as well as the system. May be management problems if servers are owned by different organizations. \\ \hline
+    
+    \end{tabularx}
+\end{table}
 
 \subsubsection{Pipe and filter architecture}
 
+Functional transformations process their inputs to produce outputs.
+
+May be referred to as a pipe and filter model (as in UNIX shell).
+
+Variants of this approach are very common. When transformations are sequential, this is a batch sequential model which is extensively used in data processing systems.
+
+Not really suitable for interactive systems.
+
+\begin{table}[H]
+    \caption{The pipe and filter pattern
+    \label{pipe_and_filter_pattern}}
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+
+    % 15.5 cm
+
+    \textbf{Name} & \textbf{Pipe and filter} \\ \hline
+
+    Description & The processing of the data in a system is organized so that each processing component (filter) is discrete and carries out one type of data transformation. The data flows (as in a pipe) from one component to another for processing. \\ \hline
+
+    Example & Figure 6.13 is an example of a pipe and filter system used for processing invoices. \\ \hline
+
+    When used & Commonly used in data processing applications (both batch- and transaction-based) where inputs are processed in separate stages to generate related outputs. \\ \hline
+
+    Advantages & Easy to understand and supports transformation reuse. Workflow style matches the structure of many business processes. Evolution by adding transformations is straightforward. Can be implemented as either a sequential or concurrent system \\ \hline
+
+    Disadvantages & The format for data transfer has to be agreed upon between communicating transformations. Each transformation must parse its input and unparse its output to the agreed form. This increases system overhead and may mean that it is impossible to reuse functional transformations that use incompatible data structures. \\ \hline
+    
+    \end{tabularx}
+\end{table}
+
 \subsection{Application architectures}
+
+Application systems are designed to meet an organisational need.
+
+As businesses have much in common, their application systems also tend to have a common architecture that reflects the application requirements.
+
+A generic application architecture is an architecture for a type of software system that may be configured and adapted to create a system that meets specific requirements.
+
+Use of application architectures:
+
+\begin{itemize}
+    \item As a starting point for architectural design.
+    \item As a design checklist.
+    \item As a way of organising the work of the development team.
+    \item As a means of assessing components for reuse.
+    \item As a vocabulary for talking about application types.
+\end{itemize}
+
+Examples of application types:
+
+\begin{itemize}
+    \item Data processing applications:Data driven applications that process data in batches without explicit user intervention during the processing.
+    \item Transaction processing applications: Data-centred applications that process user requests and update information in a system database.
+    \item Event processing systems: Applications where system actions depend on interpreting events from the system's environment.
+    \item Language processing systems: Applications where the users' intentions are specified in a formal language that is processed and interpreted by the system.
+\end{itemize}
 
 \subsubsection{Transaction processing systems}
 
+Process user requests for information from a database or requests to update the database.
+
+From a user perspective a transaction is:
+
+Any coherent sequence of operations that satisfies a goal;
+
+For example - find the times of flights from London to Paris.
+
+Users make asynchronous requests for service which are then processed by a transaction manager.
+
 \subsubsection{Information systems}
+
+Information systems have a generic architecture that can be organised as a layered architecture.
+
+These are transaction-based systems as interaction with these systems generally involves database transactions.
+
+\begin{table}[H]
+    \caption{Layered information system architecture
+    \label{layered_is_architecture}}
+    \centering
+    \begin{tabularx}{\textwidth}{|X|X|}
+    \hline
+
+    % 15.5 cm
+
+    \multicolumn{2}{|c|}{User Interface} \\ \hline
+
+    User Communications  & Authentication and Authorization \\ \hline
+    
+    \multicolumn{2}{|c|}{Information Retrieval and Modification} \\ \hline
+
+    \multicolumn{2}{|c|}{Transaction Management Database} \\ \hline
+        
+    \end{tabularx}
+\end{table}
 
 \subsubsection{Language processing systems}
 
+Accept a natural or artificial language as input and generate some other representation of that language.
+
+May include an interpreter to act on the instructions in the language that is being processed.
+
+Used in situations where the easiest way to solve a problem is to describe an algorithm or describe the system data
+
+\paragraph{Compiler components}
+
+\subparagraph{A lexical analyzer} Which takes input language tokens and converts them to an internal form.
+
+\subparagraph{A symbol table} Which holds information about the names of entities (variables, class names, object names, etc.) used in the text that is being translated.
+
+\subparagraph{A syntax analyzer} Which checks the syntax of the language being translated.
+
+\subparagraph{A syntax tree} Which is an internal structure representing the program being compiled.
+
+\subparagraph{A semantic analyzer} That uses information from the syntax tree and the symbol table to check the semantic correctness of the input language text.
+
+\subparagraph{A code generator} That 'walks' the syntax tree and generates abstract machine code.
+
 \section{Design and implementation}
+
+Software design and implementation is the stage in the software engineering process at which an executable software system is developed.
+
+Software design and implementation activities are invariably inter-leaved.
+
+Software design is a creative activity in which you identify software components and their relationships, based on a customer's requirements.
+
+Implementation is the process of realizing the design as a program.
 
 \subsection{Object-oriented design using the UML}
 
+Structured object-oriented design processes involve developing a number of different system models.
+
+They require a lot of effort for development and maintenance of these models and, for small systems, this may not be cost-effective.
+
+However, for large systems developed by different groups design models are an important communication mechanism.
+
 \subsubsection{Architectural design}
+
+Once interactions between the system and its environment have been understood, you use this information for designing the system architecture.
+
+You identify the major components that make up the system and their interactions, and then may organize the components using an architectural pattern such as a layered or client-server model.
+
+The weather station is composed of independent subsystems that communicate by broadcasting messages on a common infrastructure.
 
 \subsubsection{Object class identification}
 
+Identifying object classes is toften a difficult part of object oriented design.
+
+There is no 'magic formula' for object identification. It relies on the skill, experience and domain knowledge of system designers.
+
+Object identification is an iterative process. You are unlikely to get it right first time.
+
+\paragraph{Approaches to identification}
+
+Use a grammatical approach based on a natural language description of the system (used in Hood OOD method).
+
+Base the identification on tangible things in the application domain.
+
+Use a behavioural approach and identify objects based on what participates in what behaviour.
+
+Use a scenario-based analysis. The objects, attributes and methods in each scenario are identified.
+
 \subsubsection{Design models}
+
+Design models show the objects and object classes and relationships between these entities.
+
+Static models describe the static structure of the system in terms of object classes and relationships.
+
+Dynamic models describe the dynamic interactions between objects.
 
 \subsubsection{Interface specification}
 
+Object interfaces have to be specified so that the objects and other components can be designed in parallel.
+
+Designers should avoid designing the interface representation but should hide this in the object itself.
+
+Objects may have several interfaces which are viewpoints on the methods provided.
+
+The UML uses class diagrams for interface specification but Java may also be used.
+
 \subsection{Design patterns}
+
+A design pattern is a way of reusing abstract knowledge about a problem and its solution.
+
+A pattern is a description of the problem and the essence of its solution.
+
+It should be sufficiently abstract to be reused in different settings.
+
+Pattern descriptions usually make use of object-oriented characteristics such as inheritance and polymorphism.
+
+\subsubsection{Pattern elements}
+
+Name: A meaningful pattern identifier.
+
+Problem description.
+
+Solution description: Not a concrete design but a template for a design solution that can be instantiated in different ways.
+
+Consequences: The results and trade-offs of applying the pattern.
+
+\subsubsection{The Observer pattern}
 
 \subsection{Implementation issues}
 
+Focus here is not on programming, although this is obviously important, but on other implementation issues that are often not covered in programming texts:
+
+Reuse Most modern software is constructed by reusing existing components or systems. When you are developing software, you should make as much use as possible of existing code.
+
+Configuration management During the development process, you have to keep track of the many different versions of each software component in a configuration management system.
+
+Host-target development Production software does not usually execute on the same computer as the software development environment. Rather, you develop it on one computer (the host system) and execute it on a separate computer (the target system).
+
 \subsubsection{Reuse}
+
+From the 1960s to the 1990s, most new software was developed from scratch, by writing all code in a high-level programming language.
+
+The only significant reuse or software was the reuse of functions and objects in programming language libraries.
+
+Costs and schedule pressure mean that this approach became increasingly unviable, especially for commercial and Internet-based systems.
+
+An approach to development based around the reuse of existing software emerged and is now generally used for business and scientific software.
+
+\paragraph{Reuse levels}
+
+The abstraction level At this level, you don't reuse software directly but use knowledge of successful abstractions in the design of your software.
+
+The object level At this level, you directly reuse objects from a library rather than writing the code yourself.
+
+The component level Components are collections of objects and object classes that you reuse in application systems.
+
+The system level At this level, you reuse entire application systems.
 
 \subsubsection{Configuration management}
 
+Configuration management is the name given to the general process of managing a changing software system.
+
+The aim of configuration management is to support the system integration process so that all developers can access the project code and documents in a controlled way, find out what changes have been made, and compile and link components to create a system.
+
+\paragraph{Activities}
+
+Version management, where support is provided to keep track of the different versions of software components. Version management systems include facilities to coordinate development by several programmers.
+
+System integration, where support is provided to help developers define what versions of components are used to create each version of a system. This description is then used to build a system automatically by compiling and linking the required components.
+
+Problem tracking, where support is provided to allow users to report bugs and other problems, and to allow all developers to see who is working on these problems and when they are fixed.
+
 \subsubsection{Host-target development}
+
+Most software is developed on one computer (the host), but runs on a separate machine (the target).
+
+More generally, we can talk about a development platform and an execution platform.
+
+A platform is more than just hardware.
+
+It includes the installed operating system plus other supporting software such as a database management system or, for development platforms, an interactive development environment.
+
+Development platform usually has different installed software than execution platform; these platforms may have different architectures.
 
 \subsection{Open source development}
 
+Open source development is an approach to software development in which the source code of a software system is published and volunteers are invited to participate in the development process.
+
+Its roots are in the Free Software Foundation (www.fsf.org), which advocates that source code should not be proprietary but rather should always be available for users to examine and modify as they wish.
+
+Open source software extended this idea by using the Internet to recruit a much larger population of volunteer developers. Many of them are also users of the code.
+
+Open source systems
+
+Open source issues
+
+Open source business
+
 \subsubsection{Open source licensing}
+
+A fundamental principle of open-source development is that source code should be freely available, this does not mean that anyone can do as they wish with that code.
+
+License models
 
 \section{Software testing}
 
+Program testing
+
 \subsection{Development testing}
-\subsubsection{Unit testing}
+
+Development testing includes all testing activities that are carried out by the
+team developing the system.
+
+\subsubsection{Unit testing} 
+
+Where individual program units or object classes are tested. Unit testing should focus on testing the functionality of objects or methods.
+
+Unit testing is the process of testing individual components in isolation.
+
+It is a defect testing process.
+
+Units may be:
+
+Individual functions or methods within an object
+
+Object classes with several attributes and methods
+
+Composite components with defined interfaces used to access their functionality.
+
+Object class testing
+
+Automated testing
+
+Automated test components
+
+Unit test effectiveness
+
+Testing strategies
+
+Partition testing
+
+Equivalence partitioning
+
+Testing guidelines (sequences):
+
+Test software with sequences which have only a single value.
+
+Use sequences of different sizes in different tests.
+
+Derive tests so that the first, middle and last elements of the sequence are accessed.
+
+Test with sequences of zero length.
+
+General testing guidelines
+
 \subsubsection{Choosing unit test cases}
-\subsubsection{Component testing}
-\subsubsection{System testing}
+\subsubsection{Component testing} 
+
+Where several individual units are integrated to create composite components. Component testing should focus on testing component interfaces.
+
+Software components are often composite components that are made up of several interacting objects.
+
+For example, in the weather station system, the reconfiguration component includes objects that deal with each aspect of the reconfiguration.
+
+You access the functionality of these objects through the defined component interface.
+
+Testing composite components should therefore focus on showing that the component interface behaves according to its specification.
+
+You can assume that unit tests on the individual objects within the component have been completed.
+
+Interface testing
+
+Interface errors
+
+Interface testing guidelines:
+
+Design tests so that parameters to a called procedure are at the extreme ends of their ranges.
+
+Always test pointer parameters with null pointers.
+
+Design tests which cause the component to fail.
+
+Use stress testing in message passing systems.
+
+In shared memory systems, vary the order in which components are activated.
+
+\subsubsection{System testing} 
+
+Where some or all of the components in a system are integrated and the system is tested as a whole. System testing should focus on testing component interactions.
+
+System testing during development involves integrating components to create a version of the system and then testing the integrated system.
+
+The focus in system testing is testing the interactions between components.
+
+System testing checks that components are compatible, interact correctly and transfer the right data at the right time across their interfaces.
+
+System testing tests the emergent behaviour of a system.
+
+System and component testing
+
+Use-case testing
+
+Testing policies
 
 \subsection{Test-driven development}
 
+Test-driven development (TDD) is an approach to program development in which you inter-leave testing and code development.
+
+Tests are written before code and 'passing' the tests is the critical driver of development.
+
+You develop code incrementally, along with a test for that increment. You don't move on to the next increment until the code that you have developed passes its test.
+
+TDD was introduced as part of agile methods such as Extreme Programming. However, it can also be used in plan-driven development processes.
+
+\subsubsection{Process activities}
+
+Start by identifying the increment of functionality that is required. This should normally be small and implementable in a few lines of code.
+
+Write a test for this functionality and implement this as an automated test.
+
+Run the test, along with all other tests that have been implemented. Initially, you have not implemented the functionality so the new test will fail.
+
+Implement the functionality and re-run the test.
+
+Once all tests run successfully, you move on to implementing the next
+chunk of functionality.
+
+\subsubsection{Benefits}
+
+Code coverage Every code segment that you write has at least one associated test so all code written has at least one test.
+
+
+Regression testing
+
+A regression test suite is developed incrementally as a program is developed.
+
+Regression testing is testing the system to check that changes have not 'broken' previously working code.
+
+In a manual testing process, regression testing is expensive but, with automated testing, it is simple and straightforward. All tests are rerun every time a change is made to the program.
+
+Tests must run 'successfully' before the change is committed.
+
+
+Simplified debugging When a test fails, it should be obvious where the problem lies. The newly written code needs to be checked and modified.
+
+System documentation The tests themselves are a form of documentation that describe what the code should be doing.
+
 \subsection{Release testing}
+
+Release testing is a form of system testing.
+
+Important differences:
+
+A separate team that has not been involved in the system development, should be responsible for release testing.
+
+System testing by the development team should focus on discovering bugs in the system (defect testing). The objective of release testing is to check that the system meets its requirements and is good enough for external use (validation testing).
+
 \subsubsection{Requirements-based testing}
+
+Requirements-based testing involves examining each requirement and developing a test or tests for it.
+
 \subsubsection{Scenario testing}
+
+Authentication by logging on to the system.
+
+Downloading and uploading of specified patient records to a laptop.
+
+Home visit scheduling.
+
+Encryption and decryption of patient records on a mobile device.
+
+Record retrieval and modification.
+
+Links with the drugs database that maintains side-effect information.
+
+The system for call prompting.
+
 \subsubsection{Performance testing}
+
+Part of release testing may involve testing the emergent properties of a system, such as performance and reliability.
+
+Tests should reflect the profile of use of the system.
+
+Performance tests usually involve planning a series of tests where the load is steadily increased until the system performance becomes unacceptable.
+
+Stress testing is a form of performance testing where the system is deliberately overloaded to test its failure behaviour.
 
 \subsection{User testing}
 
+User or customer testing is a stage in the testing process in which users or customers provide input and advice on system testing.
+
+User testing is essential, even when comprehensive system and release testing have been carried out.
+
+The reason for this is that influences from the user's working environment have a major effect on the reliability, performance, usability and robustness of a system. These cannot be replicated in a testing environment.
+
+\subsubsection{Type}
+
+Alpha testing Users of the software work with the development team to test the software at the developer's site. 
+
+Beta testing A release of the software is made available to users to allow them to experiment and to raise problems that they discover with the system developers.
+
+Acceptance testing Customers test a system to decide whether or not it is ready to be accepted from the system developers and deployed in the customer environment. Primarily for custom systems.
+
+Define acceptance criteria
+
+Plan acceptance testing
+
+Derive acceptance tests
+
+Run acceptance tests
+
+Negotiate test results
+
+Reject/accept system
+
+Agile methods and acceptance testing
+
 \section{Software evolution}
+
+Organizations have huge investments in their software systems - they are critical business assets.
+
+To maintain the value of these assets to the business, they must be changed and updated.
+
+The majority of the software budget in large companies is devoted to changing and evolving existing software rather than developing new software.
+
 \subsection{Evolution processes}
+
+Software evolution processes depend on
+
+The type of software being maintained;
+
+The development processes used;
+
+The skills and experience of the people involved.
+
+Proposals for change are the driver for system evolution.
+
+Should be linked with components that are affected by the change, thus allowing the cost and impact of the change to be estimated.
+
+Change identification and evolution continues throughout the system lifetime.
+
+Change implementation
+
+Urgent change requests
+
+Agile methods and evolution
+
+Handover problems
 
 \subsection{Program evolution dynamics}
 
+Program evolution dynamics is the study of the processes of system change.
+
+After several major empirical studies, Lehman and Belady proposed that there were a number of 'laws' which applied to all systems as they evolved.
+
+There are sensible observations rather than laws. They are applicable to large systems developed by large organisations.
+
+It is not clear if these are applicable to other types of software system.
+
+Change is inevitable
+
+Lehman's laws
+
 \subsection{Software maintenance}
+
+Modifying a program after it has been put into use.
+
+The term is mostly used for changing custom software. Generic software products are said to evolve to create new versions.
+
+Maintenance does not normally involve major changes to the system's architecture.
+
+Changes are implemented by modifying existing components and adding new components to the system.
+
+Types of maintenance: 
+
+Maintenance to repair software faults Changing a system to correct deficiencies in the way meets its requirements.
+
+Maintenance to adapt software to a different operating environment Changing a system so that it operates in a different environment (computer, OS, etc.) from its initial implementation.
+
+Maintenance to add to or modify the system's functionality Modifying the system to satisfy new requirements.
+
+Maintenance cost factors:
+
+Team stability Maintenance costs are reduced if the same staff are involved with them for some time.
+
+Contractual responsibility The developers of a system may have no contractual responsibility for maintenance so there is no incentive to design for future change.
+
+Staff skills Maintenance staff are often inexperienced and have limited domain knowledge.
+
+Program age and structure As programs age, their structure is degraded and they become harder to understand and change.
+
 \subsubsection{Maintenance prediction}
+
+Maintenance prediction is concerned with assessing which parts of the system may cause problems and have high maintenance costs
+
+Change acceptance depends on the maintainability of the components affected by the change;
+
+Implementing changes degrades the system and reduces its maintainability;
+
+Maintenance costs depend on the number of changes and costs of change depend on maintainability.
+
+Change prediction
+
+Complexity metrics
+
+Process metrics
+
 \subsubsection{Software reengineering}
+
+Re-structuring or re-writing part or all of a legacy system without changing its functionality.
+
+Applicable where some but not all sub-systems of a larger system require frequent maintenance.
+
+Re-engineering involves adding effort to make them easier to maintain. The system may be re-structured and re-documented.
+
+Advantages:
+
+Reduced risk There is a high risk in new software development. There may be development problems, staffing problems and specification problems.
+
+Reduced cost The cost of re-engineering is often significantly less than the costs of developing new software.
+
+Process activities:
+
+Source code translation Convert code to a new language.
+
+Reverse engineering Analyse the program to understand it;
+
+Program structure improvement Restructure automatically for understandability;
+
+Program modularisation Reorganise the program structure;
+
+Data reengineering Clean-up and restructure system data.
+
 \subsubsection{Preventative maintenance by refactoring}
 
+Refactoring is the process of making improvements to a program to slow down degradation through change.
+
+You can think of refactoring as 'preventative maintenance' that reduces the problems of future change.
+
+Refactoring involves modifying a program to improve its structure, reduce its complexity or make it easier to understand.
+
+When you refactor a program, you should not add functionality but rather concentrate on program improvement.
+
+
+Re-engineering takes place after a system has been maintained for some time and maintenance costs are increasing. You use automated tools to process and re-engineer a legacy system to create a new system that is more maintainable.
+
+Refactoring is a continuous process of improvement throughout the development and evolution process. It is intended to avoid the structure and code degradation that increases the costs and difficulties of maintaining a system.
+
+
+'Bad smells' in program code
+
 \subsection{Legacy system management}
+
+Organisations that rely on legacy systems must choose a strategy for evolving these systems
+
+Scrap the system completely and modify business processes so that it is no longer required;
+
+Continue maintaining the system;
+
+Transform the system by re-engineering to improve its maintainability;
+
+Replace the system with a new system.
+
+
+The strategy chosen should depend on the system quality and its business value.
+
+
+Categories
+
+Low quality, low business value These systems should be scrapped.
+
+Low-quality, high-business value These make an important business contribution but are expensive to maintain. Should be re-engineered or replaced if a suitable system is available.
+
+High-quality, low-business value Replace with COTS, scrap completely or maintain.
+
+High-quality, high business value Continue in operation using normal system maintenance.
+
+
+Business value assessment
+
+
+System quality assessment
+
