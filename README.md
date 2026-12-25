@@ -6,14 +6,14 @@ A collection of all summarize documents, notes written in LaTeX.
 
 Choose **one** of the two options below:
 
-**Option A: Build locally**
+### Option A: Build locally
 
 - Windows 10/11
 - [TeX Live](https://www.tug.org/texlive/)
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) extension
 
-**Option B: Build online**
+### Option B: Build online
 
 - A free [Overleaf](https://www.overleaf.com/) account
 
@@ -23,7 +23,7 @@ Choose **one** of the two options below:
 
 #### 1. Install TeX Live
 
-Download the installer from https://www.tug.org/texlive/acquire-netinstall.html and run `install-tl-windows.exe`. The full installation is large (several GB) and may take a while to finish.
+Download the installer from [the TeX Live website](https://www.tug.org/texlive/acquire-netinstall.html) and run `install-tl-windows.exe`. The full installation is large (several GB) and may take a while to finish.
 
 #### 2. Add TeX Live to your PATH
 
@@ -35,7 +35,7 @@ The installer usually does this automatically. If not:
 4. Select the **Path** variable and click **Edit**.
 5. Click **New** and enter (replace `2026` with your installed version):
 
-   ```
+   ```text
    C:\texlive\2026\bin\windows
    ```
 
@@ -88,7 +88,7 @@ latexmk -c
 
 #### 2. Import into Overleaf
 
-1. Log in to https://www.overleaf.com/.
+1. Log in to [Overleaf](https://www.overleaf.com/).
 2. Click **New Project > Upload Project**.
 3. Select the ZIP file and wait for the upload to finish.
 
