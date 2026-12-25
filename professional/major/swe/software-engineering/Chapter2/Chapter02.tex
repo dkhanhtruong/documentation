@@ -1,12 +1,987 @@
 \chapter{Dependability and Security}
 \label{Chapter2}
 
-% \section{Software Requirements}
+\section{Sociotechnical systems}
 
-% \section{Requirement Categories}
+Software engineering is not an isolated activity but is part of a broader systems engineering process.
 
-% \section{Requirement Collections}
+Software systems are therefore not isolated systems but are essential components of broader systems that have a human, social or organizational purpose.
 
-% \section{Requirement Analysis}
+Example
 
-% \section{Specification}
+Wilderness weather system is part of broader weather recording and forecasting systems
+
+These include hardware and software, forecasting processes, system users, the organizations that depend on weather forecasts, etc.
+
+
+The sociotechnical systems stack
+
+
+Layers in the STS stack
+
+
+Holistic system design
+
+\subsection{Complex systems}
+
+A system is a purposeful collection of inter-related components working together to achieve some common objective.
+
+A system may include software, mechanical, electrical and electronic hardware and be operated by people.
+
+System components are dependent on other system components.
+
+The properties and behaviour of system components are inextricably inter-mingled. This leads to complexity.
+
+
+System categories
+
+
+Organizational affects
+
+
+Socio-technical system characteristics
+
+\subsubsection{Emergent system properties}
+
+Properties of the system as a whole rather than properties that can be derived from the properties of components of a system.
+
+Emergent properties are a consequence of the relationships between system components.
+
+They can therefore only be assessed and measured once the components have been integrated into a system.
+
+
+Types of emergent property
+
+
+Reliability as an emergent property
+
+
+Influences on reliability
+
+
+Failure propagation
+
+\subsubsection{Non-determinism}
+
+A deterministic system is one where a given sequence of inputs will always produce the same sequence of outputs.
+
+Software systems are deterministic; systems that include humans are non-deterministic
+
+A socio-technical system will not always produce the same sequence of outputs from the same input sequence
+
+Human elements
+
+People do not always behave in the same way
+
+System changes
+
+System behaviour is unpredictable because of frequent changes to hardware, software and data.
+
+\subsubsection{Success criteria}
+
+Complex systems are developed to address 'wicked problems' - problems where there cannot be a complete specification.
+
+Different stakeholders see the problem in different ways and each has a partial understanding of the issues affecting the system.
+
+Consequently, different stakeholders have their own views about whether or not a system is 'successful'
+
+Success is a judgment and cannot be objectively measured.
+
+Success is judged using the effectiveness of the system when deployed rather than judged against the original reasons for procuement.
+
+
+Conflicting views of success
+
+\subsection{Systems engineering}
+
+Procuring, specifying, designing, implementing, validating, deploying and maintaining socio-technical systems.
+
+Concerned with the services provided by the system, constraints on its construction and operation and the ways in which it is used to fulfil its purpose or purposes.
+
+
+Stages of systems engineering
+
+
+Systems engineering stages
+
+
+Security and dependability considerations
+
+
+Professional disciplines involved in systems engineering
+
+
+Inter-disciplinary working
+
+\subsection{System procurement}
+
+Acquiring a system (or systems) to meet some identified organizational need.
+
+Before procurement, decisions are made on:
+
+Scope of the system
+
+System budgets and timescales
+
+High-level system requirements
+
+Based on this information, decisions are made on whether to procure a system, the type of system and the potential system suppliers.
+
+
+Decision drivers
+
+
+Procurement and development
+
+
+System procurement processes
+
+
+Procurement issues
+
+
+Contractors and sub-contractors
+
+
+Procurement and dependability
+
+\subsection{System development}
+
+Usually follows a plan-driven approach because of the need for parallel development of different parts of the system
+
+Little scope for iteration between phases because hardware changes are very expensive. Software may have to compensate for hardware problems.
+
+Inevitably involves engineers from different disciplines who must work together
+
+Much scope for misunderstanding here.
+
+As explained, different disciplines use a different vocabulary and much negotiation is required. Engineers may have personal agendas to fulfil.
+
+
+System requirements definition
+
+
+The system design process
+
+
+Requirements and design
+
+
+Requirements and design spiral
+
+
+Sub-system development
+
+
+System integration
+
+
+System delivery and deployment
+
+
+Development and dependability
+
+\subsection{System operation}
+
+Operational processes are the processes involved in using the system for its defined purpose.
+
+For new systems, these processes may have to be designed and tested and operators trained in the use of the system.
+
+Operational processes should be flexible to allow operators to cope with problems and periods of fluctuating workload.
+
+\subsubsection{Human error}
+
+Human errors occur in operational processes that influence the overall dependability of the system.
+
+Viewing human errors:
+
+The person approach makes errors the responsibility of the individual and places the blame for error on the operator concerned. Actions to reduce error include threats of punishment, better training, more stringent procedures, etc.
+
+The systems approach assumes that people are fallible and will make mistakes. The system is designed to detect these mistakes before they lead to system failure. When a failure occurs, the aim is not to blame an individual but to understand why the system defenses did not trap the error.
+
+
+System defenses
+
+
+Reason's Swiss cheese model of system failure
+
+
+Defenses in an ATC system
+
+\subsubsection{System evolution}
+
+Large systems have a long lifetime. They must evolve to meet changing requirements.
+
+Evolution is inherently costly
+
+Changes must be analysed from a technical and business perspective;
+
+Sub-systems interact so unanticipated problems can arise;
+
+There is rarely a rationale for original design decisions;
+
+System structure is corrupted as changes are made to it.
+
+Existing systems which must be maintained are sometimes called legacy systems.
+
+
+Evolution and dependability
+
+\section{Dependability and security}
+
+System dependability
+
+For many computer-based systems, the most important system property is the dependability of the system.
+
+The dependability of a system reflects the user's degree of trust in that system. It reflects the extent of the user's confidence that it will operate as users expect and that it will not ‘fail' in normal use.
+
+Dependability covers the related systems attributes of reliability, availability and security. These are all inter-dependent.
+
+
+Importance of dependability
+
+System failures may have widespread effects with large numbers of people affected by the failure.
+
+Systems that are not dependable and are unreliable, unsafe or insecure may be rejected by their users.
+
+The costs of system failure may be very high if the failure leads to economic losses or physical damage.
+
+Undependable systems may cause information loss with a high consequent recovery cost.
+
+
+Causes of failure
+
+Hardware failure Hardware fails because of design and manufacturing errors or because components have reached the end of their natural life.
+
+Software failure Software fails due to errors in its specification, design or implementation.
+
+Operational failure Human operators make mistakes. Now perhaps the largest single cause of system failures in socio-technical systems.
+
+\subsection{Dependability properties}
+
+Availability The probability that the system will be up and running and able to deliver useful services to users.
+
+Reliability The probability that the system will correctly deliver services as expected by users.
+
+Safety A judgment of how likely it is that the system will cause damage to people or its environment.
+
+Security A judgment of how likely it is that the system can resist accidental or deliberate intrusions.
+
+Repairability Reflects the extent to which the system can be repaired in the event of a failure
+
+The disruption caused by system failure can be minimized if the system can be repaired quickly.
+
+This requires problem diagnosis, access to the failed component(s) and making changes to fix the problems.
+
+Repairability is a judgment of how easy it is to repair the software to correct the faults that led to a system failure.
+
+Repairability is affected by the operating environment so is hard to assess before system deployment.
+
+
+Maintainability Reflects the extent to which the system can be adapted to new requirements;
+
+A system attribute that is concerned with the ease of repairing the system after a failure has been discovered or changing the system to include new features.
+
+Repairability - short-term perspective to get the system back into service; Maintainability - long-term perspective.
+
+Very important for critical systems as faults are often introduced into a system because of maintenance problems. If a system is maintainable, there is a lower probability that these faults will be introduced or undetected.
+
+
+Survivability Reflects the extent to which the system can deliver services whilst under hostile attack;
+
+The ability of a system to continue to deliver its services to users in the face of deliberate or accidental attack
+
+This is an increasingly important attribute for distributed systems whose security can be compromised
+
+Survivability subsumes the notion of resilience - the ability of a system to continue in operation in spite of component failures
+
+
+Error tolerance Reflects the extent to which user input errors can be avoided and tolerated.
+
+Part of a more general usability property and reflects the extent to which user errors are avoided, detected or tolerated.
+
+User errors should, as far as possible, be detected and corrected automatically and should not be passed on to the system and cause failures.
+
+\subsection{Availability and reliability}
+
+Reliability The probability of failure-free system operation over a specified time in a given environment for a given purpose
+
+Availability The probability that a system, at a point in time, will be operational and able to deliver the requested services
+
+Both of these attributes can be expressed quantitatively e.g. availability of 0.999 means that the system is up and running for 99.9% of the time.
+
+It is sometimes possible to subsume system availability under system reliability Obviously if a system is unavailable it is not delivering the specified system services.
+
+However, it is possible to have systems with low reliability that must be available. So long as system failures can be repaired quickly and does not damage data, some system failures may not be a problem.
+
+Availability is therefore best considered as a separate attribute reflecting whether or not the system can deliver its services.
+
+Availability takes repair time into account, if the system has to be taken out of service to repair faults.
+
+
+Perceptions of reliability
+
+
+Reliability and specifications
+
+
+Availability perception
+
+
+Reliability terminology
+
+
+Faults and failures
+
+
+A system as an input/output mapping
+
+
+Software usage patterns
+
+
+Reliability in use
+
+
+Reliability achievement
+
+Fault avoidance Development technique are used that either minimise the possibility of mistakes or trap mistakes before they result in the introduction of system faults.
+
+Fault detection and removal Verification and validation techniques that increase the probability of detecting and correcting errors before the system goes into service are used.
+
+Fault tolerance Run-time techniques are used to ensure that system faults do not result in system errors and/or that system errors do not lead to system failures.
+
+\subsection{Safety}
+
+Safety is a property of a system that reflects the system's ability to operate, normally or abnormally, without danger of causing human injury or death and without damage to the system's environment.
+
+It is important to consider software safety as most devices whose failure is critical now incorporate software-based control systems.
+
+Safety requirements are often exclusive requirements i.e. they exclude undesirable situations rather than specify required system services. These generate functional safety requirements.
+
+
+Safety criticality
+
+
+Safety and reliability
+
+
+Unsafe reliable systems
+
+
+Safety terminology
+
+
+Safety achievement
+
+
+Normal accidents
+
+
+Software safety benefits
+
+\subsection{Security}
+
+The security of a system is a system property that reflects the system's ability to protect itself from accidental or deliberate external attack.
+
+Security is essential as most systems are networked so that external access to the system through the Internet is possible.
+
+Security is an essential pre-requisite for availability, reliability and safety.
+
+
+Fundamental security
+
+
+Security terminology
+
+
+Threat classes
+
+
+Damage from insecurity
+
+
+Security assurance
+
+\section{Dependability and security specification}
+
+Dependability requirements
+
+Functional requirements to define error checking and recovery facilities and protection against system failures.
+
+Non-functional requirements defining the required reliability and availability of the system.
+
+Excluding requirements that define states and conditions that must not arise.
+
+\subsection{Risk-driven requirements specification}
+
+Critical systems specification should be risk-driven.
+
+This approach has been widely used in safety and security-critical systems. 
+
+The aim of the specification process should be to understand the risks (safety, security, etc.) faced by the system and to define requirements that reduce these risks.
+
+
+Stages of risk-based analysis
+
+Risk identification Identify potential risks that may arise.
+
+Risk analysis and classification Assess the seriousness of each risk.
+
+Risk decomposition Decompose risks to discover their potential root causes.
+
+Risk reduction assessment Define how each risk must be taken into eliminated or reduced when the system is designed.
+
+
+Phased risk analysis
+
+\subsection{Safety specification}
+
+Goal is to identify protection requirements that ensure that system failures do not cause injury or death or environmental damage.
+
+Risk identification = Hazard identification
+
+Risk analysis = Hazard assessment
+
+Risk decomposition = Hazard analysis
+
+Risk reduction = safety requirements specification
+
+
+Hazard identification
+
+
+Social acceptability of risk
+
+
+Fault tree analysis
+
+
+Risk reduction
+
+
+Strategy use
+
+\subsection{Reliability specification}
+
+Reliability is a measurable system attribute so non-functional reliability requirements may be specified quantitatively. These define the number of failures that are acceptable during normal use of the system or the time in which the system must be available.
+
+Functional reliability requirements define system and software functions that avoid, detect or tolerate faults in the software and so ensure that these faults do not lead to system failure.
+
+Software reliability requirements may also be included to cope with hardware failure or operator error.
+
+
+Reliability specification process
+
+Risk identification Identify the types of system failure that may lead to economic losses.
+
+Risk analysis Estimate the costs and consequences of the different types of software failure.
+
+Risk decomposition Identify the root causes of system failure.
+
+Risk reduction Generate reliability specifications, including quantitative requirements defining the acceptable levels of failure.
+
+
+Types of system failure
+
+
+Reliability metrics
+
+
+Probability of failure on demand (POFOD)
+
+
+Rate of fault occurrence (ROCOF)
+
+
+Availability
+
+
+Failure consequences
+
+
+Over-specification of reliability
+
+
+Steps to a reliability specification
+
+
+Functional reliability requirements
+
+\subsection{Security specification}
+
+Security specification has something in common with safety requirements specification - in both cases, your concern is to avoid something bad happening.
+
+Four major differences
+
+Safety problems are accidental - the software is not operating in a hostile environment. In security, you must assume that attackers have knowledge of system weaknesses 
+
+When safety failures occur, you can look for the root cause or weakness that led to the failure. When failure results from a deliberate attack, the attacker may conceal the cause of the failure.
+
+Shutting down a system can avoid a safety-related failure. Causing a shut down may be the aim of an attack.
+
+Safety-related events are not generated from an intelligent adversary. An attacker can probe defenses over time to discover weaknesses.
+
+
+Types of security requirement:
+
+Identification requirements.
+
+Authentication requirements.
+
+Authorisation requirements.
+
+Immunity requirements.
+
+Integrity requirements.
+
+Intrusion detection requirements.
+
+Non-repudiation requirements.
+
+Privacy requirements.
+
+Security auditing requirements.
+
+System maintenance security requirements.
+
+
+The preliminary risk assessment process for security requirements
+
+
+Security risk assessment
+
+
+Security policy
+
+\subsection{Formal specification}
+
+Formal specification is part of a more general collection of techniques that are known as 'formal methods'.
+
+These are all based on mathematical representation and analysis of software.
+
+Formal methods include
+
+Formal specification;
+
+Specification analysis and proof;
+
+Transformational development;
+
+Program verification.
+
+
+Use of formal methods
+
+
+Specification in the software process
+
+
+Formal specification in a plan-based software process
+
+
+Benefits of formal specification
+
+
+Acceptance of formal methods
+
+\section{Dependability engineering}
+
+In general, software customers expect all software to be dependable. However, for non-critical applications, they may be willing to accept some system failures.
+
+Some applications (critical systems) have very high dependability requirements and special software engineering techniques may be used to achieve this.
+
+Medical systems
+
+Telecommunications and power systems
+
+Aerospace systems
+
+
+Dependability achievement
+
+Fault avoidance
+
+The system is developed in such a way that human error is avoided and thus system faults are minimised.
+
+The development process is organised so that faults in the system are detected and repaired before delivery to the customer.
+
+Fault detection Verification and validation techniques are used to discover and remove faults in a system before it is deployed.
+
+Fault tolerance The system is designed so that faults in the delivered software do not result in system failure.
+
+
+Regulated systems
+
+\subsection{Redundancy and diversity}
+
+Redundancy Keep more than 1 version of a critical component available so that if one fails then a backup is available.
+
+Diversity Provide the same functionality in different ways so that they will not fail in the same way.
+
+However, adding diversity and redundancy adds complexity and this can increase the chances of error.
+
+Some engineers advocate simplicity and extensive V \& V is a more effective route to software dependability.
+
+
+Redundancy. Where availability is critical (e.g. in e-commerce systems), companies normally keep backup servers and switch to these automatically if failure occurs.
+
+Diversity. To provide resilience against external attacks, different servers may be implemented using different operating systems (e.g. Windows and Linux)
+
+\subsection{Dependable processes}
+
+To ensure a minimal number of software faults, it is important to have a well-defined, repeatable software process.
+
+A well-defined repeatable process is one that does not depend entirely on individual skills; rather can be enacted by different people.
+
+Regulators use information about the process to check if good software engineering practice has been used.
+
+For fault detection, it is clear that the process activities should include significant effort devoted to verification and validation.
+
+
+Validation activities
+
+
+Fault tolerance
+
+\subsection{Dependable system architectures}
+
+Dependable systems architectures are used in situations where fault tolerance is essential. These architectures are generally all based on redundancy and diversity.
+
+Examples of situations where dependable architectures are used:
+
+Flight control systems, where system failure could threaten the safety of passengers
+
+Reactor systems where failure of a control system could lead to a chemical or nuclear emergency
+
+Telecommunication systems, where there is a need for 24/7 availability.
+
+
+Protection systems
+
+
+Protection system functionality
+
+
+Self-monitoring architectures
+
+
+Airbus architecture discussion
+
+
+N-version programming
+
+
+Hardware fault tolerance
+
+
+Triple modular redundancy
+
+
+Software diversity
+
+
+Specification dependency
+
+\subsection{Dependable programming}
+
+Good programming practices can be adopted that help reduce the incidence of program faults.
+
+These programming practices support
+
+Fault avoidance
+
+Fault detection
+
+Fault tolerance
+
+
+Control the visibility of information in a program
+
+
+Check all inputs for validity
+
+
+Validity checks
+
+
+Exception handling
+
+
+Minimize the use of error-prone constructs
+
+
+Error-prone constructs
+
+
+Provide restart capabilities
+
+
+Check array bounds
+
+\section{Security engineering}
+
+Tools, techniques and methods to support the development and maintenance of systems that can resist malicious attacks that are intended to damage a computer-based system or its data.
+
+A sub-field of the broader field of computer security.
+
+Assumes background knowledge of dependability and security concepts (Chapter 10) and security requirements specification (Chapter 12).
+
+
+Application/infrastructure security
+
+
+System layers where security may be compromised
+
+
+System security management
+
+User and permission management Adding and removing users from the system and setting up appropriate permissions for users
+
+Software deployment and maintenance Installing application software and middleware and configuring these systems so that vulnerabilities are avoided.
+
+Attack monitoring, detection and recovery Monitoring the system for unauthorized access, design strategies for resisting attacks and develop backup and recovery strategies.
+
+\subsection{Security risk management}
+
+Risk management is concerned with assessing the possible losses that might ensue from attacks on the system and balancing these losses against the costs of security procedures that may reduce these losses.
+
+Risk management should be driven by an organisational security policy.
+
+Risk management involves
+
+Preliminary risk assessment
+
+Life cycle risk assessment
+
+Operational risk assessment
+
+
+Preliminary risk assessment
+
+
+Misuse cases
+
+
+Asset analysis
+
+
+Threat and control analysis
+
+
+Security requirements
+
+
+Life cycle risk assessment
+
+
+Design decisions from use of COTS
+
+
+Security requirements
+
+
+Operational risk assessment
+
+\subsection{Design for security}
+
+Architectural design How do architectural design decisions affect the security of a system?
+
+Two fundamental issues have to be considered when designing an architecture for security.
+
+Protection How should the system be organised so that critical assets can be protected against external attack?
+
+Platform-level protection Top-level controls on the platform on which a system runs.
+
+Application-level protection Specific protection mechanisms built into the application itself e.g. additional password protection.
+
+Record-level protection Protection that is invoked when access to specific information is requested 
+
+These lead to a layered protection architecture
+
+Distribution How should system assets be distributed so that the effects of a successful attack are minimized?
+
+Distributing assets means that attacks on one system do not necessarily lead to complete loss of system service 
+
+Each platform has separate protection features and may be different from other platforms so that they do not share a common vulnerability
+
+Distribution is particularly important if the risk of denial of service attacks is high
+
+These are potentially conflicting If assets are distributed, then they are more expensive to protect. If assets are protected, then usability and performance requirements may be compromised.
+
+Good practice What is accepted good practice when designing secure systems?
+
+Design for deployment What support should be designed into a system to avoid the introduction of vulnerabilities when a system is deployed for use?
+
+
+Vulnerable default settings Attackers can find out the default settings for software. If these are weak (often to increase usability) then they can be exploited by users when attacking a system.
+
+Development rather than deployment Some configuration settings in systems are designed to support development and debugging. If these are not turned off, they can be a vulnerability that can be exploited by attackers.
+
+
+Deployment
+
+Include support for viewing and analyzing configurations Make sure that the system administrator responsible for deployment can easily view the entire configuration. This makes it easier to spot omissions and errors that have been made.
+
+Minimize default privileges and thus limit the damage that might be caused Design the system so that the default privileges for an administrator are minimized. This means that if someone gains admin access, they do not have immediate access to the features of the system.
+
+Localize configuration settings When setting up a system, all information that is relevant to the same part or component of a system should be localized so that it is all set up at once. Otherwise, it is easy to forget to set up related security features.
+
+Provide easy ways to fix security vulnerabilities When problems are detected, provide easy ways, such as auto-updating, to repair security vulnerabilities in the deployed systems.
+
+
+\subsection{System survivability}
+
+Survivability is an emergent system property that reflects the systems ability to deliver essential services whilst it is under attack or after part of the system has been damaged
+
+Survivability analysis and design should be part of the security engineering process
+
+
+Importance of survivability
+
+
+Service availability
+
+
+Survivability strategies
+
+
+Trading system survivability
+
+
+Survivable ordering service
+
+
+Possible attacks
+
+\section{Dependability and security assurance}
+
+Validation costs
+
+\subsection{Static analysis}
+
+Static analysis techniques are system verification techniques that don't involve executing a program.
+
+The work on a source representation of the software - either a model or the program code itself.
+
+Inspections and reviews are a form of static analysis
+
+Techniques covered here:
+
+Formal verification
+
+Model checking
+
+
+Automated program analysis
+
+
+Automated static analysis
+
+
+Levels of static analysis
+
+
+Use of static analysis
+
+\subsection{Reliability testing}
+
+Reliability validation involves exercising the program to assess whether or not it has reached the required level of reliability.
+
+This cannot normally be included as part of a normal defect testing process because data for defect testing is (usually) atypical of actual usage data.
+
+Reliability measurement therefore requires a specially designed data set that replicates the pattern of inputs to be processed by the system.
+
+
+Reliability validation activities
+
+
+Reliability measurement
+
+
+Statistical testing
+
+
+Operational profiles
+
+\subsubsection{Operational profiles}
+
+Should be generated automatically whenever possible.
+
+Automatic profile generation is difficult for interactive systems.
+
+May be straightforward for 'normal' inputs but it is difficult to predict 'unlikely' inputs and to create test data for them.
+
+Pattern of usage of new systems is unknown.
+
+Operational profiles are not static but change as users learn about a new system and change the way that they use it.
+
+\subsubsection{Security testing}
+
+Testing the extent to which the system can protect itself from external attacks.
+
+Problems with security testing
+
+Security requirements are 'shall not' requirements i.e. they specify what should not happen. It is not usually possible to define security requirements as simple constraints that can be checked by the system.
+
+The people attacking a system are intelligent and look for vulnerabilities. They can experiment to discover weaknesses and loopholes in the system.
+
+Static analysis may be used to guide the testing team to areas of the program that may include errors and vulnerabilities.
+
+
+Security validation
+
+\subsection{Process assurance}
+
+Process assurance involves defining a dependable process and ensuring that this process is followed during the system development.
+
+Process assurance focuses on:
+
+Do we have the right processes? Are the processes appropriate for the level of dependability required. Should include requirements management, change management, reviews and inspections, etc.
+
+Are we doing the processes right? Have these processes been followed by the development team.
+
+Process assurance generates documentation Agile processes therefore are rarely used for critical systems.
+
+\subsubsection{Processes for safety assurance}
+
+Process assurance is important for safety-critical systems development:
+
+Accidents are rare events so testing may not find all problems;
+
+Safety requirements are sometimes 'shall not' requirements so cannot be demonstrated through testing.
+
+Safety assurance activities may be included in the software process that record the analyses that have been carried out and the people responsible for these.
+
+Personal responsibility is important as system failures may lead to subsequent legal actions.
+
+
+Safety related process activities
+
+
+Hazard analysis
+
+\subsection{Safety and dependability cases}
+
+Safety and dependability cases are structured documents that set out detailed arguments and evidence that a required level of safety or dependability has been achieved.
+
+They are normally required by regulators before a system can be certified for operational use. The regulator's responsibility is to check that a system is as safe or dependable as is practical.
+
+% Regulators and developers work together and negotiate what needs to be included in a system safety/dependability case.
+
+
+The system safety case
+
+\subsubsection{Structured arguments}
+
+Safety/dependability cases should be based around structured arguments that present evidence to justify the assertions made in these arguments.
+
+The argument justifies why a claim about system safety/security is justified by the available evidence.
+
+\subsubsection{Structured safety arguments}
+
+Insulin pump safety argument
+
+Safety arguments
+
+Program paths

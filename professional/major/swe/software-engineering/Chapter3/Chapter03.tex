@@ -1,8 +1,364 @@
 \chapter{Advanced Software Engineering}
 \label{Chapter3}
 
-% \section{Introduction to Systems Modeling}
+\section{Software reuse}
 
-% \section{Introduction to UML}
+In most engineering disciplines, systems are designed by composing existing components that have been used in other systems.
 
-% \section{UML Diagrams}
+Software engineering has been more focused on original development but it is now recognised that to achieve better software, more quickly and at lower cost, we need a design process that is based on systematic software reuse.
+
+There has been a major switch to reuse-based development over the past 10 years.
+
+
+Reuse-based software engineering
+
+\subsection{The reuse landscape}
+
+Although reuse is often simply thought of as the reuse of system components, there are many different approaches to reuse that may be used.
+
+Reuse is possible at a range of levels from simple functions to complete application systems.
+
+The reuse landscape covers the range of possible reuse techniques.
+
+\subsection{Application frameworks}
+
+Frameworks are moderately large entities that can be reused. They are somewhere between system and component reuse.
+
+Frameworks are a sub-system design made up of a collection of abstract and concrete classes and the interfaces between them.
+
+The sub-system is implemented by adding components to fill in parts of the design and by instantiating the abstract classes in the framework.
+
+
+Framework classes
+
+System infrastructure frameworks Support the development of system infrastructures such as communications, user interfaces and compilers.
+
+Middleware integration frameworks Standards and classes that support component communication and information exchange.
+
+Enterprise application frameworks Support the development of specific types of application such as telecommunications or financial systems.
+
+
+Web application frameworks
+
+Support the construction of dynamic websites as a front-end for web applications.
+WAFs are now available for all of the commonly used web programming languages e.g. Java, Python, Ruby, etc.
+
+Interaction model is based on the Model-View-Controller composite pattern.
+
+\subsection{Software product lines}
+
+Software product lines or application families are applications with generic functionality that can be adapted and configured for use in a specific context.
+
+A software product line is a set of applications with a common architecture and shared components, with each application specialized to reflect different requirements.
+
+Adaptation may involve:
+
+Component and system configuration;
+
+Adding new components to the system;
+
+Selecting from a library of existing components;
+
+Modifying components to meet new requirements.
+
+
+Application frameworks and product lines
+
+
+Product line specialisation
+
+
+Product instance development
+
+\subsection{COTS product reuse}
+
+A commercial-off-the-shelf (COTS) product is a software system that can be adapted for different customers without changing the source code of the system.
+
+COTS systems have generic features and so can be used/reused in different environments.
+
+COTS products are adapted by using built-in configuration mechanisms that allow the functionality of the system to be tailored to specific customer needs. For example, in a hospital patient record system, separate input forms and output reports might be defined for different types of patient.
+
+\subsubsection{COTS-solution systems}
+
+COTS-solution systems are generic application systems that may be designed to support a particular business type, business activity or, sometimes, a complete business enterprise. 
+
+For example, a COTS-solution system may be produced for dentists that handles appointments, dental records, patient recall, etc.
+
+Domain-specific COTS-solution systems, such as systems to support a business function (e.g. document management) provide functionality that is likely to be required by a range of potential users.
+
+
+ERP architecture
+
+
+ERP configuration
+
+\subsubsection{COTS-integrated systems}
+
+COTS-integrated systems are applications that include two or more COTS products and/or legacy application systems.
+
+You may use this approach when there is no single COTS system that meets all of your needs or when you wish to integrate a new COTS product with systems that you already use.
+
+
+Design choices
+
+
+A COTS-integrated procurement system
+
+
+Service-oriented COTS interfaces
+
+
+Application wrapping
+
+
+COTS system integration problems
+
+\section{Component-based software engineering}
+
+Component-based software engineering (CBSE) is an approach to software development that relies on the reuse of entities called 'software components'.
+
+It emerged from the failure of object-oriented development to support effective reuse. Single object classes are too detailed and specific.
+
+Components are more abstract than object classes and can be considered to be stand-alone service providers. They can exist as stand-alone entities.
+
+
+CBSE essentials
+
+
+CBSE and design principles
+
+
+Component standards
+
+\subsection{Components and component models}
+
+Components provide a service without regard to where the component is executing or its programming language
+
+A component is an independent executable entity that can be made up of one or more executable objects;
+
+The component interface is published and all interactions are through the published interface;
+
+Councill and Heinmann:
+
+A software component is a software element that conforms to a component model and can be independently deployed and composed without modification according to a composition standard.
+
+Szyperski:
+
+A software component is a unit of composition with contractually specified interfaces and explicit context dependencies only. A software component can be deployed independently and is subject to composition by third-parties.
+
+
+Component interfaces
+
+
+Component models
+
+A component model is a definition of standards for component implementation, documentation and deployment.
+
+Examples of component models
+
+EJB model (Enterprise Java Beans)
+
+COM+ model (.NET model)
+
+Corba Component Model
+
+The component model specifies how interfaces should be defined and the elements that should be included in an interface definition.
+
+
+Elements of a component model
+
+
+Middleware support
+
+\subsection{CBSE processes}
+
+CBSE processes are software processes that support component-based software engineering.
+
+They take into account the possibilities of reuse and the different process activities involved in developing and using reusable components.
+
+Development for reuse This process is concerned with developing components or services that will be reused in other applications. It usually involves generalizing existing components.
+
+Development with reuse This process is the process of developing new applications using existing components and services.
+
+\subsubsection{CBSE for reuse}
+
+CBSE for reuse focuses on component development.
+
+Components developed for a specific application usually have to be generalised to make them reusable.
+
+A component is most likely to be reusable if it associated with a stable domain abstraction (business object).
+
+For example, in a hospital stable domain abstractions are associated with the fundamental purpose - nurses, patients, treatments, etc.
+
+
+Changes for reusability
+
+Remove application-specific methods.
+
+Change names to make them general.
+
+Add methods to broaden coverage.
+
+Make exception handling consistent.
+
+Add a configuration interface for component adaptation.
+
+Integrate required components to reduce dependencies.
+
+
+Exception handling
+
+Components should not handle exceptions themselves, because each application will have its own requirements for exception handling.
+
+Rather, the component should define what exceptions can arise and should publish these as part of the interface.
+
+In practice, however, there are two problems with this:
+
+Publishing all exceptions leads to bloated interfaces that are harder to understand. This may put off potential users of the component.
+
+The operation of the component may depend on local exception handling, and changing this may have serious implications for the functionality of the component.
+
+
+Legacy system components
+
+
+Reusable components
+
+
+Component management
+
+\subsubsection{CBSE with reuse}
+
+CBSE with reuse process has to find and integrate reusable components.
+
+When reusing components, it is essential to make trade-offs between ideal requirements and the services actually provided by available components.
+
+This involves:
+
+Developing outline requirements;
+
+Searching for components then modifying requirements according to available functionality.
+
+Searching again to find if there are better components that meet the revised requirements.
+
+Composing components to create the system.
+
+
+Component identification issues
+
+
+Component validation
+
+
+Ariane launcher failure – validation failure?
+
+\subsection{Component composition}
+
+The process of assembling components to create a system.
+
+Composition involves integrating components with each other and with the component infrastructure.
+
+Normally you have to write 'glue code' to integrate components.
+
+
+Types of composition
+
+Sequential composition where the composed components are executed in sequence. This involves composing the provides interfaces of each component.
+
+Hierarchical composition where one component calls on the services of another. The provides interface of one component is composed with the requires interface of another. 
+
+Additive composition where the interfaces of two components are put together to create a new component. Provides and requires interfaces of integrated component is a combination of interfaces of constituent components.
+
+
+Interface incompatibility
+
+
+Adaptor components
+
+
+Composition through an adaptor
+
+
+Interface semantics
+
+
+The Object Constraint Language
+
+
+Composition trade-offs
+
+% \section{Distributed software engineering}
+
+% \subsection{Distributed systems issues}
+
+% \subsection{Client-server computing}
+
+% \subsection{Architectural patterns for distributed systems}
+
+% \subsubsection{Master-slave architectures}
+
+% \subsubsection{Two-tier client-server architectures}
+
+% \subsubsection{Multi-tier client-server architectures}
+
+% \subsubsection{Distributed component architectures}
+
+% \subsubsection{Peer-to-peer architectures}
+
+% \subsection{Software as a service}
+
+% \section{Service-oriented architecture}
+
+% \subsection{Services as reusable components}
+
+% \subsection{Service engineering}
+
+% \subsubsection{Service candidate identification}
+
+% \subsubsection{Service interface design}
+
+% \subsubsection{Service implementation and deployment}
+
+% \subsubsection{Legacy system services}
+
+% \subsection{Software development with services}
+
+% \subsubsection{Workflow design and implementation}
+
+% \subsubsection{Service testing}
+
+% \section{Embedded software}
+
+% \subsection{Embedded systems design}
+
+% \subsubsection{Real-time system modeling}
+
+% \subsubsection{Real-time programming}
+
+% \subsection{Architectural patterns}
+
+% \subsubsection{Observe and React}
+
+% \subsubsection{Environmental Control}
+
+% \subsubsection{Process Pipeline}
+
+% \subsection{Timing analysis}
+
+% \subsection{Real-time operating systems}
+
+% \subsubsection{Process management}
+
+% \section{Aspect-oriented software engineering}
+
+% \subsection{The separation of concerns}
+
+% \subsection{Aspects, join points, and pointcuts}
+
+% \subsection{Software engineering with aspects}
+
+% \subsubsection{Concern-oriented requirements engineering}
+
+% \subsubsection{Aspect-oriented design and programming}
+
+% \subsubsection{Verification and validation}
