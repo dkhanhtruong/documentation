@@ -111,18 +111,14 @@
 \titleformat{\subparagraph}
     {\normalfont\bfseries\normalsize}{\thesubparagraph}{1em}{}
 
-% new vl
 \renewcommand{\thesection}{\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
-\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
-\renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
+\renewcommand{\theparagraph}{\alph{paragraph}.}
+\renewcommand{\thesubparagraph}{\roman{subparagraph}.}
 
-% Bật đánh số và hiển thị Mục lục cho đến cấp subsubsection (1.1.1)
 \setcounter{secnumdepth}{5}
 \setcounter{tocdepth}{5}
-
-% Định dạng tiêu đề cho subsubsection
 
 
 % Dãn dòng 1.5

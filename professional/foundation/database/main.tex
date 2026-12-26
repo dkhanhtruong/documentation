@@ -112,21 +112,23 @@
 \titleformat{\subsection}
     {\normalfont\bfseries\normalsize}{\thesubsection}{1em}{}
 
-% new vl
-% \titleformat{\paragraph}
-%     {\normalfont\bfseries\normalsize}{\theparagraph}{1em}{}
+\titleformat{\subsubsection}
+    {\normalfont\bfseries\normalsize}{\thesubsubsection}{1em}{}
 
-% \titleformat{\subparagraph}
-%     {\normalfont\bfseries\normalsize}{\thesubparagraph}{1em}{}
+\titleformat{\paragraph}
+    {\normalfont\bfseries\normalsize}{\theparagraph}{1em}{}
 
-% \renewcommand{\thesection}{\arabic{section}}
-% \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-% \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
-% \renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
-% \renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
+\titleformat{\subparagraph}
+    {\normalfont\bfseries\normalsize}{\thesubparagraph}{1em}{}
 
-% \setcounter{secnumdepth}{5}
-% \setcounter{tocdepth}{5}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\theparagraph}{\alph{paragraph}.}
+\renewcommand{\thesubparagraph}{\roman{subparagraph}.}
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
 
 % Dãn dòng 1.5
 \usepackage{setspace}
